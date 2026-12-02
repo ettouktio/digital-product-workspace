@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oussama Ettoukti — Digital Product Workspace</title>
+<style>
+
+:root{
+  --ink:#1b2530; --muted:#6c7885; --paper:#fcfaf6; --paper2:#f4f0e8;
+  --navy:#122334; --navy2:#1d3649; --gold:#a58750; --gold2:#d7c095;
+  --line:#e3dccf; --soft:#ece6da; --good:#3d7b68; --warn:#a57634; --bad:#b45a52;
+  --radius:10px; --shadow:0 14px 40px rgba(16,31,45,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#e8e4dc;color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75;font-size:14px;-webkit-font-smoothing:antialiased}
+
+/* Sidebar */
+#sidebar{position:fixed;top:0;right:0;width:272px;height:100vh;background:linear-gradient(165deg,#0d1b28,#162f42 70%,#1d394b);color:#f2eee5;display:flex;flex-direction:column;z-index:50;box-shadow:-10px 0 34px rgba(10,24,36,.22)}
+#sidebar:before{content:"";position:absolute;inset:14px;border:1px solid rgba(215,192,149,.22);pointer-events:none}
+.brand{padding:30px 26px 22px;border-bottom:1px solid rgba(215,192,149,.20);position:relative;z-index:1}
+.brand .logo{width:48px;height:48px;border:1px solid rgba(215,192,149,.55);color:var(--gold2);display:grid;place-items:center;font-family:Georgia,serif;font-size:21px;letter-spacing:1px;margin-bottom:14px;border-radius:2px}
+.brand h1{margin:0;font-size:18px;font-weight:700;color:#fbf7ee}
+.brand p{margin:6px 0 0;font-size:9.5px;letter-spacing:2px;color:#93adbb}
+.nav{padding:18px 14px;overflow:auto;flex:1;position:relative;z-index:1}
+.nav-label{font-size:10px;color:#8ea9b8;letter-spacing:2px;padding:8px 12px 10px;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#cfdae1;padding:11px 13px;border-radius:3px;text-align:right;font-size:13px;margin-bottom:3px;transition:.2s}
+.nav-item:hover{background:rgba(215,192,149,.10);color:#fff}
+.nav-item.active{background:rgba(215,192,149,.14);color:#fff;font-weight:700;box-shadow:inset -2px 0 0 var(--gold)}
+.nav-item .ic{width:22px;text-align:center;font-size:15px;color:var(--gold2)}
+.nav-item .badge{margin-right:auto;background:rgba(215,192,149,.16);font-size:10px;padding:2px 7px;border-radius:2px;color:#e8d6ad}
+.side-foot{padding:16px 24px 24px;font-size:10.5px;line-height:1.9;color:#8ea9b8;border-top:1px solid rgba(215,192,149,.20);position:relative;z-index:1}
+
+/* Main */
+#main{margin-right:272px;min-height:100vh}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(252,250,246,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 32px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.topbar h2{margin:0;font-size:18px;font-weight:700;color:var(--navy)}
+.topbar .spacer{flex:1}
+.btn{border:1px solid var(--navy);background:var(--navy);color:#fff;padding:8px 14px;border-radius:3px;font-size:12px;font-weight:600;transition:.2s;display:inline-flex;align-items:center;gap:7px}
+.btn:hover{background:var(--navy2);transform:translateY(-1px)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.primary:hover{background:#8e7040}
+.btn.ghost{background:transparent;color:var(--navy);border-color:var(--line)}
+.btn.ghost:hover{background:var(--soft);color:var(--navy)}
+.btn.sm{padding:5px 10px;font-size:11px}
+.btn.danger{background:transparent;color:var(--bad);border-color:rgba(180,90,82,.4)}
+.content{padding:28px 32px 64px;max-width:1280px;margin:auto}
+.view{display:none;animation:fade .3s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Cards */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:18px;background-image:radial-gradient(circle at 88% 12%,rgba(165,135,80,.035),transparent 45%)}
+.card h3{margin:0 0 14px;font-size:16px;color:var(--navy);display:flex;align-items:center;gap:9px;font-weight:700}
+.card h3:before{content:"";width:20px;height:1px;background:var(--gold);flex:none}
+.sub{color:var(--muted);font-size:12.5px;margin-top:-8px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1050px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){#sidebar{width:100%;height:auto;position:static}.nav{display:flex;overflow-x:auto;padding:8px}.nav-label,.side-foot{display:none}.nav-item{white-space:nowrap;width:auto}#main{margin-right:0}.g2,.g3,.g4{grid-template-columns:1fr}.content{padding:18px 15px 50px}.topbar{padding:12px 15px}}
+
+.hero{background:linear-gradient(150deg,#0d1b28,#172f42 60%,#1d394b);color:#f7f2e8;border:0;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:12px;border:1px solid rgba(215,192,149,.25);pointer-events:none}
+.hero h2{margin:0 0 8px;font-size:24px;font-weight:700;position:relative}
+.hero p{color:#c7d7e0;max-width:700px;margin:0 0 18px;position:relative}
+.chips{display:flex;gap:9px;flex-wrap:wrap;position:relative}
+.chip{background:rgba(215,192,149,.10);border:1px solid rgba(215,192,149,.32);color:#e8d6ad;padding:6px 12px;border-radius:2px;font-size:11.5px;font-weight:600}
+.stat{display:flex;align-items:center;gap:14px}
+.stat .num{font-size:28px;font-weight:700;color:var(--gold);line-height:1.2;font-family:Georgia,serif}
+.stat .lbl{font-size:12px;color:var(--muted)}
+.ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) 0%,#e6ded1 0);position:relative;flex:none}
+.ring:after{content:"";position:absolute;inset:11px;background:var(--paper);border-radius:50%}
+.ring span{position:relative;z-index:1;font-weight:700;font-size:22px;color:var(--navy);font-family:Georgia,serif}
+.stepper{display:flex;gap:8px;flex-wrap:wrap}
+.step{flex:1;min-width:135px;border:1px solid var(--line);border-radius:5px;padding:12px;text-align:center;background:#faf7f1;transition:.2s}
+.step:hover{border-color:var(--gold);transform:translateY(-2px)}
+.step .n{width:28px;height:28px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;margin:0 auto 7px;font-weight:700;font-size:12px;border-radius:50%}
+.step small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.phase{border:1px solid var(--line);border-radius:6px;padding:16px;background:#fff;transition:.2s}
+.phase:hover{border-color:var(--gold);box-shadow:0 8px 22px rgba(165,135,80,.14)}
+.phase .ic{font-size:22px;color:var(--gold)}
+.phase h4{margin:8px 0 4px;font-size:14px;color:var(--navy)}
+.phase p{font-size:12px;color:var(--muted);min-height:42px}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:transparent;color:var(--navy);font-size:11px;letter-spacing:.5px;border-bottom:2px solid var(--gold);padding:10px 12px;text-align:right;font-weight:800}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:rgba(244,240,232,.5)}
+.tbl-wrap{overflow-x:auto;border-radius:5px;border:1px solid var(--line)}
+
+/* Tabs / filters */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{padding:7px 15px;border-radius:2px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:700;color:var(--muted)}
+.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pane{display:none}.pane.active{display:block}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.search{flex:1;min-width:220px;padding:10px 14px;border:1px solid var(--line);border-radius:3px;font-size:13px;background:#fff}
+
+/* Ideas */
+.idea{background:#fff;border:1px solid var(--line);border-radius:5px;padding:14px;display:flex;flex-direction:column;gap:8px;transition:.2s}
+.idea:hover{border-color:var(--gold);transform:translateY(-2px)}
+.idea .top{display:flex;justify-content:space-between;align-items:center}
+.idea .n{font-size:11px;color:var(--muted);font-weight:700}
+.badge{font-size:10.5px;padding:3px 9px;border-radius:2px;background:var(--soft);color:var(--gold);font-weight:800}
+.idea .ttl{font-size:13px;font-weight:600;line-height:1.6;flex:1}
+
+/* Forms */
+label{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--navy)}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:3px;font-size:13px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:2px solid rgba(165,135,80,.22);border-color:var(--gold)}
+textarea{resize:vertical;min-height:110px}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.field{margin-bottom:14px}
+.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.row>*{flex:1;min-width:140px}
+.criteria{padding:14px;border:1px solid var(--line);border-radius:5px;background:#faf7f1;margin-bottom:10px}
+.criteria .head{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--navy)}
+.criteria .q{font-size:11.5px;color:var(--muted);margin:3px 0 9px}
+.criteria .v{font-size:13px;color:var(--gold);font-weight:800}
+.decision{padding:15px;border-radius:4px;font-weight:800;text-align:center;font-size:15px}
+.decision.go{background:#edf2ee;color:var(--good)}
+.decision.no{background:#f8ecea;color:var(--bad)}
+
+/* Lists */
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{padding:9px 0 9px 26px;border-bottom:1px solid var(--line);position:relative;font-size:13px}
+ul.clean li:before{content:"✓";position:absolute;right:0;color:var(--gold);font-weight:800}
+ul.num{counter-reset:n;list-style:none;padding:0;margin:0}
+ul.num li{counter-increment:n;position:relative;padding:9px 38px 9px 0;border-bottom:1px solid var(--line);font-size:13px}
+ul.num li:before{content:counter(n);position:absolute;right:0;top:9px;width:26px;height:26px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;color:var(--gold)}
+.note{background:var(--soft);border-right:3px solid var(--gold);padding:12px 15px;border-radius:0 5px 5px 0;font-size:12.5px;color:#405568;margin:12px 0}
+
+/* Templates */
+.tpl-layout{display:grid;grid-template-columns:250px 1fr;gap:16px}
+@media(max-width:900px){.tpl-layout{grid-template-columns:1fr}}
+.tpl-list{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:5px}
+.tpl-item{display:block;width:100%;text-align:right;border:0;border-bottom:1px solid var(--line);background:#fff;padding:11px 13px;font-size:12.5px;color:var(--ink)}
+.tpl-item:hover{background:var(--soft)}
+.tpl-item.active{background:var(--navy);color:#fff;font-weight:700}
+pre.preview{background:#f5f2eb;border:1px solid var(--line);border-right:3px solid var(--gold);border-radius:0 5px 5px 0;padding:16px;white-space:pre-wrap;word-break:break-word;font-family:"Segoe UI",Tahoma,sans-serif;font-size:12.5px;line-height:1.9;direction:rtl;text-align:right;max-height:430px;overflow:auto}
+mark{background:#f3e3bd;color:#7a5a1e;padding:0 3px;border-radius:2px}
+
+/* Checklist + chart */
+.check-group{border:1px solid var(--line);border-radius:6px;padding:16px;background:#fff}
+.check-group h4{margin:0 0 4px;font-size:14px;color:var(--navy)}
+.check-group .p{font-size:11px;color:var(--muted);margin-bottom:10px}
+.chk{display:flex;align-items:center;gap:9px;padding:7px 0;font-size:12.5px;border-bottom:1px solid var(--line)}
+.chk:last-child{border-bottom:0}
+.chk input{width:17px;height:17px;accent-color:var(--gold)}
+.chk.done label{text-decoration:line-through;color:var(--muted)}
+.bar{height:7px;background:#e6ded1;border-radius:10px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:10px;transition:.3s}
+.bars{display:flex;align-items:end;gap:7px;height:150px;padding:10px;background:#f8f5ef;border-radius:5px;border:1px solid var(--line)}
+.bars .b{flex:1;background:linear-gradient(180deg,var(--gold2),var(--gold));border-radius:3px 3px 0 0;min-height:3px;position:relative}
+.bars .b span{position:absolute;top:-18px;width:100%;text-align:center;font-size:10px;color:var(--muted)}
+
+/* Modal / toast */
+.modal{position:fixed;inset:0;background:rgba(8,22,34,.66);display:none;place-items:center;z-index:100;padding:20px}
+.modal.show{display:grid}
+.modal-box{background:var(--paper);border-radius:8px;max-width:620px;width:100%;padding:28px;box-shadow:0 24px 70px rgba(0,0,0,.34);max-height:90vh;overflow:auto;border:1px solid var(--line)}
+.modal-box h3{margin:0 0 6px;color:var(--navy)}
+.wiz-progress{height:7px;background:#e6ded1;border-radius:10px;overflow:hidden;margin:14px 0}
+.wiz-progress>i{display:block;height:100%;background:var(--gold);width:16%;transition:.3s}
+#toast{position:fixed;bottom:22px;left:22px;background:var(--navy);color:#f4ecda;padding:12px 18px;border-radius:3px;font-size:13px;z-index:200;opacity:0;transform:translateY(15px);transition:.25s;pointer-events:none;box-shadow:var(--shadow)}
+#toast.show{opacity:1;transform:none}
+.muted{color:var(--muted);font-size:12px}
+.center{text-align:center}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+@media print{#sidebar,.topbar,.no-print{display:none!important}#main{margin:0}.view{display:block!important;page-break-after:always}.card{box-shadow:none;break-inside:avoid}body{background:#fff}}
+
+
+/* ---------- Final clarity & polish pass ---------- */
+:root{
+  --muted:#5f6d7a;
+  --line:#ded7ca;
+  --shadow:0 18px 46px rgba(16,31,45,.10), inset 0 1px 0 rgba(255,255,255,.65);
+}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+body{font-size:14.5px;line-height:1.8}
+
+.btn{font-size:13px;padding:9px 16px;border-radius:4px;box-shadow:0 2px 0 rgba(0,0,0,.05)}
+.btn.sm{font-size:12px;padding:7px 12px}
+.btn:focus-visible,.nav-item:focus-visible,.tab:focus-visible,.tpl-item:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--gold2);outline-offset:2px
+}
+
+.card:not(.hero){
+  border-color:#ded7ca;border-top:2px solid rgba(165,135,80,.28);
+  border-radius:12px;box-shadow:var(--shadow)
+}
+.card h3{font-size:17px;color:#16293a}
+.sub{font-size:13px;color:#5f6d7a;margin-top:-6px}
+.muted{font-size:12.5px}
+label{font-size:13px}
+
+input[type=text],input[type=number],input[type=time],select,textarea{
+  font-size:13.5px;padding:10px 13px;border-radius:4px
+}
+.hero h2{font-size:26px}
+.hero p{font-size:13.5px;color:#d3e0e7;line-height:1.9}
+.hero{
+  background-image:
+    radial-gradient(circle at 88% 18%,rgba(215,192,149,.13),transparent 42%),
+    linear-gradient(150deg,#0d1b28,#172f42 60%,#1d394b)
+}
+.chip{font-size:12.5px;padding:7px 14px;border-radius:3px}
+.stat .num{font-size:30px}
+.stat .lbl{font-size:12.5px}
+
+th{font-size:11.5px}
+td{font-size:13px}
+.tabs{margin-bottom:20px}
+.tab{font-size:13px;padding:8px 17px;border-radius:4px}
+.search{font-size:13.5px;padding:11px 15px;border-radius:4px}
+
+.idea:hover,.phase:hover,.prayer:hover,.goal:hover{
+  box-shadow:0 12px 28px rgba(16,31,45,.12)
+}
+.prayer .tm{font-size:12px}
+.prayer .tick{width:30px;height:30px;font-size:14px}
+.habit .st{font-size:11.5px;padding:3px 9px;border-radius:2px}
+.task{font-size:13px}
+.goal .ttl{font-size:14px}
+.kr{font-size:12.5px}
+.bars .b span{font-size:11px}
+
+.nav-label{font-size:11px;letter-spacing:1.6px}
+.brand p{font-size:10.5px;letter-spacing:1.6px}
+.side-foot{font-size:11.5px}
+.nav-item{font-size:13.5px;padding:12px 14px}
+.topbar h2{font-size:19px}
+.topbar .date{font-size:13px}
+#toast{font-size:13.5px;border-right:3px solid var(--gold);border-radius:4px}
+
+/* Pomodoro: readable on the dark panel */
+.timer .btn{font-size:12.5px;padding:8px 14px}
+.timer .btn.ghost{
+  color:#eddfc0;border-color:rgba(215,192,149,.50);
+  background:rgba(215,192,149,.07);font-weight:700
+}
+.timer .btn.ghost:hover{
+  background:rgba(215,192,149,.17);color:#fff;
+  border-color:rgba(215,192,149,.80)
+}
+.timer .btn.primary{
+  background:var(--gold2);border-color:var(--gold2);
+  color:#122334;font-weight:800
+}
+.timer .btn.primary:hover{background:#e8d6ad;color:#0d1b28}
+.timer .mode{font-size:12px;color:#bcd0da;letter-spacing:1.4px}
+.timer .clock{font-size:66px;text-shadow:0 3px 18px rgba(0,0,0,.20)}
+.timer:after{border-color:rgba(215,192,149,.38)}
+
+</style>
+</head>
+<body>
+
+<aside id="sidebar">
+  <div class="brand">
+    <div class="logo">OE</div>
+    <h1>اسامة التكتي</h1>
+    <p>OUSSAMA ETTOUKTI · WORKSPACE</p>
+  </div>
+  <nav class="nav">
+    <div class="nav-label">مسار العمل</div>
+    <button class="nav-item active" data-go="dashboard"><span class="ic">🏠</span> لوحة البداية</button>
+    <button class="nav-item" data-go="ideas"><span class="ic">💡</span> بنك الأفكار <span class="badge">32</span></button>
+    <button class="nav-item" data-go="evaluate"><span class="ic">🎯</span> تقييم الفكرة</button>
+    <button class="nav-item" data-go="plan"><span class="ic">🛠️</span> خطة التنفيذ</button>
+    <button class="nav-item" data-go="templates"><span class="ic">📄</span> النماذج <span class="badge">13</span></button>
+    <button class="nav-item" data-go="marketing"><span class="ic">📣</span> التسويق المجاني</button>
+    <button class="nav-item" data-go="tracker"><span class="ic">📊</span> المتابعة والقياس</button>
+    <button class="nav-item" data-go="launch"><span class="ic">🚀</span> الإطلاق</button>
+  </nav>
+  <div class="side-foot">باسم اسامة التكتي · Oussama Ettoukti<br>كل بياناتك محفوظة محلياً في متصفحك.</div>
+</aside>
+
+<div id="main">
+  <header class="topbar">
+    <h2 id="pageTitle">لوحة البداية</h2>
+    <div class="spacer"></div>
+    <button class="btn" id="btnWizard">🧭 دليل سريع</button>
+    <button class="btn" onclick="window.print()">🖨️ طباعة</button>
+    <button class="btn primary" data-go="tracker">📊 تابع تقدّمك</button>
+  </header>
+
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <section class="view active" data-view="dashboard">
+      <div class="card hero">
+        <h2>من الفكرة إلى أول بيع — في مسار واحد منظّم</h2>
+        <p>كل ما تحتاجه في مكان واحد: 32 فكرة رقمية، أداة تقييم، 13 نموذجاً جاهزاً، وبرنامج تسويق 90 يوماً بدون أي رأس مال.</p>
+        <div class="chips">
+          <span class="chip">💡 32 فكرة</span>
+          <span class="chip">📄 13 نموذجاً</span>
+          <span class="chip">📅 90 يوماً</span>
+          <span class="chip">💰 0$ رأس مال</span>
+        </div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <h3>🎯 تقدّمك العام</h3>
+          <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
+            <div class="ring" id="bigRing"><span id="bigPct">0%</span></div>
+            <div>
+              <p style="font-size:14px;font-weight:700;margin:0">أنجزت <span id="doneCount">0</span> من <span id="totalCount">28</span> خطوة</p>
+              <p class="muted" style="margin:6px 0 0">علّم ما أنجزته في صفحة «المتابعة» وسيُحدّث الرقم تلقائياً.</p>
+              <button class="btn sm primary" data-go="tracker" style="margin-top:10px">افتح المتابعة ←</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>🚀 ابدأ من هنا</h3>
+          <div class="stepper" id="stepper"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🧭 الطريق إلى أول بيع — 6 مراحل</h3>
+        <div class="grid g3" id="phaseGrid"></div>
+      </div>
+
+      <div class="card">
+        <h3>⚡ القاعدة الذهبية</h3>
+        <p>لا تبيع «ملفاً»، بل تبيع <strong>نتيجة</strong> يريدها العميل: توفير وقت، حل مشكلة، أو تحسين دخل.</p>
+        <div class="note">رأس مالك ليس المال — رأس مالك هو <strong>الوقت + الانتظام + الانتباه</strong>. منصة واحدة، محور واحد، منتج واحد، ثم التكرار.</div>
+      </div>
+    </section>
+
+    <!-- IDEAS -->
+    <section class="view" data-view="ideas">
+      <div class="card">
+        <h3>💡 بنك الأفكار — 32 منتجاً رقمياً</h3>
+        <p class="sub">ابحث، صفِّ، ثم اختر فكرة واحدة وانتقل مباشرة إلى تقييمها.</p>
+        <div class="filters">
+          <input class="search" id="ideaSearch" placeholder="🔍 ابحث عن فكرة…">
+          <button class="tab active" data-cat="all">الكل</button>
+          <button class="tab" data-cat="prod">قوالب وإنتاجية</button>
+          <button class="tab" data-cat="books">كتب وأدلة</button>
+          <button class="tab" data-cat="courses">دورات مصغّرة</button>
+          <button class="tab" data-cat="assets">موارد رقمية</button>
+          <button class="tab" data-cat="tools">أدوات تقنية</button>
+          <button class="tab" data-cat="subs">اشتراكات</button>
+        </div>
+        <div class="grid g3" id="ideaGrid"></div>
+      </div>
+
+      <div class="card">
+        <h3>🏆 أفضل 5 أفكار للبدء</h3>
+        <div class="tbl-wrap"><table>
+          <tr><th>#</th><th>الفكرة</th><th>لماذا تنجح؟</th><th>السعر</th><th>الوقت</th></tr>
+          <tr><td>1</td><td>حزمة قوالب Notion للإنتاجية</td><td>طلب عالٍ جداً، تكلفة إنتاج شبه معدومة</td><td>9–19$</td><td>3 أيام</td></tr>
+          <tr><td>2</td><td>دليل «أول منتج رقمي»</td><td>يبيع الحل لمن يريد تقليد نجاحك</td><td>7–15$</td><td>يومان</td></tr>
+          <tr><td>3</td><td>جدول ميزانية + دفتر ادخار</td><td>مشكلة حقيقية لكل أسرة عربية</td><td>5–12$</td><td>يوم واحد</td></tr>
+          <tr><td>4</td><td>حزمة 50 برومبت للذكاء الاصطناعي</td><td>موجة الطلب الحالية مستمرة</td><td>5–10$</td><td>يوم واحد</td></tr>
+          <tr><td>5</td><td>قالب تخطيط المحتوى لشهر</td><td>كل صانع محتوى يحتاجه</td><td>8–15$</td><td>يومان</td></tr>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- EVALUATE -->
+    <section class="view" data-view="evaluate">
+      <div class="card">
+        <h3>🎯 أداة تقييم الفكرة</h3>
+        <p class="sub">امنح كل معيار درجة من 1 إلى 5. الفكرة الناجحة تحصل على 18/25 فأكثر.</p>
+        <div id="selectedBox" class="note"></div>
+        <div id="criteriaBox"></div>
+        <div class="grid g2" style="align-items:center;margin-top:16px">
+          <div class="ring" id="evalRing"><span id="evalScore">15</span></div>
+          <div>
+            <div class="decision" id="evalDecision">عدّل أو أجّل</div>
+            <p class="muted center" style="margin-top:10px">المجموع الأقصى 25 — ابدأ من 18</p>
+            <button class="btn primary" id="approveBtn" style="width:100%;margin-top:10px">✅ اعتمد هذه الفكرة وانتقل للخطة</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAN -->
+    <section class="view" data-view="plan">
+      <div class="tabs" id="planTabs">
+        <button class="tab active" data-pane="build">1️⃣ بناء المنتج</button>
+        <button class="tab" data-pane="price">2️⃣ التسعير</button>
+        <button class="tab" data-pane="store">3️⃣ إعداد المتجر</button>
+        <button class="tab" data-pane="sales">4️⃣ صفحة البيع</button>
+      </div>
+
+      <div class="pane active" data-pane="build">
+        <div class="card"><h3>🛠️ من الفكرة إلى ملف قابل للبيع</h3>
+          <ul class="num">
+            <li><strong>حدّد العميل بدقة:</strong> «شاب 25–35 يعمل لحسابه ويريد تنظيم وقته» أفضل من «الجميع».</li>
+            <li><strong>اكتب المخرجات:</strong> ماذا سيحصل عليه العميل بالضبط؟ (ملف + دليل + فيديو).</li>
+            <li><strong>ابنِ النسخة الدنيا:</strong> 70% من الجودة، 100% من الوضوح.</li>
+            <li><strong>اختبر مع 3 أشخاص:</strong> اطلب منهم الاستخدام وإخبارك أين تعثّروا.</li>
+            <li><strong>حسّن نقطة واحدة:</strong> أصلح أكثر ملاحظة تكرّرت.</li>
+            <li><strong>جهّز التغليف:</strong> غلاف احترافي + اسم يذكر النتيجة + وصف مختصر.</li>
+          </ul>
+          <div class="note">قاعدة التغليف: الاسم = «المنتج + النتيجة». مثال: «قالب ميزانية الأسرة | وفّر 20% من مصروفك». أرفق ملف PDF للقراءة + رابط الأصل (Notion/Sheets) للاستخدام.</div>
+        </div>
+        <div class="card"><h3>📅 خطة أول 30 يوماً</h3>
+          <div class="tbl-wrap"><table>
+            <tr><th>الأسبوع</th><th>المهمة</th><th>النتيجة</th></tr>
+            <tr><td>1</td><td>اختيار الفكرة + بناء النسخة الأولى</td><td>ملف جاهز للاختبار</td></tr>
+            <tr><td>2</td><td>تحسين الملف + الغلاف + صفحة البيع</td><td>منتج منشور على المنصة</td></tr>
+            <tr><td>3</td><td>الإطلاق + 10 منشورات + 3 رسائل بريدية</td><td>أول 5–20 عملية بيع</td></tr>
+            <tr><td>4</td><td>جمع الآراء + إضافة منتج ثانٍ (Upsell)</td><td>رفع متوسط الطلب</td></tr>
+          </table></div>
+        </div>
+      </div>
+
+      <div class="pane" data-pane="price">
+        <div class="card"><h3>💰 استراتيجية التسعير</h3>
+          <div class="tbl-wrap"><table>
+            <tr><th>النوع</th><th>السعر</th><th>متى يُستخدم؟</th></tr>
+            <tr><td>منتج تمهيدي</td><td>3–7$</td><td>لجمع أول عملية شراء وبناء الثقة</td></tr>
+            <tr><td>المنتج الأساسي</td><td>9–29$</td><td>مصدر الدخل الرئيسي</td></tr>
+            <tr><td>الحزمة</td><td>39–79$</td><td>لرفع متوسط قيمة الطلب</td></tr>
+            <tr><td>الاشتراك</td><td>5–15$/شهر</td><td>للدخل المتكرر</td></tr>
+          </table></div>
+          <div class="note">تكتيك فعّال: ابدأ بسعر أقل بـ 20% لأول 50 عملية بيع، واذكر ذلك صراحة: «سعر الإطلاق».</div>
+        </div>
+      </div>
+
+      <div class="pane" data-pane="store">
+        <div class="grid g2">
+          <div class="card"><h3>🟦 Payhip</h3><ul class="num">
+            <li>أنشئ حساباً وأكّد بريدك.</li>
+            <li>المتجر ← Add Product ← Digital Product.</li>
+            <li>ارفع الملف، حدّد السعر، أضف غلافاً.</li>
+            <li>فعّل «Pay what you want» إن أردت.</li>
+            <li>أضف كوبون خصم (مثلاً FIRST10).</li>
+            <li>انسخ رابط المنتج وشاركه.</li>
+          </ul></div>
+          <div class="card"><h3>🟩 Gumroad</h3><ul class="num">
+            <li>أنشئ حساباً وارفع الملف عبر Add product.</li>
+            <li>اكتب الوصف والسعر وصورة الغلاف.</li>
+            <li>فعّل License keys إن كان منتجك برمجياً.</li>
+            <li>أضف مجتمع Discord إن كان لديك.</li>
+            <li>استخدم رابطاً قصيراً: gumroad.com/l/اسمك.</li>
+            <li>فعّل الـ Upsell لبيع منتج ثانٍ بعد الشراء.</li>
+          </ul></div>
+        </div>
+        <div class="note">احتفظ بنسخة احتياطية على Google Drive، وأرفق رابطاً بديلاً داخل ملف PDF تحسباً لأي مشكلة في المنصة.</div>
+      </div>
+
+      <div class="pane" data-pane="sales">
+        <div class="card"><h3>🛒 عناصر صفحة البيع التي تُحوّل الزائر</h3>
+          <ul class="clean">
+            <li><strong>عنوان واضح</strong> بالنتائج لا بالمواصفات.</li>
+            <li><strong>3 أسطر وصف:</strong> لمن؟ ماذا يحصل؟ لماذا الآن؟</li>
+            <li><strong>صورة أو فيديو من داخل المنتج</strong> — مهم جداً للقوالب.</li>
+            <li><strong>قائمة «ستحصل على»</strong> بنقاط قصيرة.</li>
+            <li><strong>شهادة عميل واحدة</strong> حتى لو من صديق جرّب المنتج.</li>
+            <li><strong>ضمان بسيط:</strong> «إن لم يناسبك، راسلني خلال 7 أيام».</li>
+            <li><strong>زر واحد فقط</strong> بلون متباين: «اشترِ الآن».</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEMPLATES -->
+    <section class="view" data-view="templates">
+      <div class="card">
+        <h3>📄 النماذج الجاهزة — 13 نموذجاً</h3>
+        <p class="sub">اختر نموذجاً، املأ الفراغات الصفراء، ثم انسخ النص النهائي.</p>
+        <div class="tpl-layout">
+          <div class="tpl-list" id="tplList"></div>
+          <div>
+            <div class="row" style="margin-bottom:12px">
+              <button class="btn primary" id="tplCopy">📋 نسخ النص</button>
+              <button class="btn" id="tplToggle">✏️ تعبئة الفراغات</button>
+              <button class="btn ghost" id="tplReset">↺ إعادة ضبط</button>
+            </div>
+            <div id="fillBox" style="display:none;margin-bottom:12px"></div>
+            <pre class="preview" id="tplPreview"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARKETING -->
+    <section class="view" data-view="marketing">
+      <div class="card hero" style="padding:20px">
+        <h2 style="font-size:20px">📣 التسويق بصفر رأس مال</h2>
+        <p>رأس مالك = الوقت + الانتظام + الانتباه. لا إعلانات، لا أدوات مدفوعة، لا متابعين مشترين.</p>
+      </div>
+      <div class="tabs" id="mkTabs">
+        <button class="tab active" data-pane="m90">📅 خطة 90 يوماً</button>
+        <button class="tab" data-pane="routine">🗓️ الروتين الأسبوعي</button>
+        <button class="tab" data-pane="content">🔁 نظام 1 ← 10</button>
+        <button class="tab" data-pane="tools">🧰 أدوات ومؤشرات</button>
+      </div>
+
+      <div class="pane active" data-pane="m90">
+        <div class="grid g3">
+          <div class="card"><h3>🌱 الشهر الأول — التأسيس</h3><ul class="clean">
+            <li>جهّز الحسابات + البايو + الهدية.</li>
+            <li>20 فيديو قصير + 15 منشوراً.</li>
+            <li>انضم لـ 5 مجتمعات وعلّق 10 مرات يومياً.</li>
+            <li><strong>الهدف:</strong> 100 زائر → 50 بريد → 3 مبيعات.</li>
+          </ul></div>
+          <div class="card"><h3>📈 الشهر الثاني — التكرار</h3><ul class="clean">
+            <li>كرّر أفضل 3 منشورات بصيغ جديدة.</li>
+            <li>أرسل بريداً أسبوعياً منتظماً.</li>
+            <li>تبادل مع 3 صنّاع محتوى.</li>
+            <li><strong>الهدف:</strong> 500 زائر → 200 بريد → 10 مبيعات.</li>
+          </ul></div>
+          <div class="card"><h3>🚀 الشهر الثالث — التوسّع</h3><ul class="clean">
+            <li>فعّل عمولة 30% على Gumroad.</li>
+            <li>أضف منتجاً ثانياً (Upsell).</li>
+            <li>ابدأ قناة ثانية بنفس المحتوى.</li>
+            <li><strong>الهدف:</strong> 1500 زائر → 500 بريد → 30 بيعاً.</li>
+          </ul></div>
+        </div>
+        <div class="note">الأرقام اتجاه تقديري، وليست وعداً. المعيار الحقيقي هو الاستمرارية والتحسين الأسبوعي.</div>
+      </div>
+
+      <div class="pane" data-pane="routine">
+        <div class="card"><h3>🗓️ روتينك الأسبوعي — 45 إلى 90 دقيقة يومياً</h3>
+          <div class="tbl-wrap"><table>
+            <tr><th>اليوم</th><th>المهمة</th><th>الوقت</th></tr>
+            <tr><td>السبت</td><td>تصوير/كتابة القطعة الأساسية</td><td>90 د</td></tr>
+            <tr><td>الأحد</td><td>فيديو قصير + منشور تويتر</td><td>45 د</td></tr>
+            <tr><td>الإثنين</td><td>فيديو قصير + 10 تعليقات في مجتمعات</td><td>45 د</td></tr>
+            <tr><td>الثلاثاء</td><td>كاروسيل + بريد إلكتروني</td><td>45 د</td></tr>
+            <tr><td>الأربعاء</td><td>فيديو قصير + رد على الأسئلة</td><td>45 د</td></tr>
+            <tr><td>الخميس</td><td>منشور مجتمعي + تويتر</td><td>30 د</td></tr>
+            <tr><td>الجمعة</td><td>مراجعة الأرقام + تخطيط الأسبوع</td><td>30 د</td></tr>
+          </table></div>
+          <div class="note"><strong>قاعدة الـ 10 تعليقات:</strong> كل يوم اكتب 10 تعليقات مفيدة في مجتمعات عميلك. بلا روابط، بلا بيع — قيمة فقط</div>
+        </div>
+        <div class="card"><h3>🎯 مصادر الزيارات المجانية (بالأولوية)</h3>
+          <ul class="clean">
+            <li>فيديو قصير (تيك توك / ريلز / شورتس) — أعلى وصول مجاني اليوم.</li>
+            <li>تويتر / X — خيوط عربية، ممتاز للنيش التقني والتعليمي.</li>
+            <li>بينتريست — الأفضل للقوالب والملفات القابلة للطباعة.</li>
+            <li>مجتمعات فيسبوك / ديسكورد / ريديت — قيمة أولاً، بيع ثانياً.</li>
+            <li>يوتيوب — أصل دائم يتراكم مع الوقت.</li>
+            <li>النشرة البريدية — الملك الوحيد لجمهورك.</li>
+            <li>العمولة والتبادل — تدفع نسبة من البيع = بلا مخاطرة.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pane" data-pane="content">
+        <div class="card"><h3>🔁 نظام المحتوى «1 ← 10»</h3>
+          <p class="sub">قطعة واحدة كبيرة أسبوعياً تتحول إلى 10 منشورات. هذا سرّ الانتظام بلا احتراق.</p>
+          <div class="center" style="padding:20px;background:linear-gradient(135deg,#eaf2f8,#e6f7f3);border-radius:14px">
+            <div style="display:inline-block;background:var(--nav);color:#fff;padding:14px 26px;border-radius:12px;font-weight:700">قطعة أساسية (فيديو 5 دقائق أو مقال)</div>
+            <div style="font-size:24px;color:var(--accent);margin:8px 0">⬇️</div>
+            <div class="grid g4" style="gap:10px;text-align:right">
+              <div class="phase"><div class="ic">🎬</div><h4>3 فيديوهات قصيرة</h4></div>
+              <div class="phase"><div class="ic">🐦</div><h4>3 تغريدات</h4></div>
+              <div class="phase"><div class="ic">🖼️</div><h4>كاروسيل 5 صور</h4></div>
+              <div class="phase"><div class="ic">✉️</div><h4>بريد + منشور + إجابة</h4></div>
+            </div>
+          </div>
+          <hr>
+          <h3>معادلة المنشور الذي يبيع</h3>
+          <div class="grid g4">
+            <div class="phase"><div class="ic">😣</div><h4>مشكلة يعرفها العميل</h4></div>
+            <div class="phase"><div class="ic">💡</div><h4>نصيحة عملية سريعة</h4></div>
+            <div class="phase"><div class="ic">🖼️</div><h4>دليل أو لقطة شاشة</h4></div>
+            <div class="phase"><div class="ic">🔗</div><h4>دعوة هادئة للرابط</h4></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pane" data-pane="tools">
+        <div class="grid g2">
+          <div class="card"><h3>🧰 أدوات مجانية فقط</h3>
+            <div class="tbl-wrap"><table>
+              <tr><th>الوظيفة</th><th>الأداة</th></tr>
+              <tr><td>التصميم</td><td>Canva (المجاني)</td></tr>
+              <tr><td>الفيديو</td><td>CapCut</td></tr>
+              <tr><td>النشرة</td><td>Substack / Beehiiv / MailerLite</td></tr>
+              <tr><td>الجدولة</td><td>Meta Business Suite</td></tr>
+              <tr><td>الكتابة</td><td>Google Docs / Notion</td></tr>
+              <tr><td>الصور</td><td>Unsplash</td></tr>
+              <tr><td>الأرقام</td><td>Google Sheets</td></tr>
+            </table></div>
+          </div>
+          <div class="card"><h3>📊 مؤشرات تتابعها أسبوعياً</h3>
+            <div class="tbl-wrap"><table>
+              <tr><th>المؤشر</th><th>الهدف</th></tr>
+              <tr><td>الزيارات</td><td>+10% أسبوعياً</td></tr>
+              <tr><td>المشتركون البريد</td><td>+20 أسبوعياً</td></tr>
+              <tr><td>معدل التحويل</td><td>2–5%</td></tr>
+              <tr><td>المبيعات</td><td>نمو شهري</td></tr>
+              <tr><td>أفضل منشور</td><td>كرّره</td></tr>
+            </table></div>
+            <div class="note">كل جمعة اسأل: ما الذي جلب أكبر عدد زيارات؟ افعل المزيد منه. وما لم يجلب شيئاً؟ أوقفه.</div>
+          </div>
+        </div>
+        <div class="card"><h3>⚠️ أخطاء تقتل المشروع</h3>
+          <div class="tbl-wrap"><table>
+            <tr><th>الخطأ</th><th>البَديل</th></tr>
+            <tr><td>النشر في 6 منصات دفعة واحدة</td><td>منصة واحدة حتى تتقنها</td></tr>
+            <tr><td>منشورات عن «أنت» لا عن العميل</td><td>ابدأ بمشكلة العميل</td></tr>
+            <tr><td>روابط بالخاص في المجتمعات</td><td>قيمة أولاً، رابط عند الطلب</td></tr>
+            <tr><td>انتظار جمهور كبير</td><td>ابدأ بصفر متابع اليوم</td></tr>
+            <tr><td>شراء متابعين أو أدوات</td><td>وقتك أهم من مالك</td></tr>
+            <tr><td>التوقف بعد أسبوعين</td><td>الانتظام 90 يوماً هو الفرق</td></tr>
+            <tr><td>بيع مباشر في كل منشور</td><td>80% قيمة / 20% عرض</td></tr>
+          </table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRACKER -->
+    <section class="view" data-view="tracker">
+      <div class="card">
+        <h3>📊 تتبّع الأرقام أسبوعياً</h3>
+        <div class="row">
+          <div class="field"><label>الأسبوع</label><input type="text" id="mWeek" placeholder="مثلاً: الأسبوع 3"></div>
+          <div class="field"><label>الزيارات</label><input type="number" id="mVisits" min="0" placeholder="0"></div>
+          <div class="field"><label>المشتركون</label><input type="number" id="mSubs" min="0" placeholder="0"></div>
+          <div class="field"><label>المبيعات</label><input type="number" id="mSales" min="0" placeholder="0"></div>
+          <button class="btn primary" id="mAdd">➕ أضف أسبوعاً</button>
+        </div>
+        <div id="chartBox" class="bars"></div>
+        <div class="tbl-wrap" style="margin-top:14px"><table id="metricsTable">
+          <tr><th>الأسبوع</th><th>الزيارات</th><th>المشتركون</th><th>المبيعات</th><th></th></tr>
+        </table></div>
+      </div>
+
+      <div class="card">
+        <h3>✅ قائمة المهام — تقدّمك الكلي</h3>
+        <div id="checkBox" class="grid g3"></div>
+      </div>
+
+      <div class="card">
+        <h3>📝 ملاحظاتك الخاصة</h3>
+        <textarea id="notes" placeholder="اكتب أفكارك، ملاحظات العملاء، أو ما تريد تحسينه…"></textarea>
+        <div class="row" style="margin-top:12px">
+          <button class="btn danger" id="resetAll">🗑️ مسح كل البيانات</button>
+          <span class="muted">تُحفظ الملاحظات تلقائياً في هذا المتصفح.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAUNCH -->
+    <section class="view" data-view="launch">
+      <div class="card hero">
+        <h2 style="font-size:21px">🚀 جاهز للإطلاق؟</h2>
+        <p>راجع هذه القائمة قبل نشر رابط المنتج. ثم انطلق — لا تنتظر الكمال.</p>
+      </div>
+      <div class="grid g2">
+        <div class="card"><h3>📌 قائمة الإطلاق النهائية</h3><ul class="clean">
+          <li>اسم المنتج واضح ويذكر النتيجة.</li>
+          <li>غلاف احترافي + معاينة من الداخل.</li>
+          <li>الوصف يحدد العميل والمخرجات.</li>
+          <li>السعر + كوبون الإطلاق فعّال.</li>
+          <li>رابط المنصة يعمل على الهاتف.</li>
+          <li>نسخة احتياطية من الملفات موجودة.</li>
+          <li>رسالة الشكر مبرمجة.</li>
+          <li>3 منشورات مجدولة لما بعد الإطلاق.</li>
+        </ul></div>
+        <div class="card"><h3>⏱️ ابدأ الآن — أول 60 دقيقة</h3><ul class="num">
+          <li>اكتب جملة العميل + المشكلة (5 د).</li>
+          <li>جهّز البايو من النموذج (5 د).</li>
+          <li>أنشئ الهدية المجانية (30 د).</li>
+          <li>صوّر أول فيديو قصير (20 د).</li>
+        </ul>
+        <div class="note">انشر — ولا تنتظر الكمال. النسخة الأولى تفتح لك باب التحسين.</div>
+      </div>
+      <div class="card">
+        <h3>📋 ملخص مشروعك</h3>
+        <div class="grid g3">
+          <div class="stat"><div class="num" id="sumIdea">—</div><div class="lbl">الفكرة المعتمدة</div></div>
+          <div class="stat"><div class="num" id="sumScore">—</div><div class="lbl">درجة التقييم</div></div>
+          <div class="stat"><div class="num" id="sumProgress">0%</div><div class="lbl">تقدّم المهام</div></div>
+        </div>
+        <button class="btn primary" onclick="window.print()" style="margin-top:16px">🖨️ اطبع خطتك وعلّقها أمامك</button>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- Wizard -->
+<div class="modal" id="wizard">
+  <div class="modal-box">
+    <h3 id="wizTitle">مرحباً بك</h3>
+    <div class="wiz-progress"><i id="wizBar"></i></div>
+    <p id="wizText" style="font-size:14px"></p>
+    <div class="row no-print" style="margin-top:18px">
+      <button class="btn" id="wizPrev">← السابق</button>
+      <button class="btn primary" id="wizNext">التالي ←</button>
+      <button class="btn ghost" id="wizClose">إغلاق</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+/* ========== DATA ========== */
+const CATS={prod:"قوالب وإنتاجية",books:"كتب وأدلة",courses:"دورات مصغّرة",assets:"موارد رقمية",tools:"أدوات تقنية",subs:"اشتراكات"};
+const IDEAS=[
+[1,"prod","قالب Notion لإدارة المشاريع للأفراد والفرق الصغيرة"],
+[2,"prod","قالب Notion لتتبع العادات اليومية (Habit Tracker)"],
+[3,"prod","جدول Google Sheets لميزانية الأسرة والادخار"],
+[4,"prod","قالب Excel لحساب تكلفة المنتج وهامش الربح"],
+[5,"prod","قالب CRM بسيط (Google Sheets) لأصحاب الأعمال الحرة"],
+[6,"prod","حزمة قوالب تعاقدات حرة: عقد + عرض سعر + فاتورة"],
+[7,"prod","قالب تخطيط محتوى لشهر كامل (تويتر/إنستغرام/تيك توك)"],
+[8,"prod","قالب متابعة العملاء ونموذج لجمع الطلبات"],
+[9,"books","دليل: من الصفر إلى أول 1000 دولار على Gumroad"],
+[10,"books","كتاب: 50 برومبت جاهزة لتوليد الصور والمحتوى بالذكاء الاصطناعي"],
+[11,"books","دليل: كيف تكتب وصف منتج يبيع (30 صفحة)"],
+[12,"books","كتاب: أساسيات الاستثمار للمبتدئين بالعربية"],
+[13,"books","دليل: إعداد متجر Payhip خطوة بخطوة"],
+[14,"books","مجموعة قصص نجاح مُحلّلة (دراسات حالة قصيرة)"],
+[15,"courses","دورة مصغّرة 60 د: إنشاء أول منتج رقمي وبيعه"],
+[16,"courses","دورة: تصميم قالب Notion احترافي خلال ساعتين"],
+[17,"courses","دورة: تعديل الصور بـ Lightroom للمبتدئين"],
+[18,"courses","دورة: كتابة إعلانات فعّالة باستخدام ChatGPT"],
+[19,"assets","حزمة 100 أيقونة SVG بأسلوب موحّد"],
+[20,"assets","حزمة Presets لـ Lightroom / CapCut"],
+[21,"assets","حزمة خلفيات وقوالب لمنشورات السوشيال ميديا"],
+[22,"assets","حزمة خطوط عربية مجانية الترخيص + دليل استخدام"],
+[23,"assets","حزمة 200 صورة عالية الجودة (Public Domain)"],
+[24,"assets","حزمة إيموجي مخصصة لفرق Slack / Discord العربية"],
+[25,"tools","سكربت Python لأتمتة جمع البيانات من موقع"],
+[26,"tools","ملف Excel macro لحساب الضرائب والفواتير"],
+[27,"tools","حزمة برومبت جاهزة (JSON) لتوليد محتوى تسويقي"],
+[28,"tools","قالب موقع ويب جاهز (HTML/CSS) لصفحة منتج"],
+[29,"tools","سكربت لإعادة نشر المحتوى على أكثر من منصة"],
+[30,"subs","نشرة أسبوعية مدفوعة: أفكار منتجات + تحليل سوق"],
+[31,"subs","عضوية شهرية: قالب جديد كل أسبوع + مجتمع خاص"],
+[32,"subs","مكتبة متجددة من Swipe Files للإعلانات"]
+].map(x=>({n:x[0],cat:x[1],title:x[2]}));
+
+const CRITERIA=[
+["الطلب","هل يبحث الناس عن حل هذه المشكلة اليوم؟"],
+["الألم / الرغبة","هل المشكلة مزعجة بما يكفي ليدفعوا مقابلها؟"],
+["سهولة التنفيذ","هل تنجز النسخة الأولى خلال 7 أيام؟"],
+["السعر المقبول","هل يتحمل العميل دفع 5–50$ دون تردد؟"],
+["قابلية التكرار","هل تتحول لسلسلة منتجات أو اشتراك؟"]
+];
+
+const CHECKS=[
+["التأسيس",[["c1","كتبت جملة العميل والمشكلة"],["c2","جهّزت البايو الواضح"],["c3","أنشأت الهدية المجانية"],["c4","فتحت حساب Payhip أو Gumroad"],["c5","اخترت فكرة واحدة"],["c6","اعتمدت الفكرة بالتقييم"]]],
+["بناء المنتج",[["p1","كتبت مخرجات المنتج"],["p2","أنجزت النسخة الأولى"],["p3","اختبرتها مع 3 أشخاص"],["p4","حسّنت أهم ملاحظة"],["p5","صممت غلافاً احترافياً"],["p6","جهّزت PDF + رابط الأصل"]]],
+["المتجر والبيع",[["s1","رفعت الملف على المنصة"],["s2","حددت السعر"],["s3","أضفت كوبون الإطلاق"],["s4","كتبت صفحة البيع كاملة"],["s5","فعّلت رسالة الشكر"]]],
+["التسويق",[["m1","نشرت أول فيديو قصير"],["m2","نشرت 3 منشورات على الأقل"],["m3","انضممت لـ 5 مجتمعات"],["m4","كتبت 10 تعليقات مفيدة"],["m5","أرسلت بريداً أسبوعياً"]]],
+["الإطلاق",[["l1","راجعت قائمة الإطلاق"],["l2","اختبرت الرابط على الهاتف"],["l3","فعّلت النسخة الاحتياطية"],["l4","نشرت منشور الإطلاق"],["l5","جدولت 3 منشورات بعد الإطلاق"],["l6","طلبت رأي أول عميل"]]]
+];
+
+const TEMPLATES=[
+{id:1,title:"تقييم الفكرة",body:`اسم الفكرة: [اكتب اسم الفكرة]
+العميل المستهدف: [مثلاً: عامل حر 25–35 سنة]
+المشكلة التي يحلها: [المشكلة]
+النتيجة التي سيحصل عليها: [النتيجة]
+المخرجات: 1) [ملف 1] 2) [ملف 2] 3) [ملف 3]
+السعر المقترح: [X]$
+الطلب (من 5): [درجة] | الألم (من 5): [درجة]
+سهولة التنفيذ (من 5): [درجة] | قابلية التكرار (من 5): [درجة]
+المجموع: [المجموع] / 25 → القرار: [ابدأ / عدّل / أجّل]`,},
+{id:2,title:"وصف المنتج",body:`[اسم المنتج] — [النتيجة في كلمات قليلة]
+
+هل [مشكلة العميل]؟ هذا القالب مصمم خصيصاً لـ [العميل المستهدف]
+ليساعدك على [النتيجة الرئيسية] خلال [الإطار الزمني].
+
+ما الذي ستحصل عليه فوراً بعد الشراء؟
+• [الملف الأول] — [فائدته]
+• [الملف الثاني] — [فائدته]
+• [دليل الاستخدام] — بخطوات مصوّرة
+• [هدية إضافية] — [القيمة]
+
+مميزاته:
+✓ جاهز للاستخدام فوراً
+✓ متوافق مع [Notion / Excel / Sheets]
+✓ تحديثات مجانية مستقبلية
+
+السعر: [X]$ | التسليم: فوري بعد الدفع
+ضمان: إن لم يعجبك، راسلني خلال 7 أيام وأردّ لك المبلغ.`,},
+{id:3,title:"صفحة بيع كاملة",body:`[العنوان]: توقف عن [الألم] وابدأ [النتيجة] خلال [الوقت]
+
+مرحباً،
+أعرف تماماً شعورك حين [وصف موقف مؤلم]. لهذا بالضبط صنعتُ [اسم المنتج]:
+حل بسيط يأخذك من [الحالة الحالية] إلى [الحالة المرغوبة].
+
+ماذا ستجد داخل الملف؟
+1. [القسم الأول] — [ماذا يفعل]
+2. [القسم الثاني] — [ماذا يفعل]
+3. [القسم الثالث] — [ماذا يفعل]
+4. [الهدية] — [القيمة]
+
+مناسب لك إن كنت:
+• [نوع العميل 1]
+• [نوع العميل 2]
+
+ماذا قال المستخدمون؟
+"[شهادة قصيرة]" — [الاسم، المهنة]
+
+الاستثمار: [X]$ بدلاً من [Y]$ (سعر الإطلاق حتى [تاريخ])
+
+أسئلة شائعة
+س: هل أحتاج خبرة سابقة؟ ج: لا، الدليل يشرح كل خطوة.
+س: كيف أستلم المنتج؟ ج: رابط التحميل يظهر فوراً بعد الدفع.`,},
+{id:4,title:"رسالة شكر بعد الشراء",body:`الموضوع: شكراً لشرائك [اسم المنتج] 🎉
+
+مرحباً [الاسم]،
+
+شكراً لثقتك! ملفك جاهز الآن:
+🔗 [رابط التحميل]
+
+ابدأ بـ [أول خطوة بسيطة] — ستلاحظ الفرق خلال دقائق.
+
+إن واجهتك أي مشكلة، ردّ على هذه الرسالة وسأجيبك خلال 24 ساعة.
+وإن أعجبك المنتج، اترك لي رأياً هنا: [رابط التقييم]
+
+مع التمنيات بالتوفيق،
+[اسمك]`,},
+{id:5,title:"متابعة بعد 3 أيام",body:`الموضوع: هل جرّبت [اسم المنتج] بعد؟ 😊
+
+مرحباً [الاسم]،
+
+أردت فقط أن أسأل: هل استخدمت [الجزء الأول من المنتج]؟
+إن لم تجد الوقت، لا مشكلة — خصصتُ لك 3 خطوات سريعة:
+1. افتح الملف
+2. انسخ القالب إلى [Notion / Sheets]
+3. املأ أول خانتين فقط
+
+ولأنك عميل، إليك كوبون 20% لمنتجي الآخر [اسم المنتج الثاني]:
+الكود: THANK20 | صالح حتى [تاريخ]
+
+تحياتي،
+[اسمك]`,},
+{id:6,title:"منشور الإطلاق",body:`كنت أبحث عن [حل لمشكلة] ولم أجد نسخة عربية بسيطة… لذا صنعتُها 👇
+
+📄 [اسم المنتج]
+✓ [فائدة 1]
+✓ [فائدة 2]
+✓ [فائدة 3]
+
+جاهز للاستخدام فوراً، وسعر الإطلاق [X]$ فقط حتى [تاريخ].
+🔗 الرابط في البايو / التعليقات
+
+أخبرني: ما أكثر شيء يصعب عليك تنظيمه؟`,},
+{id:7,title:"هيكل كتاب إلكتروني",body:`العنوان: [اسم الكتاب]
+الجمهور: [من سيقرأه]
+
+المقدمة — لماذا كتبتُ هذا الدليل
+الفصل 1: [المفهوم الأساسي] — 3 صفحات
+الفصل 2: [أول خطوة عملية] — 4 صفحات + مثال
+الفصل 3: [الخطوة الثانية] — 4 صفحات + لقطة شاشة
+الفصل 4: [الأخطاء الشائعة] — 2 صفحة
+الفصل 5: [خطة تطبيق من 7 أيام] — جدول
+الخاتمة — ماذا تفعل الآن + رابط المنتج التالي
+الملحق: [قائمة تحقق / ملفات إضافية]`,},
+{id:8,title:"وصف قالب Notion",body:`# 📊 لوحة [اسم القالب]
+
+مرحباً! هذا قالبك الجديد. استخدمه هكذا:
+
+## 🚀 البداية السريعة
+1. اضغط "Duplicate" لنسخ القالب إلى حسابك.
+2. افتح صفحة "ابدأ من هنا" واملأ 3 حقول فقط.
+3. أضف أول مهمة في جدول "المهام".
+
+## 📑 الأقسام
+| القسم | الوظيفة |
+|---|---|
+| ابدأ من هنا | الإعداد الأولي |
+| المهام | متابعة اليوم |
+| الميزانية | تسجيل المصروفات |
+| الملاحظات | أفكارك |
+
+© [اسمك] — تحديثات مجانية: [رابط]`,},
+{id:9,title:"طلب شهادة عميل",body:`الموضوع: رأيك من فضلك؟ (سطر واحد فقط 😊)
+
+مرحباً [الاسم]،
+
+هل استخدمت [اسم المنتج]؟ إن كان نعم، هل تكتب لي سطراً واحداً أضعه في صفحة المنتج؟
+فقط جملة مثل: "ساعدني في [النتيجة] خلال [الوقت]."
+
+إن لم يعجبك المنتج، أخبرني بالسبب وسأصلحه مجاناً.
+
+شكراً،
+[اسمك]`,},
+{id:10,title:"خطة تسويق أسبوعية",body:`الأسبوع: من [تاريخ] إلى [تاريخ]
+
+| اليوم | المنصة | المحتوى | الهدف |
+|---|---|---|---|
+| الأحد | بريد | نصيحة + رابط المنتج | بيع مباشر |
+| الإثنين | تويتر | لقطة من المنتج | وعي |
+| الثلاثاء | إنستغرام | من خلف الكواليس | ثقة |
+| الأربعاء | مجتمع | أجب عن سؤال | توجيه للمنتج |
+| الخميس | تويتر | شهادة عميل | إثبات اجتماعي |
+| الجمعة | بريد | كوبون ينتهي غداً | استعجال |
+| السبت | — | راحة + مراجعة الأرقام | تقييم |
+
+مؤشرات الأسبوع: زيارات [عدد] | مبيعات [عدد] | بريدات [عدد]`,},
+{id:11,title:"رسالة خدمة عملاء",body:`الموضوع: تم إرسال رابط جديد ✅
+
+مرحباً [الاسم]،
+
+آسف لواجهتك مشكلة في تحميل [اسم المنتج]. أرفقتُ رابطاً بديلاً:
+🔗 [رابط بديل]
+
+جرّبه الآن، وإن استمرت المشكلة أخبرني بنوع الجهاز [هاتف/كمبيوتر] وسأحلها فوراً.
+
+شكراً لصبرك،
+[اسمك]`,},
+{id:12,title:"كوبون وعرض",body:`🎁 عرض الإطلاق — [اسم المنتج]
+السعر الأصلي: [Y]$ → السعر الآن: [X]$
+الكود: [CODE]
+ينتهي في: [تاريخ]
+الشروط: كوبون واحد لكل عميل، غير قابل للدمج مع عروض أخرى.`,},
+{id:13,title:"الأسئلة الشائعة FAQ",body:`س: متى أستلم المنتج؟
+ج: فوراً بعد الدفع، يظهر رابط التحميل ويصلك ببريدك.
+
+س: هل الملف قابل للتعديل؟
+ج: نعم، يمكنك تعديله بالكامل.
+
+س: هل أحتاج برنامجاً مدفوعاً؟
+ج: [لا — يعمل على Notion المجاني].
+
+س: هل هناك تحديثات؟
+ج: نعم، كل مشتري يحصل عليها مجاناً.
+
+س: ماذا إن لم يناسبني؟
+ج: راسلني خلال 7 أيام وأستبدله لك أو أردّ المبلغ.`}
+];
+
+const STEPS=[
+["💡","اختر فكرة","ideas"],["🎯","قيّمها","evaluate"],["🛠️","ابنِ المنتج","plan"],
+["🏪","جهّز المتجر","plan"],["📣","انشر مجاناً","marketing"],["📊","تابع وحسّن","tracker"]];
+const PHASES=[
+["💡","اختر فكرة","من بنك الـ 32 فكرة أو أفضل 5 أفكار","ideas"],
+["🎯","قيّمها","امنحها درجة من 25 لتقرر الاستمرار","evaluate"],
+["🛠️","ابنِها","نسخة أولى ثم اختبار مع 3 أشخاص","plan"],
+["🏪","جهّز المتجر","Payhip أو Gumroad بخطوات بسيطة","plan"],
+["📣","انشر مجاناً","روتين أسبوعي ومحتوى 1 ← 10","marketing"],
+["📊","تابع وحسّن","سجّل أرقامك وراجع كل جمعة","tracker"]];
+const WIZARD=[
+["مرحباً بك 👋","هذا الموقع يجمع كل ما تحتاجه: أفكار، تقييم، نماذج، وبرنامج تسويق مجاني. اضغط «التالي» لجولة سريعة."],
+["الخطوة 1 — اختر فكرة","افتح «بنك الأفكار»، ابحث وصفِّ حسب النوع، ثم اختر فكرة واحدة فقط."],
+["الخطوة 2 — قيّمها","في «تقييم الفكرة» امنح 5 معايير درجة من 1 إلى 5. إن حصلت على 18 فأكثر — ابدأ."],
+["الخطوة 3 — ابنِها وأنشئ متجرك","«خطة التنفيذ» فيها بناء المنتج، التسعير، إعداد المتجر، وعناصر صفحة البيع."],
+["الخطوة 4 — انسخ النماذج","في «النماذج» املأ الفراغات الصفراء وانسخ الوصف وصفحة البيع ورسائل البريد."],
+["الخطوة 5 — سوّق بصفر مال","«التسويق المجاني» فيه خطة 90 يوماً وروتين أسبوعي ونظام محتوى 1 ← 10."],
+["الخطوة 6 — تابع تقدّمك","في «المتابعة» سجّل زياراتك ومبيعاتك، وعلّم المهام المنجزة. بياناتك محفوظة تلقائياً."]
+];
+
+/* ========== STATE ========== */
+const KEY="dgp_workspace_v1";
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){state={}}
+state.scores=state.scores||[3,3,3,3,3];
+state.checks=state.checks||{};
+state.metrics=state.metrics||[];
+state.notes=state.notes||"";
+state.selected=state.selected||null;
+state.approved=state.approved||false;
+state.fills=state.fills||{};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2600)}
+
+/* ========== NAV ========== */
+const TITLES={dashboard:"لوحة البداية",ideas:"بنك الأفكار",evaluate:"تقييم الفكرة",plan:"خطة التنفيذ",templates:"النماذج الجاهزة",marketing:"التسويق المجاني",tracker:"المتابعة والقياس",launch:"الإطلاق"};
+function go(view){
+  $$(".view").forEach(v=>v.classList.toggle("active",v.dataset.view===view));
+  $$(".nav-item").forEach(n=>n.classList.toggle("active",n.dataset.go===view));
+  $("#pageTitle").textContent=TITLES[view]||"";
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(view==="tracker")renderTracker();
+  if(view==="launch")renderSummary();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
+
+/* ========== DASHBOARD ========== */
+function renderDashboard(){
+  $("#stepper").innerHTML=STEPS.map((s,i)=>`<button class="step" data-go="${s[2]}"><div class="n">${i+1}</div><strong>${s[1]}</strong><small>${s[0]}</small></button>`).join("");
+  $("#phaseGrid").innerHTML=PHASES.map(p=>`<div class="phase"><div class="ic">${p[0]}</div><h4>${p[1]}</h4><p>${p[2]}</p><button class="btn sm" data-go="${p[3]}">افتح ←</button></div>`).join("");
+  updateProgress();
+}
+
+/* ========== IDEAS ========== */
+let ideaCat="all";
+function renderIdeas(){
+  const q=$("#ideaSearch").value.trim();
+  const list=IDEAS.filter(i=>(ideaCat==="all"||i.cat===ideaCat)&&(!q||i.title.includes(q)));
+  $("#ideaGrid").innerHTML=list.map(i=>`<div class="idea">
+    <div class="top"><span class="n">#${String(i.n).padStart(2,"0")}</span><span class="badge">${CATS[i.cat]}</span></div>
+    <div class="ttl">${esc(i.title)}</div>
+    <button class="btn sm primary" data-pick="${i.n}">قيّم هذه الفكرة ←</button>
+  </div>`).join("")||`<p class="muted">لا توجد نتائج مطابقة.</p>`;
+  $$("[data-pick]").forEach(b=>b.onclick=()=>{
+    const n=+b.dataset.pick;state.selected=IDEAS.find(i=>i.n===n).title;state.approved=false;save();
+    toast("تم اختيار الفكرة — انتقل إلى التقييم");go("evaluate");renderEval();
+  });
+}
+$$("#ideaSearch").forEach(el=>el.addEventListener("input",renderIdeas));
+$$(".filters .tab").forEach(b=>b.onclick=()=>{
+  $$(".filters .tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+  ideaCat=b.dataset.cat;renderIdeas();
+});
+
+/* ========== EVALUATE ========== */
+function renderEval(){
+  $("#selectedBox").innerHTML=state.selected
+    ? `الفكرة المختارة: <strong>${esc(state.selected)}</strong> — <button class="btn sm ghost" data-go="ideas">تغيير الفكرة</button>`
+    : `لم تختر فكرة بعد. <button class="btn sm primary" data-go="ideas">اختر من بنك الأفكار ←</button>`;
+  $("#criteriaBox").innerHTML=CRITERIA.map((c,i)=>`<div class="criteria">
+    <div class="head"><span>${i+1}. ${c[0]}</span><span class="v" id="cv${i}">${state.scores[i]} / 5</span></div>
+    <div class="q">${c[1]}</div>
+    <input type="range" min="1" max="5" value="${state.scores[i]}" data-score="${i}">
+  </div>`).join("");
+  $$("[data-score]").forEach(s=>s.oninput=()=>{
+    state.scores[+s.dataset.score]=+s.value;save();updateEval();
+  });
+  updateEval();
+}
+function updateEval(){
+  const total=state.scores.reduce((a,b)=>a+b,0);
+  $("#evalScore").textContent=total;
+  $("#evalRing").style.background=`conic-gradient(${total>=18?"var(--accent2)":"var(--warn)"} ${total*4}%,#e6edf5 0)`;
+  const d=$("#evalDecision");
+  d.textContent=total>=18?"✅ ابدأ — الفكرة قوية":"⚠️ عدّل أو أجّل";
+  d.className="decision "+(total>=18?"go":"no");
+}
+$("#approveBtn").onclick=()=>{
+  if(!state.selected){toast("اختر فكرة أولاً من بنك الأفكار");go("ideas");return}
+  const total=state.scores.reduce((a,b)=>a+b,0);
+  if(total<18&&!confirm("درجتك أقل من 18. هل تريد اعتمادها رغم ذلك؟"))return;
+  state.approved=true;state.checks.c6=true;save();updateProgress();
+  toast("تم اعتماد الفكرة — بالتوفيق!");go("plan");
+};
+
+/* ========== TABS ========== */
+function bindTabs(wrap){
+  const root=$(wrap).closest(".view");
+  $$(`${wrap} .tab`).forEach(t=>t.onclick=()=>{
+    $$(`${wrap} .tab`).forEach(x=>x.classList.remove("active"));t.classList.add("active");
+    $$(".pane",root).forEach(p=>p.classList.toggle("active",p.dataset.pane===t.dataset.pane));
+  });
+}
+bindTabs("#planTabs");
+bindTabs("#mkTabs");
+
+/* ========== TEMPLATES ========== */
+let curTpl=1,fillMode=false;
+function renderTplList(){
+  $("#tplList").innerHTML=TEMPLATES.map(t=>`<button class="tpl-item ${t.id===curTpl?"active":""}" data-tpl="${t.id}">${t.id}. ${t.title}</button>`).join("");
+  $$("[data-tpl]").forEach(b=>b.onclick=()=>{curTpl=+b.dataset.tpl;renderTplList();renderTpl()});
+}
+function keysOf(body){return [...new Set(body.match(/\[[^\]]+\]/g)||[])]}
+function renderTpl(){
+  const t=TEMPLATES.find(x=>x.id===curTpl);
+  let text=t.body;
+  const fills=state.fills[t.id]||{};
+  keysOf(t.body).forEach(k=>{if(fills[k])text=text.split(k).join(fills[k])});
+  $("#tplPreview").innerHTML=esc(text).replace(/\[([^\]]+)\]/g,"<mark>[$1]</mark>");
+  if(fillMode){
+    $("#fillBox").style.display="block";
+    $("#fillBox").innerHTML=`<div class="grid g2">${keysOf(t.body).map(k=>`<div class="field"><label>${esc(k)}</label><input type="text" data-fill="${esc(k)}" value="${esc(fills[k]||"")}"></div>`).join("")}</div>`;
+    $$("[data-fill]").forEach(inp=>inp.oninput=()=>{
+      const k=inp.dataset.fill;state.fills[t.id]=state.fills[t.id]||{};
+      state.fills[t.id][k]=inp.value;save();renderTpl();
+    });
+  }else $("#fillBox").style.display="none";
+}
+$("#tplToggle").onclick=()=>{fillMode=!fillMode;$("#tplToggle").textContent=fillMode?"👁️ إخفاء التعبئة":"✏️ تعبئة الفراغات";renderTpl()};
+$("#tplReset").onclick=()=>{delete state.fills[curTpl];save();renderTpl();toast("تمت إعادة ضبط النموذج")};
+$("#tplCopy").onclick=async()=>{
+  const t=TEMPLATES.find(x=>x.id===curTpl);let text=t.body;const fills=state.fills[t.id]||{};
+  keysOf(t.body).forEach(k=>{if(fills[k])text=text.split(k).join(fills[k])});
+  try{await navigator.clipboard.writeText(text)}
+  catch(e){const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}
+  toast("تم نسخ النص ✅");
+};
+
+/* ========== TRACKER ========== */
+function allChecks(){return CHECKS.flatMap(g=>g[1])}
+function updateProgress(){
+  const items=allChecks(),done=items.filter(i=>state.checks[i[0]]).length;
+  const pct=Math.round(done/items.length*100);
+  $("#doneCount").textContent=done;$("#totalCount").textContent=items.length;
+  $("#bigPct").textContent=pct+"%";
+  $("#bigRing").style.background=`conic-gradient(var(--accent2) ${pct}%,#e6edf5 0)`;
+  return {done,total:items.length,pct};
+}
+function renderTracker(){
+  $("#notes").value=state.notes;
+  $("#checkBox").innerHTML=CHECKS.map(g=>{
+    const done=g[1].filter(i=>state.checks[i[0]]).length,pct=Math.round(done/g[1].length*100);
+    return `<div class="check-group"><h4>${g[0]}</h4><div class="p">${done} من ${g[1].length} مكتملة</div>
+      ${g[1].map(i=>`<label class="chk ${state.checks[i[0]]?"done":""}"><input type="checkbox" data-check="${i[0]}" ${state.checks[i[0]]?"checked":""}> <span>${i[1]}</span></label>`).join("")}
+      <div class="bar"><i style="width:${pct}%"></i></div></div>`;
+  }).join("");
+  $$("[data-check]").forEach(c=>c.onchange=()=>{state.checks[c.dataset.check]=c.checked;save();renderTracker();updateProgress();toast(c.checked?"أحسنت! ✅":"تم إلغاء التعليق")});
+  const rows=state.metrics.map((m,i)=>`<tr><td>${esc(m.week)}</td><td>${m.visits}</td><td>${m.subs}</td><td>${m.sales}</td><td><button class="btn sm danger" data-del="${i}">حذف</button></td></tr>`).join("");
+  $("#metricsTable").innerHTML=`<tr><th>الأسبوع</th><th>الزيارات</th><th>المشتركون</th><th>المبيعات</th><th></th></tr>`+(rows||`<tr><td colspan="5" class="center muted">لا توجد بيانات بعد — أضف أول أسبوع.</td></tr>`);
+  $$("[data-del]").forEach(b=>b.onclick=()=>{state.metrics.splice(+b.dataset.del,1);save();renderTracker()});
+  const max=Math.max(1,...state.metrics.map(m=>m.visits));
+  $("#chartBox").innerHTML=state.metrics.length
+    ? state.metrics.map(m=>`<div class="b" style="height:${Math.max(3,m.visits/max*120)}px"><span>${esc(m.week.replace("الأسبوع ","أ"))}</span></div>`).join("")
+    : `<p class="muted center" style="margin:auto">الزيارات ستظهر هنا بعد أول إدخال</p>`;
+}
+$("#mAdd").onclick=()=>{
+  const w=$("#mWeek").value.trim()||`الأسبوع ${state.metrics.length+1}`;
+  state.metrics.push({week:w,visits:+$("#mVisits").value||0,subs:+$("#mSubs").value||0,sales:+$("#mSales").value||0});
+  ["mWeek","mVisits","mSubs","mSales"].forEach(id=>$("#"+id).value="");
+  save();renderTracker();toast("تمت إضافة الأسبوع 📊");
+};
+$("#notes").addEventListener("input",e=>{state.notes=e.target.value;save()});
+$("#resetAll").onclick=()=>{
+  if(!confirm("سيتم مسح كل البيانات المحفوظة. هل أنت متأكد؟"))return;
+  localStorage.removeItem(KEY);location.reload();
+};
+
+/* ========== LAUNCH ========== */
+function renderSummary(){
+  $("#sumIdea").textContent=state.selected?state.selected.slice(0,26)+"…":"—";
+  $("#sumScore").textContent=state.scores.reduce((a,b)=>a+b,0)+"/25";
+  $("#sumProgress").textContent=updateProgress().pct+"%";
+}
+
+/* ========== WIZARD ========== */
+let wi=0;
+function renderWiz(){
+  $("#wizTitle").textContent=WIZARD[wi][0];
+  $("#wizText").textContent=WIZARD[wi][1];
+  $("#wizBar").style.width=((wi+1)/WIZARD.length*100)+"%";
+  $("#wizPrev").style.visibility=wi===0?"hidden":"visible";
+  $("#wizNext").textContent=wi===WIZARD.length-1?"ابدأ العمل ✅":"التالي ←";
+}
+$("#wizPrev").onclick=()=>{if(wi>0){wi--;renderWiz()}};
+$("#wizNext").onclick=()=>{
+  if(wi<WIZARD.length-1){wi++;renderWiz()}
+  else{$("#wizard").classList.remove("show");go("tracker");toast("ابدأ الآن — أول خطوة هي الأهم 💪")}
+};
+$("#wizClose").onclick=()=>$("#wizard").classList.remove("show");
+$("#btnWizard").onclick=()=>{wi=0;renderWiz();$("#wizard").classList.add("show")};
+
+/* ========== INIT ========== */
+renderDashboard();renderIdeas();renderEval();renderTplList();renderTpl();renderTracker();renderSummary();
+</script>
+</body>
+</html>
