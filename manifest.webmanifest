@@ -1,0 +1,19 @@
+{
+  "name": "مساحة العمل الرقمية — Oussama Ettoukti",
+  "short_name": "مساحة العمل",
+  "description": "من الفكرة إلى أول بيع: 32 فكرة منتج رقمي، أداة تقييم، 13 نموذجاً جاهزاً، خطة تسويق 90 يوماً، ومتابعة مبيعات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f1419",
+  "theme_color": "#0f1419",
+  "categories": ["business", "productivity", "education"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

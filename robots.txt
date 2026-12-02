@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ettouktio.github.io/digital-product-workspace/sitemap.xml
