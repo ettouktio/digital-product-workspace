@@ -58,8 +58,8 @@
   --card:#0d0d16;
   --card-hover:#141420;
   --fg:#e8e8f0;
-  --fg-dim:#a0a0b8;
-  --muted:#8a8ab8;
+  --fg-dim:#c8c8e8;
+  --muted:#b8b8d8;
   --accent-cyan:#00ffd5;
   --accent-cyan-dim:#00ccaa;
   --accent-magenta:#ff00aa;
@@ -470,6 +470,13 @@ mark{background:var(--accent-yellow);color:#050508;padding:0 4px;border-radius:2
 hr{border:0;border-top:1px solid var(--border);margin:20px 0}
 .muted{color:var(--muted);font-size:.6875rem;font-family:var(--font-mono)}
 
+/* ===== Language Switcher ===== */
+.lang-switcher{display:flex;align-items:center;gap:4px;padding:4px;background:var(--bg-elev);border:1px solid var(--border);border-radius:4px}
+.lang-btn{padding:4px 10px;font-family:var(--font-mono);font-weight:600;font-size:.625rem;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-dim);background:transparent;border:none;border-radius:2px;cursor:pointer;transition:all .15s}
+.lang-btn:hover{color:var(--fg);background:var(--card)}
+.lang-btn.active{color:var(--accent-cyan);background:rgba(0,255,213,.15)}
+.lang-btn:focus-visible{outline:2px solid var(--accent-cyan);outline-offset:2px}
+
 @media print{.sidebar,.header,.mobile-overlay,.no-print{display:none!important}#main{margin:0;padding-top:0}.panel{display:block!important;page-break-after:always}.term-card{box-shadow:none;border:1px solid #333}body{background:#fff!important;color:#000}}
 
 /* Responsive */
@@ -560,6 +567,13 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
       <button class="header-nav-item" data-go="ideas">Ideas</button>
       <button class="header-nav-item" data-go="tracker">Tracker</button>
     </nav>
+  </div>
+  <div class="header-center" style="display:flex;align-items:center;justify-content:center">
+    <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Language selection">
+      <button class="lang-btn active" data-lang="ar" aria-pressed="true">AR</button>
+      <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      <button class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
   </div>
   <div class="header-right">
     <div class="header-actions">
@@ -1403,6 +1417,26 @@ $("#sidebarToggle").onclick=()=>{$("#sidebar").classList.add("open");$("#mobileO
 $("#sidebarClose").onclick=()=>{$("#sidebar").classList.remove("open");$("#mobileOverlay").classList.remove("visible");$("#sidebarToggle").setAttribute("aria-expanded","false")};
 $("#mobileOverlay").onclick=()=>{$("#sidebar").classList.remove("open");$("#mobileOverlay").classList.remove("visible");$("#sidebarToggle").setAttribute("aria-expanded","false")};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#sidebar").classList.remove("open");$("#mobileOverlay").classList.remove("visible");$("#sidebarToggle").setAttribute("aria-expanded","false")}});
+var langSwitcher = $("#langSwitcher");
+  if (langSwitcher) {
+    var langBtns = $$(".lang-btn");
+    var currentLang = localStorage.getItem('lang') || 'ar';
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      langBtns.forEach(function(btn) {
+        var isActive = btn.dataset.lang === lang;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+      document.documentElement.lang = lang;
+      document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    }
+    setLang(currentLang);
+    langBtns.forEach(function(btn) {
+      btn.onclick = function() { setLang(this.dataset.lang); };
+    });
+  }
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 </script>
 </body>
