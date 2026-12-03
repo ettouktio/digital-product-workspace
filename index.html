@@ -1393,7 +1393,7 @@ function renderLaunch(){
   $("#launchChecks").innerHTML=Object.entries({Product:LAUNCH_CHECKS.filter(c=>c.cat==="prod"),"Sales Page":LAUNCH_CHECKS.filter(c=>c.cat==="sales"),Marketing:LAUNCH_CHECKS.filter(c=>c.cat==="mkt"),"Post-Sale":LAUNCH_CHECKS.filter(c=>c.cat==="post")}).map(([cat,items])=>`<div class="check-group"><h4>${cat}</h4><p class="p">${cat==="Product"?"File ready, tested, covered, backed up.":cat==="Sales Page"?"Outcome headline, hook, demo, proof, guarantee, single CTA.":cat==="Marketing"?"Content scheduled, communities, email, discount, upsell.":"Welcome email, review ask, upsell, list management."}</p>`+items.map(c=>`<label class="chk ${state.tracker[c.id]?"done":""}"><input type="checkbox" data-l="${c.id}" ${state.tracker[c.id]?"checked":""}> ${esc(c.text)}</label>`).join("")+"</div>").join("");
   $$("[data-l]").forEach(c=>c.onchange=()=>{state.tracker[c.dataset.l]=c.checked;save();renderTracker();renderDashboard()});
 }
-$("#lnchVisitors,#lnchSales,#lnchRevenue").forEach(el=>el.oninput=()=>{state.launch[el.id.replace("lnch","").toLowerCase()]=Number(el.value)||0;save()});
+$$("#lnchVisitors,#lnchSales,#lnchRevenue").forEach(el=>el.oninput=()=>{state.launch[el.id.replace("lnch","").toLowerCase()]=Number(el.value)||0;save()});
 $("#lnchSave").onclick=()=>{state.launch.date=new Date().toISOString().slice(0,10);save();toast("LAUNCH METRICS SAVED")};
 
 function renderAll(){renderDashboard();renderIdeas();renderEvaluate();renderPlan();renderTemplates();renderMarketing();renderTracker();renderLaunch();}
