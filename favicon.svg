@@ -1,13 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Digital Product Workspace">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5dc9b8"/>
-      <stop offset="1" stop-color="#3d7d73"/>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00ffd5"/>
+      <stop offset="100%" style="stop-color:#00ccaa"/>
     </linearGradient>
+    <linearGradient id="magentaGrad" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff00aa"/>
+      <stop offset="100%" style="stop-color:#cc0088"/>
+    </linearGradient>
+    <linearGradient id="yellowGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ffea00"/>
+      <stop offset="100%" style="stop-color:#ffcc00"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
-  <rect width="64" height="64" rx="14" fill="url(#g)"/>
-  <rect x="9" y="9" width="46" height="46" rx="9" fill="#0f1419"/>
-  <g fill="none" stroke="#5dc9b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(17 17) scale(1.25)">
-    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-  </g>
+  <!-- Dark terminal background -->
+  <rect x="2" y="2" width="96" height="96" rx="8" fill="#050508" stroke="url(#cyanGrad)" stroke-width="2"/>
+  <!-- Terminal header bar -->
+  <rect x="6" y="6" width="88" height="12" rx="2" fill="#0d0d16"/>
+  <!-- Three dots -->
+  <circle cx="14" cy="12" r="2.5" fill="#ff00aa" filter="url(#glow)"/>
+  <circle cx="22" cy="12" r="2.5" fill="#ffea00" filter="url(#glow)"/>
+  <circle cx="30" cy="12" r="2.5" fill="#00ffd5" filter="url(#glow)"/>
+  <!-- Code brackets with neon glow -->
+  <text x="50" y="58" font-family="monospace" font-size="36" font-weight="bold" fill="url(#cyanGrad)" text-anchor="middle" dominant-baseline="middle" filter="url(#glow)">&lt;/&gt;</text>
+  <!-- Accent line -->
+  <line x1="20" y1="72" x2="80" y2="72" stroke="url(#magentaGrad)" stroke-width="2" stroke-linecap="round" filter="url(#glow)"/>
+  <!-- Small status indicators -->
+  <circle cx="25" cy="82" r="3" fill="#00ffd5" filter="url(#glow)"/>
+  <circle cx="50" cy="82" r="3" fill="#ffea00" filter="url(#glow)"/>
+  <circle cx="75" cy="82" r="3" fill="#ff00aa" filter="url(#glow)"/>
 </svg>
