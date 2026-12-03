@@ -1283,7 +1283,7 @@ function renderLaunch(){
   $("#lnchSales").value=state.launch.sales||0;
   $("#lnchRevenue").value=state.launch.revenue||0;
 }
-$("#lnchVisitors,#lnchSales,#lnchRevenue").forEach(el=>el.oninput=()=>{state.launch[el.id.replace("lnch","").toLowerCase()]=Number(el.value)||0;save()});
+$$("#lnchVisitors,#lnchSales,#lnchRevenue").forEach(el=>el.oninput=()=>{state.launch[el.id.replace("lnch","").toLowerCase()]=Number(el.value)||0;save()});
 $("#lnchSave").onclick=()=>{state.launch.date=new Date().toISOString().slice(0,10);save();toast("حُفظت نتائج الإطلاق")};
 
 function renderAll(){renderDashboard();renderIdeas();renderEvaluate();renderPlan();renderTemplates();renderMarketing();renderTracker();renderLaunch();}
