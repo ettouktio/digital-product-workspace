@@ -6,7 +6,7 @@
 <meta name="description" content="مساحة العمل الرقمية لأسامة التكتي - من الفكرة إلى أول بيع في مسار واحد منظّم">
 <title>اسامة التكتي — مساحة العمل الرقمية</title>
 <meta name="author" content="Oussama Ettoukti">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#0a0a0f">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ettouktio.github.io/digital-product-workspace/">
@@ -49,340 +49,473 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* ===== MODERN SAAS/BUSINESS DESIGN SYSTEM ===== */
+/* ===== NEON TERMINAL / CYBERPUNK THEME ===== */
 :root{
-  --bg-base:#0f172a; --bg-elev:#111827; --bg-card:#1e293b; --bg-card-hover:#263448;
-  --accent-amber:#f59e0b; --accent-amber-dim:#d97706; --accent-amber-bright:#fbbf24;
-  --accent-cyan:#06b6d4; --accent-cyan-dim:#0891b2; --accent-cyan-bright:#22d3ee;
-  --accent-emerald:#10b981; --accent-emerald-dim:#059669; --accent-emerald-bright:#34d399;
-  --text-white:#f8fafc; --text-silver:#cbd5e1; --text-muted:#94a3b8; --text-dim:#7d9abf;
-  --border-subtle:#334155; --border-focus:#f59e0b; --border-cyan:#06b6d4; --border-emerald:#10b981;
-  --shadow-sm:0 1px 3px rgba(0,0,0,.3); --shadow-md:0 4px 12px rgba(0,0,0,.35);
-  --shadow-lg:0 12px 32px rgba(0,0,0,.4); --shadow-xl:0 20px 48px rgba(0,0,0,.45);
-  --shadow-glow-amber:0 0 24px rgba(245,158,11,.15); --shadow-glow-cyan:0 0 24px rgba(6,182,212,.15);
-  --radius-sm:6px; --radius-md:10px; --radius-lg:16px; --radius-xl:24px;
-  --transition-fast:100ms ease; --transition-base:180ms ease; --transition-slow:320ms cubic-bezier(.16,1,.3,1);
-  --font-sans:'Space Grotesk',system-ui,sans-serif; --font-ar:'Tajawal',system-ui,sans-serif; --font-mono:'JetBrains Mono',monospace;
-  --container-max:1320px; --nav-width:290px; --header-h:72px;
+  --bg:#050508;
+  --bg-elev:#0a0a12;
+  --card:#0d0d16;
+  --card-hover:#141420;
+  --fg:#e8e8f0;
+  --fg-dim:#a0a0b8;
+  --muted:#585878;
+  --accent-cyan:#00ffd5;
+  --accent-cyan-dim:#00ccaa;
+  --accent-magenta:#ff00aa;
+  --accent-magenta-dim:#cc0088;
+  --accent-yellow:#ffea00;
+  --accent-yellow-dim:#ccbb00;
+  --accent-green:#39ff14;
+  --border:#1a1a2e;
+  --border-bright:#2a2a44;
+  --shadow:0 0 0 1px rgba(0,255,213,.05), 0 8px 32px rgba(0,0,0,.6);
+  --shadow-glow-cyan:0 0 30px rgba(0,255,213,.3), 0 0 60px rgba(0,255,213,.15);
+  --shadow-glow-magenta:0 0 30px rgba(255,0,170,.3), 0 0 60px rgba(255,0,170,.15);
+  --shadow-glow-yellow:0 0 30px rgba(255,234,0,.3), 0 0 60px rgba(255,234,0,.15);
+  --radius:4px;
+  --radius-lg:8px;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace;
+  --font-ui:'Space Grotesk',system-ui,sans-serif;
+  --font-ar:'Tajawal',system-ui,sans-serif;
+  --max:1400px;
+  --sidebar-w:280px;
+  --header-h:64px;
 }
-
 *, *::before, *::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--header-h)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*, *::before, *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 body{
   font-family:var(--font-ar);
-  background:var(--bg-base);
-  color:var(--text-silver);
+  background:var(--bg);
+  color:var(--fg-dim);
   line-height:1.7;
-  font-size:15px;
+  font-size:14px;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
 
-/* Clean grid pattern background */
+/* Scanlines overlay */
 body::before{
-  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.04;
-  background-image:
-    linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
-  background-size:48px 48px;
+  content:"";position:fixed;inset:0;z-index:10000;pointer-events:none;opacity:.06;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,0),rgba(0,0,0,0) 2px,rgba(0,0,0,.15) 2px,rgba(0,0,0,.15) 4px);
+  animation:scanline 8s linear infinite;
 }
+@keyframes scanline{0%{background-position:0 0}100%{background-position:0 400px}}
 
-/* Subtle gradient orbs */
+/* Grid background */
 body::after{
-  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(ellipse 600px 400px at 100% 0%,rgba(245,158,11,.08),transparent 55%),
-    radial-gradient(ellipse 500px 300px at 0% 100%,rgba(6,182,212,.06),transparent 50%);
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.03;
+  background-image:
+    linear-gradient(rgba(0,255,213,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,213,.05) 1px,transparent 1px);
+  background-size:40px 40px;
 }
 
-::selection{background:rgba(245,158,11,.3);color:#0f172a}
+::selection{background:var(--accent-cyan);color:#050508}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:none;background:none}
 input,textarea,select{font-family:inherit;font-size:1rem}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.container{width:100%;max-width:var(--container-max);margin:0 auto;padding:0 24px}
 
-h1,h2,h3,h4,h5,h6{font-family:var(--font-sans);font-weight:600;line-height:1.2;color:var(--text-white)}
-h1{font-size:clamp(2.5rem,5vw,4rem);letter-spacing:-.02em}
-h2{font-size:clamp(1.75rem,3.5vw,2.5rem);letter-spacing:-.01em}
-h3{font-size:clamp(1.25rem,2.5vw,1.5rem)}
-p{color:var(--text-silver)}
-.text-muted{color:var(--text-muted)}
-.text-amber{color:var(--accent-amber)}
+h1,h2,h3,h4,h5,h6{font-family:var(--font-ui);font-weight:700;line-height:1.15;color:var(--fg)}
+h1{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.375rem,3vw,2rem);letter-spacing:-.01em}
+h3{font-size:clamp(1rem,2vw,1.25rem)}
+p{color:var(--fg-dim)}
+.text-muted{color:var(--muted)}
 .text-cyan{color:var(--accent-cyan)}
-.text-emerald{color:var(--accent-emerald)}
-.mono{font-family:var(--font-mono);font-size:.875rem}
+.text-magenta{color:var(--accent-magenta)}
+.text-yellow{color:var(--accent-yellow)}
+.text-green{color:var(--accent-green)}
+.mono{font-family:var(--font-mono);font-size:.8125rem}
 
-/* ===== Buttons ===== */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:var(--radius-md);font-weight:500;font-size:.875rem;letter-spacing:.01em;transition:all var(--transition-base);position:relative;overflow:hidden}
-.btn::before{content:'';position:absolute;inset:0;opacity:0;background:linear-gradient(135deg,rgba(255,255,255,.1),transparent);transition:opacity var(--transition-base)}
-.btn:hover::before{opacity:1}
-.btn:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px}
-.btn-primary{background:linear-gradient(135deg,var(--accent-amber),var(--accent-amber-dim));color:#0f172a;box-shadow:var(--shadow-md),var(--shadow-glow-amber)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg),var(--shadow-glow-amber)}
-.btn-primary:active{transform:translateY(0)}
-.btn-cyan{background:linear-gradient(135deg,var(--accent-cyan),var(--accent-cyan-dim));color:#0f172a;box-shadow:var(--shadow-md),var(--shadow-glow-cyan)}
-.btn-cyan:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg),var(--shadow-glow-cyan)}
-.btn-secondary{background:var(--bg-card);color:var(--text-silver);border:1px solid var(--border-subtle)}
-.btn-secondary:hover{background:var(--bg-card-hover);border-color:var(--accent-amber-dim);color:var(--text-white)}
-.btn-ghost{color:var(--text-silver);padding:8px 14px}
-.btn-ghost:hover{color:var(--accent-amber);background:rgba(245,158,11,.08)}
-.btn-sm{padding:8px 14px;font-size:.8125rem}
-.btn-danger{background:transparent;color:#ef4444;border:1px solid rgba(239,68,68,.4)}
-.btn-danger:hover{background:rgba(239,68,68,.1);border-color:#ef4444}
+/* ===== Buttons - Terminal Style ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 20px;border-radius:var(--radius);
+  font-weight:600;font-size:.8125rem;letter-spacing:.05em;text-transform:uppercase;
+  transition:all .15s ease;position:relative;overflow:hidden;
+  border:1px solid currentColor;
+}
+.btn::before{content:'';position:absolute;inset:0;background:currentColor;opacity:0;transform:scaleX(0);transform-origin:left;transition:transform .2s ease,opacity .2s}
+.btn span{position:relative;z-index:1}
+.btn:hover::before{opacity:1;transform:scaleX(1)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid var(--accent-cyan);outline-offset:2px}
+.btn-primary{color:var(--accent-cyan);background:transparent}
+.btn-primary:hover{color:#050508;background:var(--accent-cyan);box-shadow:var(--shadow-glow-cyan)}
+.btn-secondary{color:var(--accent-magenta);background:transparent}
+.btn-secondary:hover{color:#050508;background:var(--accent-magenta);box-shadow:var(--shadow-glow-magenta)}
+.btn-warning{color:var(--accent-yellow);background:transparent}
+.btn-warning:hover{color:#050508;background:var(--accent-yellow);box-shadow:var(--shadow-glow-yellow)}
+.btn-ghost{color:var(--fg-dim);border-color:transparent;padding:8px 12px}
+.btn-ghost:hover{color:var(--accent-cyan);background:rgba(0,255,213,.05)}
+.btn-sm{padding:6px 14px;font-size:.7rem}
+.btn-danger{color:var(--accent-magenta);border-color:var(--accent-magenta);background:transparent}
+.btn-danger:hover{color:#050508;background:var(--accent-magenta)}
 
-/* ===== Navigation Sidebar - Modern Dashboard Style ===== */
-.nav{position:fixed;top:0;right:0;bottom:0;width:var(--nav-width);z-index:1000;background:var(--bg-elev);border-left:1px solid var(--border-subtle);display:flex;flex-direction:column;transition:transform var(--transition-slow) cubic-bezier(.16,1,.3,1);box-shadow:var(--shadow-xl)}
-.nav.closed{transform:translateX(100%)}
-.nav__header{padding:24px;border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;gap:12px}
-.nav__logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem;color:var(--text-white);letter-spacing:-.02em}
-.nav__logo-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--accent-amber),var(--accent-amber-dim));border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;box-shadow:var(--shadow-glow-amber)}
-.nav__logo-icon::after{content:'';position:absolute;inset:2px;background:var(--bg-base);border-radius:6px}
-.nav__logo-icon svg{position:relative;z-index:1;width:20px;height:20px;stroke:#0f172a}
-.nav__menu{flex:1;padding:16px 12px;overflow-y:auto}
-.nav__label{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-amber);padding:8px 12px 10px}
-.nav__item{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:var(--radius-md);font-weight:500;font-size:.9375rem;color:var(--text-silver);transition:all var(--transition-fast);text-align:right;position:relative}
-.nav__item:hover,.nav__item:focus-visible{color:var(--accent-amber);background:rgba(245,158,11,.08)}
-.nav__item.active{background:rgba(245,158,11,.12);color:var(--accent-amber)}
-.nav__item .ic{width:24px;text-align:center;color:var(--accent-amber);font-size:1.125rem}
-.nav__item .badge{margin-right:auto;background:rgba(245,158,11,.16);font-size:.7rem;padding:2px 7px;border-radius:4px;color:var(--accent-amber-bright);font-weight:600}
-.nav__footer{padding:16px 24px 24px;font-size:.8125rem;line-height:1.9;color:var(--text-dim);border-top:1px solid var(--border-subtle)}
+/* ===== Sidebar - Terminal Panel ===== */
+.sidebar{
+  position:fixed;top:0;right:0;bottom:0;width:var(--sidebar-w);z-index:1000;
+  background:var(--bg-elev);
+  border-left:1px solid var(--border);
+  display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .3s cubic-bezier(.16,1,.3,1);
+  box-shadow:var(--shadow);
+  font-family:var(--font-mono);
+  font-size:.8125rem;
+}
+.sidebar.open{transform:translateX(0)}
+.sidebar-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px;border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg,var(--bg-elev),var(--bg));
+}
+.sidebar-title{
+  display:flex;align-items:center;gap:8px;
+  font-weight:700;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent-cyan);
+}
+.sidebar-title::before{content:'>';color:var(--accent-magenta)}
+.sidebar-close{display:none;width:36px;height:36px;border-radius:var(--radius);align-items:center;justify-content:center;color:var(--fg-dim);background:var(--card);border:1px solid var(--border)}
+.sidebar-close:hover{background:var(--card-hover);color:var(--accent-cyan);border-color:var(--accent-cyan)}
+.sidebar-menu{flex:1;padding:12px;overflow-y:auto}
+.sidebar-section{margin-bottom:16px}
+.sidebar-label{font-size:.625rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);padding:8px 8px 4px}
+.sidebar-item{
+  display:flex;align-items:center;gap:10px;width:100%;
+  padding:10px 12px;border-radius:var(--radius);
+  font-weight:500;font-size:.8125rem;color:var(--fg-dim);
+  transition:all .1s;text-align:right;white-space:nowrap;
+  border:1px solid transparent;
+}
+.sidebar-item:hover,.sidebar-item:focus-visible{
+  color:var(--fg);background:var(--card);border-color:var(--border-bright);
+}
+.sidebar-item.active{
+  color:var(--accent-cyan);background:rgba(0,255,213,.05);border-color:var(--accent-cyan);
+}
+.sidebar-item .ic{width:20px;text-align:center;font-size:1rem;color:var(--accent-cyan);font-family:var(--font-mono)}
+.sidebar-item .badge{
+  margin-right:auto;font-size:.625rem;padding:2px 6px;
+  border-radius:2px;background:rgba(0,255,213,.1);color:var(--accent-cyan);
+  font-weight:700;border:1px solid var(--accent-cyan);
+}
+.sidebar-footer{
+  padding:12px 16px;border-top:1px solid var(--border);
+  font-size:.6875rem;line-height:1.7;color:var(--muted);text-align:center;
+  font-family:var(--font-mono);
+}
 
-/* Mobile Menu Toggle */
-.nav__toggle{display:none;width:44px;height:44px;border-radius:var(--radius-sm);align-items:center;justify-content:center;color:var(--text-silver);background:var(--bg-card);border:1px solid var(--border-subtle);position:fixed;left:20px;top:50%;transform:translateY(-50%);z-index:1100}
-.nav__toggle:hover{background:var(--bg-card-hover);color:var(--accent-amber)}
-.nav__toggle svg{width:24px;height:24px;stroke-width:2.5;transition:transform var(--transition-base);pointer-events:none}
-.nav__toggle[aria-expanded="true"] svg{transform:rotate(90deg)}
-.mobile-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;visibility:hidden;transition:all var(--transition-base);z-index:950}
+/* Mobile Toggle */
+.sidebar-toggle{
+  display:none;position:fixed;left:16px;top:50%;transform:translateY(-50%);
+  width:44px;height:44px;border-radius:var(--radius);
+  align-items:center;justify-content:center;
+  color:var(--fg-dim);background:var(--card);
+  border:1px solid var(--border);z-index:1100;
+  font-family:var(--font-mono);
+}
+.sidebar-toggle:hover{background:var(--card-hover);color:var(--accent-cyan);border-color:var(--accent-cyan)}
+.sidebar-toggle svg{width:20px;height:20px;pointer-events:none}
+.mobile-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);opacity:0;visibility:hidden;transition:all .2s;z-index:950}
 .mobile-overlay.visible{opacity:1;visibility:visible}
 
-/* ===== Main Content ===== */
-#main{margin-right:var(--nav-width);min-height:100vh;transition:margin var(--transition-base)}
-.topbar{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border-subtle);padding:14px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.topbar h2{margin:0;font-size:1.125rem;font-weight:700;color:var(--text-white);font-family:var(--font-sans)}
-.topbar .spacer{flex:1}
-.topbar-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* ===== Header Bar ===== */
+.header{
+  position:fixed;top:0;inset-inline:0;z-index:100;height:var(--header-h);
+  background:rgba(5,5,8,.95);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:0 20px;font-family:var(--font-mono);
+  font-size:.75rem;
+}
+.header-left{display:flex;align-items:center;gap:16px}
+.header-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.8125rem;color:var(--fg);letter-spacing:.05em}
+.header-brand::before{content:'$';color:var(--accent-cyan);font-family:var(--font-mono)}
+.header-brand span{font-family:var(--font-ar)}
+.header-nav{display:flex;align-items:center;gap:4px}
+.header-nav-item{
+  padding:6px 12px;border-radius:var(--radius);
+  font-weight:500;font-size:.7rem;color:var(--fg-dim);
+  transition:all .1s;border:1px solid transparent;white-space:nowrap;
+}
+.header-nav-item:hover,.header-nav-item.active{
+  color:var(--accent-cyan);background:rgba(0,255,213,.05);border-color:var(--accent-cyan);
+}
+.header-right{display:flex;align-items:center;gap:8px}
+.header-actions{display:flex;align-items:center;gap:6px}
 
-/* Content Area */
-.content{padding:32px 24px 64px;max-width:var(--container-max);margin:0 auto}
-.view{display:none;animation:fadeUp .35s ease forwards}
-.view.active{display:block}
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+/* ===== Main ===== */
+#main{margin-right:var(--sidebar-w);padding-top:calc(var(--header-h) + 8px);min-height:100vh;transition:margin .2s}
+.main-content{max-width:var(--max);margin:0 auto;padding:0 20px 60px}
+.panel{display:none;animation:fadeIn .2s ease}
+.panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
-/* ===== Cards - Modern SaaS Style ===== */
-.card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-sm);margin-bottom:20px;position:relative;overflow:hidden;transition:all var(--transition-base)}
-.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-amber),var(--accent-cyan));transform:scaleX(0);transform-origin:left;transition:transform var(--transition-base)}
-@media(hover:hover){.card:hover{transform:translateY(-2px);border-color:var(--accent-amber-dim);box-shadow:var(--shadow-lg)}.card:hover::before{transform:scaleX(1)}}
-.card h3{margin:0 0 14px;font-size:1.125rem;font-weight:700;color:var(--text-white);display:flex;align-items:center;gap:10px}
-.card h3::before{content:'';width:28px;height:2px;background:linear-gradient(to left,var(--accent-amber),transparent);border-radius:2px;flex:none}
-.sub{color:var(--text-dim);font-size:.875rem;margin-top:-8px;margin-bottom:16px}
-
-/* Hero Card - Dashboard Style */
-.card.hero{background:linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#1e3a5f 100%);color:var(--text-white);border:1px solid rgba(245,158,11,.3);overflow:hidden;position:relative}
-.card.hero::before{content:'';position:absolute;inset:12px;border:1px solid rgba(245,158,11,.15);pointer-events:none;transition:opacity var(--transition-base);border-radius:var(--radius-md)}
-@media(hover:hover){.card.hero:hover::before{opacity:.5}}
-.hero-eyebrow{display:flex;align-items:center;gap:10px;position:relative;margin-bottom:12px;font-size:.8125rem;font-weight:700;color:var(--accent-amber-bright);font-family:var(--font-sans);text-transform:uppercase;letter-spacing:.08em}
-.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--accent-amber);flex:none}
-.hero-eyebrow .lat{font-size:.7rem;font-weight:600;letter-spacing:.2em;color:var(--text-muted);font-family:var(--font-mono)}
-.card.hero h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;line-height:1.4;margin-bottom:12px}
-.card.hero h2::after{content:'';display:block;width:72px;height:3px;margin-top:14px;border-radius:3px;background:linear-gradient(to left,var(--accent-amber-bright),transparent)}
-.card.hero p{font-size:.9375rem;color:var(--text-silver);line-height:1.8;max-width:720px}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;font-weight:600;font-size:.75rem;color:#0f172a;background:linear-gradient(180deg,var(--accent-amber-bright),var(--accent-amber));border:1px solid rgba(245,158,11,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:all var(--transition-fast)}
-.chip:hover{border-color:rgba(245,158,11,.8);color:#0f172a;transform:translateY(-1px);box-shadow:0 4px 12px rgba(245,158,11,.3)}
-.chip-cyan{background:linear-gradient(180deg,var(--accent-cyan-bright),var(--accent-cyan));border-color:rgba(6,182,212,.4);color:#0f172a}
-.chip-emerald{background:linear-gradient(180deg,var(--accent-emerald-bright),var(--accent-emerald));border-color:rgba(16,185,129,.4);color:#0f172a}
+/* ===== Terminal Cards ===== */
+.term-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:20px;margin-bottom:16px;position:relative;overflow:hidden;
+  transition:all .2s;font-family:var(--font-mono);font-size:.8125rem;
+}
+.term-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent-cyan),var(--accent-magenta),var(--accent-yellow));
+  transform:scaleX(0);transform-origin:left;transition:transform .3s;
+}
+@media(hover:hover){
+  .term-card:hover{border-color:var(--border-bright);transform:translateY(-2px)}
+  .term-card:hover::before{transform:scaleX(1)}
+}
+.term-card.header-card{
+  background:linear-gradient(135deg,#0a0a12 0%,#0d0d16 100%);
+  border:1px solid rgba(0,255,213,.2);
+}
+.term-card h3{
+  margin:0 0 14px;font-size:.8125rem;font-weight:700;color:var(--fg);
+  display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.05em;
+  font-family:var(--font-ui);
+}
+.term-card h3::before{content:'//';color:var(--muted);font-family:var(--font-mono);font-size:.75rem}
+.term-card .sub{color:var(--muted);font-size:.6875rem;margin-top:-8px;margin-bottom:14px;font-family:var(--font-mono)}
 
 /* Grids */
-.grid{display:grid;gap:20px}
+.grid{display:grid;gap:16px}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:1024px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:768px){.g2,.g3,.g4{grid-template-columns:1fr}}
 
-/* Stats & Rings - Modern KPI Style */
-.stat{display:flex;flex-direction:column;align-items:center;text-align:center}
-.stat .num{font-family:var(--font-mono);font-size:clamp(2rem,4vw,2.75rem);font-weight:700;color:var(--accent-amber);line-height:1}
-.stat .lbl{font-size:.8125rem;color:var(--text-muted);margin-top:4px;font-weight:500}
-.ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent-amber) calc(var(--pct,0)*1%),var(--border-subtle) 0);position:relative;box-shadow:0 0 0 8px rgba(245,158,11,.1),0 20px 40px -20px rgba(0,0,0,.9)}
-.ring::after{content:'';position:absolute;inset:10px;background:var(--bg-card);border-radius:50%;box-shadow:inset 0 2px 8px rgba(0,0,0,.2)}
-.ring span{position:relative;z-index:1;font-family:var(--font-mono);font-size:1.75rem;color:var(--text-white);font-weight:700}
-
-/* Stepper - Progress Tracker */
-.stepper{display:flex;gap:12px;flex-wrap:wrap}
-.step{flex:1;min-width:140px;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:18px;text-align:center;background:var(--bg-card);transition:all var(--transition-base);position:relative}
-@media(hover:hover){.step:hover{border-color:var(--accent-amber);transform:translateY(-2px);box-shadow:var(--shadow-md)}}
-.step.done{border-color:var(--accent-emerald);background:rgba(16,185,129,.05)}
-.step.active{border-color:var(--accent-amber);background:rgba(245,158,11,.05)}
-.step .n{width:40px;height:40px;border:2px solid var(--accent-amber);color:var(--accent-amber);display:grid;place-items:center;margin:0 auto 12px;font-weight:700;font-size:1rem;border-radius:50%;background:var(--bg-base);transition:all var(--transition-base)}
-.step.done .n{background:var(--accent-emerald);border-color:var(--accent-emerald);color:#0f172a}
-.step.active .n{background:var(--accent-amber);color:#0f172a}
-.step h4{margin:0 0 6px;font-size:.9375rem;color:var(--text-white);font-weight:600}
-.step p{font-size:.8125rem;color:var(--text-muted);margin:0}
-.step .arrow{display:none}
-@media(min-width:640px){
-  .step{position:relative}
-  .step:not(:last-child)::after{content:'';position:absolute;top:28px;left:-6px;width:12px;height:2px;background:var(--border-subtle);z-index:-1}
-  .step.done:not(:last-child)::after{background:var(--accent-emerald)}
+/* Progress Rings - Terminal Style */
+.ring{
+  width:100px;height:100px;border-radius:50%;
+  display:grid;place-items:center;
+  background:conic-gradient(var(--accent-cyan) calc(var(--pct,0)*1%),var(--border) 0);
+  position:relative;box-shadow:inset 0 0 0 3px var(--bg), 0 0 20px rgba(0,255,213,.1);
 }
+.ring::after{content:'';position:absolute;inset:8px;background:var(--card);border-radius:50%}
+.ring span{position:relative;z-index:1;font-family:var(--font-mono);font-size:1.5rem;color:var(--fg);font-weight:700}
 
-/* Phase Cards - Roadmap Style */
-.phase{border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:20px;background:var(--bg-card);transition:all var(--transition-base);text-align:center;position:relative;overflow:hidden}
-@media(hover:hover){.phase:hover{border-color:var(--accent-cyan);box-shadow:var(--shadow-md)}}
-.phase::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-amber),var(--accent-cyan),var(--accent-emerald));opacity:0;transition:opacity var(--transition-base)}
-@media(hover:hover){.phase:hover::before{opacity:1}}
-.phase .ic{font-size:2rem;color:var(--accent-amber);margin-bottom:10px;transition:transform var(--transition-base)}
-@media(hover:hover){.phase:hover .ic{transform:scale(1.1)}}
-.phase h4{margin:8px 0 4px;font-size:1rem;color:var(--text-white);font-weight:600}
-.phase p{font-size:.875rem;color:var(--text-dim);min-height:48px}
+/* Stat */
+.stat{display:flex;flex-direction:column;align-items:center;text-align:center}
+.stat .num{font-family:var(--font-mono);font-size:clamp(1.75rem,3.5vw,2.5rem);font-weight:700;color:var(--accent-cyan);line-height:1}
+.stat .lbl{font-size:.6875rem;color:var(--muted);margin-top:4px;font-weight:500;text-transform:uppercase;letter-spacing:.1em}
 
 /* Tables */
-.tbl-wrap{overflow-x:auto;border:1px solid var(--border-subtle);border-radius:var(--radius-md);box-shadow:0 3px 10px -6px rgba(0,0,0,.35)}
-table{width:100%;border-collapse:collapse;font-size:.875rem}
-th{background:linear-gradient(180deg,rgba(245,158,11,.08),rgba(245,158,11,.02));color:var(--text-white);font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-bottom:2px solid var(--accent-amber);padding:12px;text-align:right}
-td{padding:12px;border-bottom:1px solid var(--border-subtle);vertical-align:top;color:var(--text-silver)}
-tbody tr{transition:background var(--transition-fast)}
-tbody tr:hover td{background:rgba(245,158,11,.04)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);font-family:var(--font-mono);font-size:.75rem}
+table{width:100%;border-collapse:collapse}
+th{background:rgba(0,255,213,.05);color:var(--accent-cyan);font-size:.625rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid var(--accent-cyan);padding:10px 12px;text-align:right}
+td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--fg-dim)}
+tbody tr:hover td{background:rgba(0,255,213,.03)}
 tr:last-child td{border-bottom:0}
 
-/* Tabs / Filters */
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.tab{padding:10px 18px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);background:var(--bg-card);font-size:.875rem;font-weight:600;color:var(--text-silver);transition:all var(--transition-fast)}
-.tab:hover{border-color:var(--accent-amber);color:var(--accent-amber)}
-.tab.active{background:var(--accent-amber);color:#0f172a;border-color:var(--accent-amber)}
+/* Tabs */
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:4px}
+.tab{
+  padding:8px 16px;border-radius:var(--radius) var(--radius) 0 0;
+  background:transparent;border:1px solid transparent;border-bottom:none;
+  font-size:.7rem;font-weight:600;color:var(--fg-dim);text-transform:uppercase;letter-spacing:.05em;
+  transition:all .1s;font-family:var(--font-mono);
+}
+.tab:hover{color:var(--accent-cyan);border-color:var(--border);border-bottom:none}
+.tab.active{color:var(--accent-cyan);background:rgba(0,255,213,.05);border-color:var(--accent-cyan);border-bottom:none}
 .pane{display:none}.pane.active{display:block}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.search{flex:1;min-width:220px;padding:12px 16px;border:1px solid var(--border-subtle);border-radius:var(--radius-md);font-size:.9375rem;background:var(--bg-base);color:var(--text-white);transition:all var(--transition-fast)}
-.search::placeholder{color:var(--text-muted)}
-.search:focus{outline:none;border-color:var(--border-focus);box-shadow:0 0 0 3px rgba(245,158,11,.15)}
 
-/* Ideas Grid */
-.idea{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:18px;display:flex;flex-direction:column;gap:12px;transition:all var(--transition-base)}
-@media(hover:hover){.idea:hover{border-color:var(--accent-amber);transform:translateY(-2px);box-shadow:var(--shadow-md)}}
+/* Search/Filter */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.search{
+  flex:1;min-width:200px;padding:10px 14px;
+  border:1px solid var(--border);border-radius:var(--radius);
+  font-size:.8125rem;background:var(--bg);color:var(--fg);font-family:var(--font-mono);
+  transition:border-color .1s,box-shadow .1s;
+}
+.search::placeholder{color:var(--muted)}
+.search:focus{outline:none;border-color:var(--accent-cyan);box-shadow:0 0 0 3px rgba(0,255,213,.1)}
+
+/* Idea Cards */
+.idea{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px;display:flex;flex-direction:column;gap:10px;
+  transition:all .15s;font-family:var(--font-mono);font-size:.75rem;
+}
+@media(hover:hover){.idea:hover{border-color:var(--accent-cyan);transform:translateY(-2px);box-shadow:0 0 20px rgba(0,255,213,.1)}}
 .idea .top{display:flex;justify-content:space-between;align-items:center}
-.idea .n{font-size:.7rem;color:var(--text-muted);font-weight:700;font-family:var(--font-mono)}
-.badge{font-size:.7rem;padding:3px 9px;border-radius:4px;background:rgba(245,158,11,.1);color:var(--accent-amber);font-weight:700}
-.idea .ttl{font-size:.9375rem;font-weight:600;line-height:1.6;flex:1;color:var(--text-white)}
+.idea .num{font-size:.625rem;color:var(--muted);font-weight:700}
+.badge{
+  font-size:.625rem;padding:2px 8px;border-radius:2px;
+  background:rgba(0,255,213,.1);color:var(--accent-cyan);font-weight:700;
+  border:1px solid var(--accent-cyan);text-transform:uppercase;
+}
+.idea .title{font-size:.8125rem;font-weight:600;line-height:1.5;color:var(--fg);font-family:var(--font-ui)}
+.idea .desc{margin:0;color:var(--fg-dim);font-size:.75rem;line-height:1.6;font-family:var(--font-ar)}
+.idea .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.idea .tags span{font-size:.5625rem;padding:2px 6px;border-radius:2px;background:rgba(255,0,170,.1);border:1px solid var(--accent-magenta);color:var(--accent-magenta);text-transform:uppercase}
+.idea .meta{display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--border);margin-top:auto}
+.idea .price{font-weight:700;color:var(--accent-yellow);font-family:var(--font-mono)}
+.idea .time{font-size:.6875rem;color:var(--muted);font-family:var(--font-mono)}
 
 /* Forms */
-.field{margin-bottom:16px}
+.field{margin-bottom:14px}
 .row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
 .row>*{flex:1;min-width:160px}
-label{display:block;font-size:.875rem;font-weight:600;margin-bottom:8px;color:var(--text-white)}
-input[type=text],input[type=number],input[type=email],select,textarea{width:100%;padding:12px 16px;background:var(--bg-base);border:1px solid var(--border-subtle);border-radius:var(--radius-md);color:var(--text-white);font-size:1rem;transition:all var(--transition-fast)}
-input::placeholder,textarea::placeholder{color:var(--text-muted)}
-input:hover,textarea:hover,select:hover{border-color:var(--accent-amber-dim)}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--border-focus);box-shadow:0 0 0 3px rgba(245,158,11,.15)}
-textarea{resize:vertical;min-height:110px}
-input[type=range]{width:100%;accent-color:var(--accent-amber)}
-.criteria{padding:16px;border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:var(--bg-card);margin-bottom:12px}
-.criteria .head{display:flex;justify-content:space-between;font-size:.9375rem;font-weight:700;color:var(--text-white)}
-.criteria .q{font-size:.8125rem;color:var(--text-muted);margin:4px 0 10px}
-.criteria .v{font-size:.9375rem;color:var(--accent-amber);font-weight:800}
-.decision{padding:16px;border-radius:var(--radius-md);font-weight:800;text-align:center;font-size:1.0625rem}
-.decision.go{background:rgba(16,185,129,.15);color:var(--accent-emerald);border:1px solid rgba(16,185,129,.3)}
-.decision.no{background:rgba(239,68,68,.15);color:#ef4444;border:1px solid rgba(239,68,68,.3)}
+label{display:block;font-size:.6875rem;font-weight:700;margin-bottom:6px;color:var(--fg);text-transform:uppercase;letter-spacing:.05em;font-family:var(--font-mono)}
+input[type=text],input[type=number],input[type=email],select,textarea{
+  width:100%;padding:10px 14px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);color:var(--fg);font-size:.8125rem;font-family:var(--font-mono);transition:border-color .1s,box-shadow .1s
+}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+input:hover,textarea:hover,select:hover{border-color:var(--accent-cyan-dim)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent-cyan);box-shadow:0 0 0 3px rgba(0,255,213,.15)}
+textarea{resize:vertical;min-height:100px}
+input[type=range]{width:100%;accent-color:var(--accent-cyan)}
+
+/* Criteria */
+.criteria{padding:14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);margin-bottom:10px;font-family:var(--font-mono)}
+.criteria .head{display:flex;justify-content:space-between;font-size:.8125rem;font-weight:700;color:var(--fg)}
+.criteria .q{font-size:.6875rem;color:var(--muted);margin:4px 0 8px;font-family:var(--font-ar)}
+.criteria .v{font-size:.8125rem;color:var(--accent-cyan);font-weight:700}
+.criteria input[type=range]{width:100%;accent-color:var(--accent-cyan)}
+
+/* Decision */
+.decision{padding:12px;border-radius:var(--radius);font-weight:700;text-align:center;font-size:.875rem;text-transform:uppercase;letter-spacing:.05em;font-family:var(--font-ui)}
+.decision.go{background:rgba(57,255,20,.1);color:var(--accent-green);border:1px solid var(--accent-green)}
+.decision.no{background:rgba(255,0,170,.1);color:var(--accent-magenta);border:1px solid var(--accent-magenta)}
 
 /* Lists */
-ul.clean{list-style:none;padding:0;margin:0}
-ul.clean li{padding:10px 34px 10px 0;border-bottom:1px solid var(--border-subtle);position:relative;font-size:.9375rem;color:var(--text-silver)}
-ul.clean li::before{content:'✓';position:absolute;right:0;top:10px;width:24px;height:24px;border-radius:50%;background:rgba(245,158,11,.15);color:var(--accent-amber);font-size:.875rem;font-weight:800;display:grid;place-items:center;line-height:1}
+ul.clean{list-style:none;padding:0;margin:0;font-family:var(--font-ar)}
+ul.clean li{padding:8px 32px 8px 0;border-bottom:1px solid var(--border);position:relative;font-size:.8125rem;color:var(--fg-dim)}
+ul.clean li::before{content:'▸';position:absolute;right:0;top:8px;color:var(--accent-cyan);font-weight:700;font-family:var(--font-mono)}
 ul.num{counter-reset:n;list-style:none;padding:0;margin:0}
-ul.num li{counter-increment:n;position:relative;padding:10px 44px 10px 0;border-bottom:1px solid var(--border-subtle);font-size:.9375rem;color:var(--text-silver)}
-ul.num li::before{content:counter(n);position:absolute;right:0;top:10px;width:32px;height:32px;border:2px solid var(--accent-amber);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.875rem;color:var(--accent-amber)}
-.note{border-radius:var(--radius-md);background:linear-gradient(180deg,rgba(245,158,11,.08),rgba(245,158,11,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(245,158,11,.1);border-right:3px solid var(--accent-amber);padding:14px 18px;font-size:.875rem;color:var(--text-silver);margin:16px 0}
+ul.num li{counter-increment:n;position:relative;padding:8px 36px 8px 0;border-bottom:1px solid var(--border);font-size:.8125rem;color:var(--fg-dim);font-family:var(--font-ar)}
+ul.num li::before{content:counter(n)'.';position:absolute;right:0;top:8px;width:28px;height:28px;border:1px solid var(--accent-cyan);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.6875rem;color:var(--accent-cyan);font-family:var(--font-mono)}
 
-/* Templates - Split View */
-.tpl-layout{display:grid;grid-template-columns:280px 1fr;gap:16px}
+.note{border-radius:var(--radius);background:rgba(0,255,213,.03);border:1px solid var(--accent-cyan);border-right:3px solid var(--accent-cyan);padding:12px 16px;font-size:.75rem;color:var(--fg-dim);margin:16px 0;font-family:var(--font-ar)}
+
+/* Phase Steps */
+.phase-step{
+  display:flex;align-items:flex-start;gap:16px;padding:16px;
+  border:1px solid var(--border);border-radius:var(--radius);
+  background:var(--card);transition:all .2s;
+}
+@media(hover:hover){.phase-step:hover{border-color:var(--accent-cyan);transform:translateX(-4px)}}
+.phase-step .num{
+  flex:0 0 40px;width:40px;height:40px;border:2px solid var(--accent-cyan);
+  color:var(--accent-cyan);display:grid;place-items:center;
+  font-weight:700;font-size:.875rem;border-radius:50%;
+  background:var(--bg);font-family:var(--font-mono);
+}
+.phase-step.active .num{background:var(--accent-cyan);color:#050508;box-shadow:0 0 20px rgba(0,255,213,.4)}
+.phase-step.done .num{background:var(--accent-green);border-color:var(--accent-green);color:#050508}
+.phase-step h4{margin:0 0 6px;font-size:.875rem;color:var(--fg);font-family:var(--font-ui)}
+.phase-step p{margin:0;font-size:.75rem;color:var(--muted);font-family:var(--font-ar);line-height:1.6}
+
+/* Templates */
+.tpl-layout{display:grid;grid-template-columns:260px 1fr;gap:16px}
 @media(max-width:900px){.tpl-layout{grid-template-columns:1fr}}
-.tpl-list{max-height:560px;overflow:auto;border:1px solid var(--border-subtle);border-radius:var(--radius-md)}
-.tpl-item{display:block;width:100%;text-align:right;border:0;border-bottom:1px solid var(--border-subtle);background:var(--bg-card);padding:12px 14px;font-size:.9375rem;color:var(--text-silver);transition:all var(--transition-fast)}
-.tpl-item:hover{background:var(--bg-card-hover)}
-.tpl-item.active{background:var(--accent-amber);color:#0f172a;font-weight:700}
-pre.preview{background:var(--bg-base);border:1px solid var(--border-subtle);border-right:3px solid var(--accent-amber);border-radius:var(--radius-md);padding:16px;white-space:pre-wrap;word-break:break-word;font-family:var(--font-ar);font-size:.9375rem;line-height:1.9;direction:rtl;text-align:right;max-height:430px;overflow:auto;color:var(--text-silver)}
-mark{background:rgba(245,158,11,.2);color:var(--accent-amber-bright);padding:0 4px;border-radius:2px}
+.tpl-list{max-height:520px;overflow:auto;border:1px solid var(--border);border-radius:var(--radius);font-family:var(--font-mono);font-size:.75rem}
+.tpl-item{
+  display:block;width:100%;text-align:right;border:0;border-bottom:1px solid var(--border);
+  background:var(--card);padding:10px 12px;color:var(--fg-dim);
+  transition:all .1s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.tpl-item:hover{background:var(--card-hover);color:var(--fg)}
+.tpl-item.active{background:var(--accent-cyan);color:#050508;font-weight:700;border-left:3px solid var(--accent-yellow)}
+.preview{
+  background:var(--bg);border:1px solid var(--border);border-right:3px solid var(--accent-cyan);
+  border-radius:var(--radius);padding:16px;white-space:pre-wrap;word-break:break-word;
+  font-family:var(--font-ar);font-size:.8125rem;line-height:1.8;direction:rtl;text-align:right;
+  max-height:400px;overflow:auto;color:var(--fg-dim);
+}
+mark{background:var(--accent-yellow);color:#050508;padding:0 4px;border-radius:2px;font-family:var(--font-mono)}
 
-/* Checklist + Chart */
-.check-group{border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:16px;background:var(--bg-card)}
-.check-group h4{margin:0 0 4px;font-size:1rem;color:var(--text-white)}
-.check-group .p{font-size:.8125rem;color:var(--text-muted);margin-bottom:10px}
-.chk{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:.9375rem;color:var(--text-silver);border-bottom:1px solid var(--border-subtle)}
+/* Checklist */
+.check-group{border:1px solid var(--border);border-radius:var(--radius);padding:14px;background:var(--card)}
+.check-group h4{margin:0 0 4px;font-size:.875rem;color:var(--fg);font-family:var(--font-ui)}
+.check-group .p{font-size:.6875rem;color:var(--muted);margin-bottom:10px;font-family:var(--font-mono)}
+.chk{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:.8125rem;color:var(--fg-dim);border-bottom:1px solid var(--border);font-family:var(--font-ar)}
 .chk:last-child{border-bottom:0}
-.chk input{width:20px;height:20px;accent-color:var(--accent-amber)}
-.chk.done label{text-decoration:line-through;color:var(--text-muted)}
-.bars{display:flex;align-items:end;gap:8px;height:140px;padding:12px;background:var(--bg-base);border:1px solid var(--border-subtle);border-radius:var(--radius-md)}
-.bars .b{flex:1;background:linear-gradient(180deg,var(--accent-amber-bright),var(--accent-amber));border-radius:4px 4px 0 0;min-height:4px;position:relative;transition:height var(--transition-base)}
-.bars .b span{position:absolute;top:-22px;width:100%;text-align:center;font-size:.75rem;color:var(--text-muted);font-family:var(--font-mono)}
+.chk input{width:18px;height:18px;accent-color:var(--accent-cyan)}
+.chk.done label{text-decoration:line-through;color:var(--muted)}
 
-/* Modal / Toast */
-.modal{position:fixed;inset:0;background:rgba(8,15,25,.8);display:none;place-items:center;z-index:1000;padding:20px}
+/* Bars Chart */
+.bars{display:flex;align-items:end;gap:8px;height:120px;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius)}
+.bars .bar{flex:1;background:linear-gradient(180deg,var(--accent-cyan),var(--accent-magenta));border-radius:3px 3px 0 0;min-height:4px;position:relative;transition:height .3s}
+.bars .bar span{position:absolute;top:-20px;width:100%;text-align:center;font-size:.625rem;color:var(--muted);font-family:var(--font-mono)}
+
+/* KPI Cards */
+.kpi-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px;text-align:center;transition:all .2s;
+}
+@media(hover:hover){.kpi-card:hover{border-color:var(--accent-cyan);transform:translateY(-2px)}}
+.kpi-card .val{font-family:var(--font-mono);font-size:1.75rem;font-weight:700;color:var(--accent-cyan);line-height:1}
+.kpi-card .lbl{font-size:.625rem;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.1em;font-family:var(--font-mono)}
+
+/* Modal/Toast */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;place-items:center;z-index:2000;padding:20px}
 .modal.show{display:grid}
-.modal-box{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);max-width:620px;width:100%;padding:28px;box-shadow:var(--shadow-xl);max-height:90vh;overflow:auto}
-.modal-box h3{margin:0 0 6px;color:var(--text-white)}
-.wiz-progress{height:6px;background:var(--border-subtle);border-radius:10px;overflow:hidden;margin:16px 0}
-.wiz-progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent-amber),var(--accent-cyan));width:16%;transition:width .3s}
-#toast{position:fixed;bottom:24px;left:24px;background:linear-gradient(180deg,#1e293b,#0f172a);color:var(--text-white);padding:14px 20px;border-radius:var(--radius-md);font-size:.9375rem;font-weight:700;z-index:200;opacity:0;transform:translateY(15px);transition:all var(--transition-base);pointer-events:none;border:1px solid rgba(245,158,11,.4);border-right:4px solid var(--accent-amber);box-shadow:var(--shadow-lg)}
+.modal-box{background:var(--card);border:1px solid var(--border-bright);border-radius:var(--radius-lg);max-width:600px;width:100%;padding:24px;box-shadow:var(--shadow-glow-cyan);max-height:90vh;overflow:auto}
+.modal-box h3{margin:0 0 4px;color:var(--fg);font-family:var(--font-ui)}
+.wiz-progress{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin:12px 0}
+.wiz-progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent-cyan),var(--accent-magenta));width:16.6%;transition:width .3s}
+
+#toast{position:fixed;bottom:20px;left:20px;background:var(--card);border:1px solid var(--accent-cyan);border-left:4px solid var(--accent-cyan);color:var(--fg);padding:12px 18px;border-radius:var(--radius);font-size:.8125rem;font-weight:700;font-family:var(--font-mono);z-index:300;opacity:0;transform:translateY(10px);transition:all .2s;box-shadow:var(--shadow-glow-cyan)}
 #toast.show{opacity:1;transform:none}
-.muted{color:var(--text-muted);font-size:.8125rem}
+
 .center{text-align:center}
-hr{border:0;border-top:1px solid var(--border-subtle);margin:22px 0}
-@media print{.nav,.topbar,.no-print{display:none!important}#main{margin:0}.view{display:block!important;page-break-after:always}.card{box-shadow:none;border:1px solid #ccc}body{background:#fff!important;color:#000}}
+hr{border:0;border-top:1px solid var(--border);margin:20px 0}
+.muted{color:var(--muted);font-size:.6875rem;font-family:var(--font-mono)}
+
+@media print{.sidebar,.header,.mobile-overlay,.no-print{display:none!important}#main{margin:0;padding-top:0}.panel{display:block!important;page-break-after:always}.term-card{box-shadow:none;border:1px solid #333}body{background:#fff!important;color:#000}}
 
 /* Responsive */
 @media(max-width:1024px){
   #main{margin-right:0}
-  .nav{transform:translateX(100%)}
-  .nav.open{transform:translateX(0)}
-  .nav__toggle{display:flex}
+  .sidebar{transform:translateX(100%)}
+  .sidebar.open{transform:translateX(0)}
+  .sidebar-toggle{display:flex}
   .mobile-overlay.visible{display:block}
-  .topbar{padding:12px 20px}
+  .header-nav{display:none}
 }
 @media(max-width:768px){
-  body{font-size:16px;line-height:1.7}
-  .content{padding:20px 16px 60px}
-  .card{padding:18px 16px;border-radius:var(--radius-md)}
-  .card h3{font-size:1.25rem}
-  .sub{font-size:.9375rem;line-height:1.7}
-  label{font-size:.9375rem}
-  input[type=text],input[type=number],input[type=email],select,textarea{font-size:1rem;padding:14px 16px;min-height:48px}
-  .btn{font-size:1rem;padding:12px 20px;min-height:48px}
-  .btn-sm{font-size:.875rem;padding:10px 16px;min-height:44px}
-  .topbar h2{font-size:1rem}
-  .topbar .btn{font-size:.9375rem;padding:10px 16px;min-height:44px}
-  .nav__header{padding:16px;display:flex;align-items:center;gap:12px}
-  .nav__logo{font-size:1.125rem}
-  .nav{padding:12px 8px;gap:8px}
-  .nav-item{font-size:1rem;padding:12px 14px;min-height:48px}
-  .nav-item .ic{width:22px;font-size:1.25rem}
-  .card.hero h2{font-size:1.5rem}
-  .chip{font-size:.8125rem;padding:8px 14px}
-  .ring{width:100px;height:100px}
-  .stat .num{font-size:1.75rem}
-  .stat .lbl{font-size:.8125rem}
-  th{font-size:.8125rem;padding:10px 8px}
-  td{font-size:.9375rem;padding:10px 8px}
-  .note{font-size:.9375rem}
-  .pomo-set{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .pomo-set input{font-size:1rem;min-height:48px}
-  .pomo-actions .btn{min-width:120px}
-  .sess{flex-wrap:wrap;gap:10px}
-  .sess input[type=text]{flex:1 1 100%;font-size:1rem;min-height:48px;order:1}
-  .sess input[type=number]{width:96px;font-size:1rem;min-height:48px;order:2}
-  .sess .btn{order:3;min-width:72px}
-  .sess-note{font-size:.875rem;line-height:1.7}
-  #toast{left:16px;right:16px;bottom:16px;text-align:center;font-size:1rem}
+  body{font-size:14px;line-height:1.7}
+  .main-content{padding:0 14px 50px}
+  .term-card{padding:16px 14px;border-radius:var(--radius)}
+  .term-card h3{font-size:.875rem}
+  .sub{font-size:.75rem;line-height:1.6}
+  label{font-size:.75rem}
+  input[type=text],input[type=number],input[type=email],select,textarea{font-size:.875rem;padding:12px 14px;min-height:44px}
+  .btn{font-size:.8125rem;padding:10px 16px;min-height:44px}
+  .btn-sm{font-size:.6875rem;padding:6px 10px;min-height:40px}
+  .header-brand span{display:none}
+  .header{padding:0 12px}
+  .sidebar-title span{display:none}
+  .sidebar{font-size:.75rem;padding:10px 8px}
+  .sidebar-item{font-size:.875rem;padding:12px 10px;min-height:44px}
+  .sidebar-item .ic{width:18px;font-size:1rem}
+  .term-card.header-card h2{font-size:1.125rem}
+  .ring{width:80px;height:80px}
+  .stat .num{font-size:1.5rem}
+  .stat .lbl{font-size:.625rem}
+  th{font-size:.625rem;padding:8px 8px}
+  td{font-size:.8125rem;padding:8px 8px}
+  .note{font-size:.75rem}
+  .pomo-set{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pomo-set input{font-size:.875rem;min-height:44px}
+  .pomo-actions .btn{min-width:110px}
+  .sess{flex-wrap:wrap;gap:8px}
+  .sess input[type=text]{flex:1 1 100%;font-size:.875rem;min-height:44px;order:1}
+  .sess input[type=number]{width:80px;font-size:.875rem;min-height:44px;order:2}
+  .sess .btn{order:3;min-width:64px}
+  #toast{left:12px;right:12px;bottom:12px;text-align:center;font-size:.8125rem}
 }
 @media(max-width:390px){
   .row>*{min-width:100%}
   .pomo-actions .btn{min-width:100%}
-  .timer .ctrl{flex-direction:column}
-  .timer .ctrl .btn{width:100%}
 }
 </style>
 </head>
@@ -390,352 +523,364 @@ hr{border:0;border-top:1px solid var(--border-subtle);margin:22px 0}
 <noscript>
   <div style="padding:14px 18px;background:#7a2e2e;color:#fff;text-align:center;font-family:system-ui,sans-serif;font-size:15px">هذا التطبيق يحتاج إلى تفعيل JavaScript للعمل.</div>
 </noscript>
-<aside class="nav" id="sidebar" role="navigation" aria-label="التنقل الرئيسي">
-  <div class="nav__header">
-    <a href="#" class="nav__logo" aria-label="مساحة العمل الرقمية - الرئيسية">
-      <span class="nav__logo-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-      </span>
-      <span>مساحة العمل</span>
-    </a>
+
+<aside class="sidebar" id="sidebar" role="navigation" aria-label="التنقل الرئيسي">
+  <div class="sidebar-header">
+    <span class="sidebar-title">DPW</span>
+    <button class="sidebar-close" id="sidebarClose" aria-label="إغلاق القائمة">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
   </div>
-  <nav class="nav__menu" id="navMenu" aria-label="قائمة الأقسام">
-    <div class="nav__label">مسار العمل</div>
-    <button class="nav__item active" data-go="dashboard"><span class="ic">🏠</span> لوحة البداية</button>
-    <button class="nav__item" data-go="ideas"><span class="ic">💡</span> بنك الأفكار <span class="badge">32</span></button>
-    <button class="nav__item" data-go="evaluate"><span class="ic">🎯</span> تقييم الفكرة</button>
-    <button class="nav__item" data-go="plan"><span class="ic">🛠️</span> خطة التنفيذ</button>
-    <button class="nav__item" data-go="templates"><span class="ic">📄</span> النماذج <span class="badge">13</span></button>
-    <button class="nav__item" data-go="marketing"><span class="ic">📣</span> التسويق المجاني</button>
-    <button class="nav__item" data-go="tracker"><span class="ic">📊</span> المتابعة والقياس</button>
-    <button class="nav__item" data-go="launch"><span class="ic">🚀</span> الإطلاق</button>
+  <nav class="sidebar-menu" aria-label="أقسام مساحة العمل">
+    <div class="sidebar-section">
+      <span class="sidebar-label">Workflow</span>
+      <button class="sidebar-item active" data-go="dashboard"><span class="ic">[~]</span> Dashboard</button>
+      <button class="sidebar-item" data-go="ideas"><span class="ic">[!]</span> Ideas Bank <span class="badge">32</span></button>
+      <button class="sidebar-item" data-go="evaluate"><span class="ic">[?]</span> Evaluate</button>
+      <button class="sidebar-item" data-go="plan"><span class="ic">[+]</span> Build Plan</button>
+      <button class="sidebar-item" data-go="templates"><span class="ic">[=]</span> Templates <span class="badge">13</span></button>
+      <button class="sidebar-item" data-go="marketing"><span class="ic">[@]</span> Marketing</button>
+      <button class="sidebar-item" data-go="tracker"><span class="ic">[#]</span> Tracker</button>
+      <button class="sidebar-item" data-go="launch"><span class="ic">[>]</span> Launch</button>
+    </div>
   </nav>
-  <div class="nav__footer">باسم اسامة التكتي · Oussama Ettoukti<br>كل بياناتك محفوظة محلياً في متصفحك.</div>
+  <div class="sidebar-footer">DPW v1.0 · Offline-First · LocalStorage Only · Built by Oussama Ettoukti</div>
 </aside>
 
 <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
-<button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="sidebar" aria-label="فتح/إغلاق القائمة الجانبية">
+<button class="sidebar-toggle" id="sidebarToggle" aria-expanded="false" aria-controls="sidebar" aria-label="فتح القائمة">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
 </button>
 
-<div id="main">
-  <header class="topbar" role="banner">
-    <h2 id="pageTitle">لوحة البداية</h2>
-    <div class="spacer"></div>
-    <div class="topbar-actions">
-      <button class="btn btn-ghost" id="btnWizard">🧭 دليل سريع</button>
-      <button class="btn btn-ghost" onclick="window.print()">🖨️ طباعة</button>
-      <button class="btn btn-primary" data-go="tracker">📊 تابع تقدّمك</button>
+<header class="header" role="banner">
+  <div class="header-left">
+    <span class="header-brand">dpw <span>مساحة العمل الرقمية</span></span>
+    <nav class="header-nav" aria-label="التنقل السريع">
+      <button class="header-nav-item active" data-go="dashboard">Dashboard</button>
+      <button class="header-nav-item" data-go="ideas">Ideas</button>
+      <button class="header-nav-item" data-go="tracker">Tracker</button>
+    </nav>
+  </div>
+  <div class="header-right">
+    <div class="header-actions">
+      <button class="btn btn-ghost" id="btnWizard" title="Quick Start">[?] Help</button>
+      <button class="btn btn-ghost" onclick="window.print()" title="Print">[P] Print</button>
+      <button class="btn btn-primary" data-go="tracker">[#] Track</button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <div class="content" role="main">
+<div id="main">
+  <div class="main-content" role="main">
     <!-- DASHBOARD -->
-    <section class="view active" data-view="dashboard" aria-labelledby="dashTitle">
-      <div class="card hero" role="region" aria-label="ملخص المسار">
-        <div class="hero-eyebrow">Digital Product Workspace</div>
-        <h2>من الفكرة إلى أول بيع — في مسار واحد منظّم</h2>
-        <p>كل ما تحتاجه في مكان واحد: 32 فكرة رقمية، أداة تقييم، 13 نموذجاً جاهزاً، وبرنامج تسويق 90 يوماً بدون أي رأس مال.</p>
-        <div class="chips">
-          <span class="chip">💡 32 فكرة</span>
-          <span class="chip chip-cyan">📄 13 نموذجاً</span>
-          <span class="chip chip-emerald">📅 90 يوماً</span>
-          <span class="chip">💰 0$ رأس مال</span>
+    <section class="panel active" data-view="dashboard" aria-labelledby="dashTitle">
+      <div class="term-card header-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px">
+          <div>
+            <span style="font-family:var(--font-mono);font-size:.6875rem;color:var(--accent-cyan);text-transform:uppercase;letter-spacing:.1em">DIGITAL PRODUCT WORKSPACE</span>
+            <h2 style="margin:4px 0 0;font-size:clamp(1.25rem,2.5vw,1.75rem);font-weight:700">From Idea to First Sale — Single Track</h2>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span class="btn btn-sm" style="border-color:var(--accent-cyan);color:var(--accent-cyan)">32 Ideas</span>
+            <span class="btn btn-sm" style="border-color:var(--accent-magenta);color:var(--accent-magenta)">13 Templates</span>
+            <span class="btn btn-sm" style="border-color:var(--accent-yellow);color:var(--accent-yellow)">90 Days</span>
+            <span class="btn btn-sm" style="border-color:var(--accent-green);color:var(--accent-green)">$0 Capital</span>
+          </div>
         </div>
+        <p style="margin:0;color:var(--fg-dim);font-family:var(--font-ar);line-height:1.8">Complete pipeline: 32 digital product ideas, 25-point evaluator, 13 ready templates, 90-day zero-budget marketing plan, 28-step launch checklist — all offline, all yours.</p>
       </div>
 
       <div class="grid g2">
-        <div class="card">
-          <h3>🎯 تقدّمك العام</h3>
-          <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
-            <div class="ring" id="bigRing" style="--pct:0" role="img" aria-label="نسبة الإنجاز الكلي"><span id="bigPct">0%</span></div>
-            <div>
-              <p style="font-size:.9375rem;font-weight:700;margin:0">أنجزت <span id="doneCount">0</span> من <span id="totalCount">28</span> خطوة</p>
-              <p class="muted" style="margin:6px 0 0">علّم ما أنجزته في صفحة «المتابعة» وسيُحدّث الرقم تلقائياً.</p>
-              <button class="btn btn-sm btn-primary" data-go="tracker" style="margin-top:10px">افتح المتابعة ←</button>
+        <div class="term-card">
+          <h3>Overall Progress</h3>
+          <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+            <div class="ring" id="bigRing" style="--pct:0" role="img" aria-label="Overall completion"><span id="bigPct">0%</span></div>
+            <div style="text-align:right">
+              <p style="margin:0;font-weight:700;color:var(--fg);font-family:var(--font-mono);font-size:1rem">Completed <span id="doneCount">0</span> / <span id="totalCount">28</span> steps</p>
+              <p class="muted" style="margin:6px 0 0;font-family:var(--font-ar)">Mark completed steps in <strong>Tracker</strong> panel — updates automatically.</p>
+              <button class="btn btn-primary" data-go="tracker" style="margin-top:10px">[#] Open Tracker</button>
             </div>
           </div>
         </div>
-        <div class="card">
-          <h3>🚀 ابدأ من هنا</h3>
-          <div class="stepper" id="stepper"></div>
+        <div class="term-card">
+          <h3>Quick Start Path</h3>
+          <div id="stepper" style="display:flex;flex-direction:column;gap:8px"></div>
         </div>
       </div>
 
-      <div class="card">
-        <h3>🧭 الطريق إلى أول بيع — 6 مراحل</h3>
-        <div class="grid g3" id="phaseGrid"></div>
+      <div class="term-card">
+        <h3>6-Phase Roadmap</h3>
+        <div class="grid g3" id="phaseGrid" style="gap:12px"></div>
       </div>
 
-      <div class="card">
-        <h3>⚡ القاعدة الذهبية</h3>
-        <p>لا تبيع «ملفاً»، بل تبيع <strong>نتيجة</strong> يريدها العميل: توفير وقت، حل مشكلة، أو تحسين دخل.</p>
-        <div class="note">رأس مالك ليس المال — رأس مالك هو <strong>الوقت + الانتظام + الانتباه</strong>. منصة واحدة، محور واحد، منتج واحد، ثم التكرار.</div>
+      <div class="term-card">
+        <h3>Golden Rule</h3>
+        <p style="font-family:var(--font-ar);line-height:1.8">Don't sell <strong>files</strong>. Sell <strong>outcomes</strong> — time saved, problems solved, income increased.</p>
+        <div class="note">Your capital isn't money. It's <strong>time + consistency + attention</strong>. One platform, one channel, one product, then repeat.</div>
       </div>
     </section>
 
     <!-- IDEAS -->
-    <section class="view" data-view="ideas" aria-labelledby="ideasTitle">
-      <div class="card">
-        <h3>💡 بنك الأفكار — 32 منتجاً رقمياً</h3>
-        <p class="sub">ابحث، صفِّ، ثم اختر فكرة واحدة وانتقل مباشرة إلى تقييمها.</p>
+    <section class="panel" data-view="ideas" aria-labelledby="ideasTitle">
+      <div class="term-card">
+        <h3>Ideas Bank — 32 Digital Products</h3>
         <div class="filters">
-          <input class="search" id="ideaSearch" placeholder="🔍 ابحث عن فكرة…" aria-label="البحث عن فكرة">
-          <button class="tab active" data-cat="all" role="tab" aria-selected="true">الكل</button>
-          <button class="tab" data-cat="prod" role="tab" aria-selected="false">قوالب وإنتاجية</button>
-          <button class="tab" data-cat="books" role="tab" aria-selected="false">كتب وأدلة</button>
-          <button class="tab" data-cat="courses" role="tab" aria-selected="false">دورات مصغّرة</button>
-          <button class="tab" data-cat="assets" role="tab" aria-selected="false">موارد رقمية</button>
-          <button class="tab" data-cat="tools" role="tab" aria-selected="false">أدوات تقنية</button>
-          <button class="tab" data-cat="subs" role="tab" aria-selected="false">اشتراكات</button>
+          <input class="search" id="ideaSearch" placeholder="[/] Search ideas..." aria-label="Search ideas">
+          <button class="tab active" data-cat="all" role="tab">All</button>
+          <button class="tab" data-cat="prod" role="tab">Productivity</button>
+          <button class="tab" data-cat="books" role="tab">Books/Guides</button>
+          <button class="tab" data-cat="courses" role="tab">Micro-Courses</button>
+          <button class="tab" data-cat="assets" role="tab">Assets</button>
+          <button class="tab" data-cat="tools" role="tab">Tools</button>
+          <button class="tab" data-cat="subs" role="tab">Subscriptions</button>
         </div>
         <div class="grid g3" id="ideaGrid" role="list"></div>
       </div>
 
-      <div class="card">
-        <h3>🏆 أفضل 5 أفكار للبدء</h3>
+      <div class="term-card">
+        <h3>Top 5 Quick Wins</h3>
         <div class="tbl-wrap"><table>
-          <tr><th>#</th><th>الفكرة</th><th>لماذا تنجح؟</th><th>السعر</th><th>الوقت</th></tr>
-          <tr><td>1</td><td>حزمة قوالب Notion للإنتاجية</td><td>طلب عالٍ جداً، تكلفة إنتاج شبه معدومة</td><td>9–19$</td><td>3 أيام</td></tr>
-          <tr><td>2</td><td>دليل «أول منتج رقمي»</td><td>يبيع الحل لمن يريد تقليد نجاحك</td><td>7–15$</td><td>يومان</td></tr>
-          <tr><td>3</td><td>جدول ميزانية + دفتر ادخار</td><td>مشكلة حقيقية لكل أسرة عربية</td><td>5–12$</td><td>يوم واحد</td></tr>
-          <tr><td>4</td><td>حزمة 50 برومبت للذكاء الاصطناعي</td><td>موجة الطلب الحالية مستمرة</td><td>5–10$</td><td>يوم واحد</td></tr>
-          <tr><td>5</td><td>قالب تخطيط المحتوى لشهر</td><td>كل صانع محتوى يحتاجه</td><td>8–15$</td><td>يومان</td></tr>
+          <tr><th>#</th><th>Idea</th><th>Why It Works</th><th>Price</th><th>Time</th></tr>
+          <tr><td>1</td><td>Notion Productivity Templates</td><td>High demand, near-zero production cost</td><td>$9-19</td><td>3 days</td></tr>
+          <tr><td>2</td><td>"First Digital Product" Guide</td><td>Sells the solution to your success</td><td>$7-15</td><td>2 days</td></tr>
+          <tr><td>3</td><td>Family Budget + Savings Tracker</td><td>Real problem for every Arab household</td><td>$5-12</td><td>1 day</td></tr>
+          <tr><td>4</td><td>50 AI Prompts Pack</td><td>Riding the current demand wave</td><td>$5-10</td><td>1 day</td></tr>
+          <tr><td>5</td><td>Monthly Content Planner</td><td>Every content creator needs this</td><td>$8-15</td><td>2 days</td></tr>
         </table></div>
       </div>
     </section>
 
     <!-- EVALUATE -->
-    <section class="view" data-view="evaluate" aria-labelledby="evalTitle">
-      <div class="card">
-        <h3>🎯 أداة تقييم الفكرة</h3>
-        <p class="sub">امنح كل معيار درجة من 1 إلى 5. الفكرة الناجحة تحصل على 18/25 فأكثر.</p>
+    <section class="panel" data-view="evaluate" aria-labelledby="evalTitle">
+      <div class="term-card">
+        <h3>Idea Evaluator — 25 Point System</h3>
+        <div class="sub">Score each criterion 1-5. Viable ideas score 18+/25.</div>
         <div id="selectedBox" class="note" aria-live="polite"></div>
         <div id="criteriaBox"></div>
-        <div class="grid g2" style="align-items:center;margin-top:16px">
-          <div class="ring" id="evalRing" style="--pct:60" role="img" aria-label="درجة التقييم"><span id="evalScore">15</span></div>
+        <div class="grid g2" style="align-items:center;margin-top:16px;gap:24px">
+          <div class="ring" id="evalRing" style="--pct:60" role="img" aria-label="Evaluation score"><span id="evalScore">15</span></div>
           <div>
-            <div class="decision" id="evalDecision">عدّل أو أجّل</div>
-            <p class="muted center" style="margin-top:10px">المجموع الأقصى 25 — ابدأ من 18</p>
-            <button class="btn btn-primary" id="approveBtn" style="width:100%;margin-top:10px">✅ اعتمد هذه الفكرة وانتقل للخطة</button>
+            <div class="decision" id="evalDecision">ITERATE / HOLD</div>
+            <p class="muted center" style="margin-top:10px">Max 25 — Proceed at 18+</p>
+            <button class="btn btn-primary" id="approveBtn" style="width:100%;margin-top:10px" disabled>APPROVE & PROCEED TO BUILD</button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- PLAN -->
-    <section class="view" data-view="plan" aria-labelledby="planTitle">
+    <section class="panel" data-view="plan" aria-labelledby="planTitle">
       <div class="tabs" id="planTabs" role="tablist">
-        <button class="tab active" data-pane="build" role="tab" aria-selected="true">1️⃣ بناء المنتج</button>
-        <button class="tab" data-pane="price" role="tab" aria-selected="false">2️⃣ التسعير</button>
-        <button class="tab" data-pane="store" role="tab" aria-selected="false">3️⃣ إعداد المتجر</button>
-        <button class="tab" data-pane="sales" role="tab" aria-selected="false">4️⃣ صفحة البيع</button>
+        <button class="tab active" data-pane="build" role="tab">[1] BUILD</button>
+        <button class="tab" data-pane="price" role="tab">[2] PRICE</button>
+        <button class="tab" data-pane="store" role="tab">[3] STORE</button>
+        <button class="tab" data-pane="sales" role="tab">[4] SALES PAGE</button>
       </div>
 
       <div class="pane active" data-pane="build" role="tabpanel">
-        <div class="card"><h3>🛠️ من الفكرة إلى ملف قابل للبيع</h3>
+        <div class="term-card"><h3>Build Pipeline — MVP to Market</h3>
           <ul class="num">
-            <li><strong>حدّد العميل بدقة:</strong> «شاب 25–35 يعمل لحسابه ويريد تنظيم وقته» أفضل من «الجميع».</li>
-            <li><strong>اكتب المخرجات:</strong> ماذا سيحصل عليه العميل بالضبط؟ (ملف + دليل + فيديو).</li>
-            <li><strong>ابنِ النسخة الدنيا:</strong> 70% من الجودة، 100% من الوضوح.</li>
-            <li><strong>اختبر مع 3 أشخاص:</strong> اطلب منهم الاستخدام وإخبارك أين تعثّروا.</li>
-            <li><strong>حسّن نقطة واحدة:</strong> أصلح أكثر ملاحظة تكرّرت.</li>
-            <li><strong>جهّز التغليف:</strong> غلاف احترافي + اسم يذكر النتيجة + وصف مختصر.</li>
+            <li><strong>Define Customer Precisely:</strong> "Freelancer 25-35 managing time" beats "everyone".</li>
+            <li><strong>List Deliverables:</strong> Exact files customer gets (main file + guide + video).</li>
+            <li><strong>Build MVP:</strong> 70% quality, 100% clarity.</li>
+            <li><strong>Test with 3 Users:</strong> Watch them use it. Note every friction point.</li>
+            <li><strong>Fix Top Friction:</strong> Solve the most repeated complaint.</li>
+            <li><strong>Package Pro:</strong> Pro cover + outcome-based name + crisp description.</li>
           </ul>
-          <div class="note">قاعدة التغليف: الاسم = «المنتج + النتيجة». مثال: «قالب ميزانية الأسرة | وفّر 20% من مصروفك». أرفق ملف PDF للقراءة + رابط الأصل (Notion/Sheets) للاستخدام.</div>
+          <div class="note">Naming formula: <strong>Product + Outcome</strong>. Example: "Family Budget Tracker | Save 20% Monthly". Include PDF for reading + live link (Notion/Sheets) for using.</div>
         </div>
-        <div class="card"><h3>📅 خطة أول 30 يوماً</h3>
+        <div class="term-card"><h3>First 30 Days Timeline</h3>
           <div class="tbl-wrap"><table>
-            <tr><th>الأسبوع</th><th>المهمة</th><th>النتيجة</th></tr>
-            <tr><td>1</td><td>اختيار الفكرة + بناء النسخة الأولى</td><td>ملف جاهز للاختبار</td></tr>
-            <tr><td>2</td><td>تحسين الملف + الغلاف + صفحة البيع</td><td>منتج منشور على المنصة</td></tr>
-            <tr><td>3</td><td>الإطلاق + 10 منشورات + 3 رسائل بريدية</td><td>أول 5–20 عملية بيع</td></tr>
-            <tr><td>4</td><td>جمع الآراء + إضافة منتج ثانٍ (Upsell)</td><td>رفع متوسط الطلب</td></tr>
+            <tr><th>Week</th><th>Task</th><th>Deliverable</th></tr>
+            <tr><td>1</td><td>Pick idea + build v1</td><td>Test-ready file</td></tr>
+            <tr><td>2</td><td>Polish + cover + sales page</td><td>Published product</td></tr>
+            <tr><td>3</td><td>Launch + 10 posts + 3 emails</td><td>First 5-20 sales</td></tr>
+            <tr><td>4</td><td>Collect feedback + build upsell</td><td>Increase AOV</td></tr>
           </table></div>
         </div>
       </div>
 
       <div class="pane" data-pane="price" role="tabpanel">
-        <div class="card"><h3>💰 استراتيجية التسعير</h3>
+        <div class="term-card"><h3>Pricing Strategy</h3>
           <div class="tbl-wrap"><table>
-            <tr><th>النوع</th><th>السعر</th><th>متى يُستخدم؟</th></tr>
-            <tr><td>منتج تمهيدي</td><td>3–7$</td><td>لجمع أول عملية شراء وبناء الثقة</td></tr>
-            <tr><td>المنتج الأساسي</td><td>9–29$</td><td>مصدر الدخل الرئيسي</td></tr>
-            <tr><td>الحزمة</td><td>39–79$</td><td>لرفع متوسط قيمة الطلب</td></tr>
-            <tr><td>الاشتراك</td><td>5–15$/شهر</td><td>للدخل المتكرر</td></tr>
+            <tr><th>Tier</th><th>Price</th><th>Use Case</th></tr>
+            <tr><td>Tripwire</td><td>$3-7</td><td>First purchase, build trust</td></tr>
+            <tr><td>Core</td><td>$9-29</td><td>Main revenue driver</td></tr>
+            <tr><td>Bundle</td><td>$39-79</td><td>Increase AOV</td></tr>
+            <tr><td>Subscription</td><td>$5-15/mo</td><td>Recurring revenue</td></tr>
           </table></div>
-          <div class="note">تكتيك فعّال: ابدأ بسعر أقل بـ 20% لأول 50 عملية بيع، واذكر ذلك صراحة: «سعر الإطلاق».</div>
+          <div class="note">Launch tactic: 20% off for first 50 sales. Label explicitly: "Launch Price".</div>
         </div>
       </div>
 
       <div class="pane" data-pane="store" role="tabpanel">
         <div class="grid g2">
-          <div class="card"><h3>🟦 Payhip</h3><ul class="num">
-            <li>أنشئ حساباً وأكّد بريدك.</li>
-            <li>المتجر ← Add Product ← Digital Product.</li>
-            <li>ارفع الملف، حدّد السعر، أضف غلافاً.</li>
-            <li>فعّل «Pay what you want» إن أردت.</li>
-            <li>أضف كوبون خصم (مثلاً FIRST10).</li>
-            <li>انسخ رابط المنتج وشاركه.</li>
+          <div class="term-card"><h3>Payhip Setup</h3><ul class="clean">
+            <li>Create account, verify email</li>
+            <li>Store → Add Product → Digital Product</li>
+            <li>Upload file, set price, add cover</li>
+            <li>Enable "Pay what you want" optional</li>
+            <li>Add discount code (e.g., FIRST10)</li>
+            <li>Copy product link, share</li>
           </ul></div>
-          <div class="card"><h3>🟩 Gumroad</h3><ul class="num">
-            <li>أنشئ حساباً وارفع الملف عبر Add product.</li>
-            <li>اكتب الوصف والسعر وصورة الغلاف.</li>
-            <li>فعّل License keys إن كان منتجك برمجياً.</li>
-            <li>أضف مجتمع Discord إن كان لديك.</li>
-            <li>استخدم رابطاً قصيراً: gumroad.com/l/اسمك.</li>
-            <li>فعّل الـ Upsell لبيع منتج ثانٍ بعد الشراء.</li>
+          <div class="term-card"><h3>Gumroad Setup</h3><ul class="clean">
+            <li>Create account, add product</li>
+            <li>Write description, set price, cover image</li>
+            <li>Enable License keys for code products</li>
+            <li>Add Discord community if applicable</li>
+            <li>Use short link: gumroad.com/l/yourname</li>
+            <li>Enable Upsell for post-purchase offer</li>
           </ul></div>
         </div>
-        <div class="note">احتفظ بنسخة احتياطية على Google Drive، وأرفق رابطاً بديلاً داخل ملف PDF تحسباً لأي مشكلة في المنصة.</div>
+        <div class="note">Keep backup on Google Drive. Include alternative download link inside PDF.</div>
       </div>
 
       <div class="pane" data-pane="sales" role="tabpanel">
-        <div class="card"><h3>🛒 عناصر صفحة البيع التي تُحوّل الزائر</h3>
+        <div class="term-card"><h3>High-Converting Sales Page Elements</h3>
           <ul class="clean">
-            <li><strong>عنوان واضح</strong> بالنتائج لا بالمواصفات.</li>
-            <li><strong>3 أسطر وصف:</strong> لمن؟ ماذا يحصل؟ لماذا الآن؟</li>
-            <li><strong>صورة أو فيديو من داخل المنتج</strong> — مهم جداً للقوالب.</li>
-            <li><strong>قائمة «ستحصل على»</strong> بنقاط قصيرة.</li>
-            <li><strong>شهادة عميل واحدة</strong> حتى لو من صديق جرّب المنتج.</li>
-            <li><strong>ضمان بسيط:</strong> «إن لم يناسبك، راسلني خلال 7 أيام».</li>
-            <li><strong>زر واحد فقط</strong> بلون متباين: «اشترِ الآن».</li>
+            <li><strong>Outcome-based headline</strong> — not feature list</li>
+            <li><strong>3-line hook:</strong> Who? What? Why now?</li>
+            <li><strong>Inside look:</strong> Screenshot/video of actual product</li>
+            <li><strong>"You Get" list:</strong> Bullet points, specific</li>
+            <li><strong>One testimonial:</strong> Even from beta tester</li>
+            <li><strong>Risk reversal:</strong> "7-day refund, no questions"</li>
+            <li><strong>Single CTA:</strong> One button, high contrast</li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- TEMPLATES -->
-    <section class="view" data-view="templates" aria-labelledby="tplTitle">
-      <div class="card">
-        <h3>📄 النماذج الجاهزة — 13 نموذجاً</h3>
-        <p class="sub">اختر نموذجاً، املأ الفراغات الصفراء، ثم انسخ النص النهائي.</p>
+    <section class="panel" data-view="templates" aria-labelledby="tplTitle">
+      <div class="term-card">
+        <h3>Template Library — 13 Ready-to-Use</h3>
+        <div class="sub">Select template → Fill placeholders → Copy final output</div>
         <div class="tpl-layout">
-          <div class="tpl-list" id="tplList" role="listbox" aria-label="قائمة النماذج"></div>
+          <div class="tpl-list" id="tplList" role="listbox" aria-label="Templates"></div>
           <div>
-            <div class="row" style="margin-bottom:12px">
-              <button class="btn btn-primary" id="tplCopy">📋 نسخ النص</button>
-              <button class="btn btn-secondary" id="tplToggle">✏️ تعبئة الفراغات</button>
-              <button class="btn btn-ghost" id="tplReset">↺ إعادة ضبط</button>
+            <div class="row" style="margin-bottom:12px;gap:8px">
+              <button class="btn btn-primary" id="tplCopy">[COPY] Output</button>
+              <button class="btn btn-secondary" id="tplToggle">[EDIT] Fill Placeholders</button>
+              <button class="btn btn-ghost" id="tplReset">[RESET] Clear</button>
             </div>
             <div id="fillBox" style="display:none;margin-bottom:12px"></div>
-            <pre class="preview" id="tplPreview" aria-label="معاينة النموذج"></pre>
+            <pre class="preview" id="tplPreview" aria-label="Template preview"></pre>
           </div>
         </div>
       </div>
     </section>
 
     <!-- MARKETING -->
-    <section class="view" data-view="marketing" aria-labelledby="mktTitle">
-      <div class="card hero" style="padding:20px">
-        <h2 style="font-size:1.5rem">📣 التسويق بصفر رأس مال</h2>
-        <p>رأس مالك = الوقت + الانتظام + الانتباه. لا إعلانات، لا أدوات مدفوعة، لا متابعين مشترين.</p>
+    <section class="panel" data-view="marketing" aria-labelledby="mktTitle">
+      <div class="term-card header-card" style="padding:16px">
+        <h3 style="font-size:1rem;margin:0">Zero-Budget Marketing Engine</h3>
+        <p style="margin:8px 0 0;font-family:var(--font-ar)">Capital = Time + Consistency + Attention. No ads. No paid tools. No bought followers.</p>
       </div>
       <div class="tabs" id="mkTabs" role="tablist">
-        <button class="tab active" data-pane="m90" role="tab" aria-selected="true">📅 خطة 90 يوماً</button>
-        <button class="tab" data-pane="routine" role="tab" aria-selected="false">🗓️ الروتين الأسبوعي</button>
-        <button class="tab" data-pane="content" role="tab" aria-selected="false">🔁 نظام 1 ← 10</button>
-        <button class="tab" data-pane="tools" role="tab" aria-selected="false">🧰 أدوات ومؤشرات</button>
+        <button class="tab active" data-pane="m90" role="tab">[90] 90-Day Plan</button>
+        <button class="tab" data-pane="routine" role="tab">[R] Weekly Routine</button>
+        <button class="tab" data-pane="content" role="tab">[1→10] Content System</button>
+        <button class="tab" data-pane="tools" role="tab">[T] Tools & KPIs</button>
       </div>
 
       <div class="pane active" data-pane="m90" role="tabpanel">
         <div class="grid g3">
-          <div class="card"><h3>🌱 الشهر الأول — التأسيس</h3><ul class="clean">
-            <li>جهّز الحسابات + البايو + الهدية.</li>
-            <li>20 فيديو قصير + 15 منشوراً.</li>
-            <li>انضم لـ 5 مجتمعات وعلّق 10 مرات يومياً.</li>
-            <li><strong>الهدف:</strong> 100 زائر → 50 بريد → 3 مبيعات.</li>
+          <div class="term-card"><h3>Month 1 — Foundation</h3><ul class="clean">
+            <li>Setup accounts + bio + lead magnet</li>
+            <li>20 shorts + 15 posts</li>
+            <li>Join 5 communities, comment 10x/day</li>
+            <li><strong>Target:</strong> 100 visits → 50 emails → 3 sales</li>
           </ul></div>
-          <div class="card"><h3>📈 الشهر الثاني — التكرار</h3><ul class="clean">
-            <li>كرّر أفضل 3 منشورات بصيغ جديدة.</li>
-            <li>أرسل بريداً أسبوعياً منتظماً.</li>
-            <li>تبادل مع 3 صنّاع محتوى.</li>
-            <li><strong>الهدف:</strong> 500 زائر → 200 بريد → 10 مبيعات.</li>
+          <div class="term-card"><h3>Month 2 — Repeat</h3><ul class="clean">
+            <li>Repurpose top 3 posts in new formats</li>
+            <li>Weekly email newsletter</li>
+            <li>Cross-promo with 3 creators</li>
+            <li><strong>Target:</strong> 500 visits → 200 emails → 10 sales</li>
           </ul></div>
-          <div class="card"><h3>🚀 الشهر الثالث — التوسّع</h3><ul class="clean">
-            <li>فعّل عمولة 30% على Gumroad.</li>
-            <li>أضف منتجاً ثانياً (Upsell).</li>
-            <li>ابدأ قناة ثانية بنفس المحتوى.</li>
-            <li><strong>ال 목표:</strong> 1500 زائر → 500 بريد → 30 بيعاً.</li>
+          <div class="term-card"><h3>Month 3 — Scale</h3><ul class="clean">
+            <li>Enable 30% Gumroad affiliate</li>
+            <li>Launch product #2 (upsell)</li>
+            <li>Start 2nd channel, same content</li>
+            <li><strong>Target:</strong> 1500 visits → 500 emails → 30 sales</li>
           </ul></div>
         </div>
-        <div class="note">الأرقام اتجاه تقديري، وليست وعداً. المعيار الحقيقي هو الاستمرارية والتحسين الأسبوعي.</div>
+        <div class="note">Estimates only. Real metric: consistency + weekly iteration.</div>
       </div>
 
       <div class="pane" data-pane="routine" role="tabpanel">
-        <div class="card"><h3>🗓️ روتينك الأسبوعي — 45 إلى 90 دقيقة يومياً</h3>
+        <div class="term-card"><h3>Weekly Routine — 45-90 Min/Day</h3>
           <div class="tbl-wrap"><table>
-            <tr><th>اليوم</th><th>المهمة</th><th>الوقت</th></tr>
-            <tr><td>السبت</td><td>تصوير/كتابة القطعة الأساسية</td><td>90 د</td></tr>
-            <tr><td>الأحد</td><td>فيديو قصير + منشور تويتر</td><td>45 د</td></tr>
-            <tr><td>الإثنين</td><td>فيديو قصير + 10 تعليقات في مجتمعات</td><td>45 د</td></tr>
-            <tr><td>الثلاثاء</td><td>كاروسيل + بريد إلكتروني</td><td>45 د</td></tr>
-            <tr><td>الأربعاء</td><td>فيديو قصير + رد على الأسئلة</td><td>45 د</td></tr>
-            <tr><td>الخميس</td><td>منشور مجتمعي + تويتر</td><td>30 د</td></tr>
-            <tr><td>الجمعة</td><td>مراجعة الأرقام + تخطيط الأسبوع</td><td>30 د</td></tr>
+            <tr><th>Day</th><th>Task</th><th>Time</th></tr>
+            <tr><td>Sat</td><td>Film/write pillar content</td><td>90m</td></tr>
+            <tr><td>Sun</td><td>Short video + X post</td><td>45m</td></tr>
+            <tr><td>Mon</td><td>Short video + 10 community comments</td><td>45m</td></tr>
+            <tr><td>Tue</td><td>Carousel + email</td><td>45m</td></tr>
+            <tr><td>Wed</td><td>Short video + answer questions</td><td>45m</td></tr>
+            <tr><td>Thu</td><td>Community post + X</td><td>30m</td></tr>
+            <tr><td>Fri</td><td>Review metrics + plan week</td><td>30m</td></tr>
           </table></div>
-          <div class="note"><strong>قاعدة الـ 10 تعليقات:</strong> كل يوم اكتب 10 تعليقات مفيدة في مجتمعات عميلك. بلا روابط، بلا بيع — قيمة فقط</div>
+          <div class="note"><strong>10 Comments Rule:</strong> Daily, write 10 valuable comments in customer communities. No links. No selling. Pure value.</div>
         </div>
-        <div class="card"><h3>🎯 مصادر الزيارات المجانية (بالأولوية)</h3>
+        <div class="term-card"><h3>Free Traffic Sources (Priority Order)</h3>
           <ul class="clean">
-            <li>فيديو قصير (تيك توك / ريلز / شورتس) — أعلى وصول مجاني اليوم.</li>
-            <li>تويتر / X — خيوط عربية، ممتاز للنيش التقني والتعليمي.</li>
-            <li>بينتريست — الأفضل للقوالب والملفات القابلة للطباعة.</li>
-            <li>مجتمعات فيسبوك / ديسكورد / ريديت — قيمة أولاً، بيع ثانياً.</li>
-            <li>يوتيوب — أصل دائم يتراكم مع الوقت.</li>
-            <li>النشرة البريدية — الملك الوحيد لجمهورك.</li>
-            <li>العمولة والتبادل — تدفع نسبة من البيع = بلا مخاطرة.</li>
+            <li>Short-form video (TikTok/Reels/Shorts) — highest organic reach</li>
+            <li>X/Twitter — Arabic threads, great for tech/edu niches</li>
+            <li>Pinterest — best for templates & printables</li>
+            <li>FB/Discord/Reddit communities — value first, sell second</li>
+            <li>YouTube — permanent compounding asset</li>
+            <li>Email newsletter — only channel you own</li>
+            <li>Affiliate/partnership — pay % of sale = zero risk</li>
           </ul>
         </div>
       </div>
 
       <div class="pane" data-pane="content" role="tabpanel">
-        <div class="card"><h3>🔁 نظام المحتوى «1 ← 10»</h3>
-          <p class="sub">قطعة واحدة كبيرة أسبوعياً تتحول إلى 10 منشورات. هذا سرّ الانتظام بلا احتراق.</p>
-          <div class="center" style="padding:20px;background:linear-gradient(135deg,rgba(245,158,11,.08),rgba(6,182,212,.08));border-radius:var(--radius-lg);border:1px solid rgba(245,158,11,.15)">
-            <div style="display:inline-block;background:var(--accent-amber);color:#0f172a;padding:14px 26px;border-radius:var(--radius-md);font-weight:700">قطعة أساسية (فيديو 5 دقائق أو مقال)</div>
-            <div style="font-size:1.5rem;color:var(--accent-amber);margin:8px 0">⬇️</div>
-            <div class="grid g4" style="gap:10px;text-align:right">
-              <div class="phase"><div class="ic">🎬</div><h4>3 فيديوهات قصيرة</h4></div>
-              <div class="phase"><div class="ic">🐦</div><h4>3 تغريدات</h4></div>
-              <div class="phase"><div class="ic">🖼️</div><h4>كاروسيل 5 صور</h4></div>
-              <div class="phase"><div class="ic">✉️</div><h4>بريد + منشور + إجابة</h4></div>
+        <div class="term-card"><h3>1 → 10 Content System</h3>
+          <p class="sub">One pillar piece/week → 10 distributions. Consistency without burnout.</p>
+          <div class="center" style="padding:16px;background:rgba(0,255,213,.03);border:1px solid var(--accent-cyan);border-radius:var(--radius)">
+            <div style="display:inline-block;background:var(--accent-cyan);color:#050508;padding:10px 20px;border-radius:var(--radius);font-weight:700;font-family:var(--font-mono);font-size:.75rem">PILLAR: 5-min Video or Article</div>
+            <div style="font-size:1.5rem;color:var(--accent-cyan);margin:8px 0">▼</div>
+            <div class="grid g4" style="gap:8px;text-align:center">
+              <div class="phase-step" style="padding:12px;flex-direction:column;align-items:center"><span class="ic" style="font-size:1.5rem">🎬</span><h4 style="font-size:.75rem">3 Shorts</h4></div>
+              <div class="phase-step" style="padding:12px;flex-direction:column;align-items:center"><span class="ic" style="font-size:1.5rem">🐦</span><h4 style="font-size:.75rem">3 Tweets</h4></div>
+              <div class="phase-step" style="padding:12px;flex-direction:column;align-items:center"><span class="ic" style="font-size:1.5rem">🖼</span><h4 style="font-size:.75rem">5-Slide Carousel</h4></div>
+              <div class="phase-step" style="padding:12px;flex-direction:column;align-items:center"><span class="ic" style="font-size:1.5rem">✉️</span><h4 style="font-size:.75rem">Email + Post + Reply</h4></div>
             </div>
           </div>
           <hr>
-          <h3>معادلة المنشور الذي يبيع</h3>
+          <h3>Post Formula That Sells</h3>
           <div class="grid g4">
-            <div class="phase"><div class="ic">😣</div><h4>مشكلة يعرفها العميل</h4></div>
-            <div class="phase"><div class="ic">💡</div><h4>نصيحة عملية سريعة</h4></div>
-            <div class="phase"><div class="ic">🖼️</div><h4>دليل أو لقطة شاشة</h4></div>
-            <div class="phase"><div class="ic">🔗</div><h4>دعوة هادئة للرابط</h4></div>
+            <div class="phase-step" style="flex-direction:column;align-items:center;padding:12px"><span class="ic" style="font-size:1.5rem">😣</span><h4 style="font-size:.75rem">Known Pain</h4></div>
+            <div class="phase-step" style="flex-direction:column;align-items:center;padding:12px"><span class="ic" style="font-size:1.5rem">💡</span><h4 style="font-size:.75rem">Quick Tip</h4></div>
+            <div class="phase-step" style="flex-direction:column;align-items:center;padding:12px"><span class="ic" style="font-size:1.5rem">🖼</span><h4 style="font-size:.75rem">Proof/Screen</h4></div>
+            <div class="phase-step" style="flex-direction:column;align-items:center;padding:12px"><span class="ic" style="font-size:1.5rem">🔗</span><h4 style="font-size:.75rem">Soft CTA</h4></div>
           </div>
         </div>
       </div>
 
       <div class="pane" data-pane="tools" role="tabpanel">
         <div class="grid g2">
-          <div class="card"><h3>🧰 أدوات مجانية فقط</h3>
+          <div class="term-card"><h3>Free Tools Only</h3>
             <div class="tbl-wrap"><table>
-              <tr><th>الوظيفة</th><th>الأداة</th></tr>
-              <tr><td>التصميم</td><td>Canva (المجاني)</td></tr>
-              <tr><td>الفيديو</td><td>CapCut</td></tr>
-              <tr><td>النشرة</td><td>Substack / Beehiiv / MailerLite</td></tr>
-              <tr><td>الجدولة</td><td>Meta Business Suite</td></tr>
-              <tr><td>التحليل</td><td>Google Analytics / Search Console</td></tr>
-              <tr><td>الكتابة</td><td>Notion / Obsidian</td></tr>
-              <tr><td>الاستضافة</td><td>GitHub Pages / Netlify / Vercel</td></tr>
-              <tr><td>البيع</td><td>Payhip / Gumroad / Lemon Squeezy</td></tr>
+              <tr><th>Function</th><th>Tool</th></tr>
+              <tr><td>Design</td><td>Canva (Free)</td></tr>
+              <tr><td>Video</td><td>CapCut</td></tr>
+              <tr><td>Newsletter</td><td>Substack / Beehiiv / MailerLite</td></tr>
+              <tr><td>Scheduling</td><td>Meta Business Suite</td></tr>
+              <tr><td>Analytics</td><td>GA4 / Search Console</td></tr>
+              <tr><td>Writing</td><td>Notion / Obsidian</td></tr>
+              <tr><td>Hosting</td><td>GitHub Pages / Netlify / Vercel</td></tr>
+              <tr><td>Sales</td><td>Payhip / Gumroad / Lemon Squeezy</td></tr>
             </table></div>
           </div>
-          <div class="card"><h3>📈 مؤشرات تهمك</h3>
+          <div class="term-card"><h3>KPIs That Matter</h3>
             <div class="tbl-wrap"><table>
-              <tr><th>المؤشر</th><th>الهدف المبدئي</th></tr>
-              <tr><td>معدل التحويل (Landing → Sale)</td><td>2–5%</td></tr>
-              <tr><td>تكلفة اكتساب العميل (عضوية)</td><td>0$</td></tr>
-              <tr><td>قيمة عمر العميل (LTV)</td><td>> 3x السعر</td></tr>
-              <tr><td>معدل فتح البريد</td><td>30–40%</td></tr>
-              <tr><td>معدل النقر في البريد</td><td>3–5%</td></tr>
+              <tr><th>Metric</th><th>Early Target</th></tr>
+              <tr><td>Landing → Sale Conversion</td><td>2-5%</td></tr>
+              <tr><td>CAC (Organic)</td><td>$0</td></tr>
+              <tr><td>LTV</td><td>> 3x Price</td></tr>
+              <tr><td>Email Open Rate</td><td>30-40%</td></tr>
+              <tr><td>Email Click Rate</td><td>3-5%</td></tr>
             </table></div>
           </div>
         </div>
@@ -743,70 +888,33 @@ hr{border:0;border-top:1px solid var(--border-subtle);margin:22px 0}
     </section>
 
     <!-- TRACKER -->
-    <section class="view" data-view="tracker" aria-labelledby="trkTitle">
-      <div class="card">
-        <h3>📊 متابعة التقدّم — 28 خطوة</h3>
-        <p class="sub">علّم كل خطوة أنجزتها. النسبة في لوحة البداية تُحدّث تلقائياً.</p>
-        <div id="trackerGrid"></div>
+    <section class="panel" data-view="tracker" aria-labelledby="trkTitle">
+      <div class="term-card">
+        <h3>Progress Tracker — 28 Steps</h3>
+        <div class="sub">Check off completed steps. Dashboard updates in real-time.</div>
+        <div id="trackerGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px"></div>
       </div>
-      <div class="card">
-        <h3>📈 مؤشرات أسبوعية</h3>
+      <div class="term-card">
+        <h3>Weekly KPIs</h3>
         <div class="grid g4" id="kpiGrid"></div>
       </div>
     </section>
 
     <!-- LAUNCH -->
-    <section class="view" data-view="launch" aria-labelledby="lnchTitle">
-      <div class="card">
-        <h3>🚀 قائمة التحقق قبل الإطلاق</h3>
-        <p class="sub">لا تضغط «نشر» قبل التأكد من كل عنصر.</p>
-        <div class="check-group">
-          <h4>المنتج</h4>
-          <p class="p">الملف النهائي جاهز، تم اختباره، الغلاف احترافي، النسخة الاحتياطية محفوظة.</p>
-          <label class="chk"><input type="checkbox" data-l="prod-1"> الملف النهائي مرفوع ومؤمّن</label>
-          <label class="chk"><input type="checkbox" data-l="prod-2"> تم اختبار المنتج على جهاز آخر</label>
-          <label class="chk"><input type="checkbox" data-l="prod-3"> غلاف احترافي + اسم يذكر النتيجة</label>
-          <label class="chk"><input type="checkbox" data-l="prod-4"> نسخة احتياطية على Google Drive</label>
-        </div>
-        <div class="check-group">
-          <h4>صفحة البيع</h4>
-          <p class="p">عنوان بالنتائج، وصف واضح، لقطة من الداخل، شهادة، ضمان، زر واحد واضح.</p>
-          <label class="chk"><input type="checkbox" data-l="sales-1"> عنوان يذكر النتيجة</label>
-          <label class="chk"><input type="checkbox" data-l="sales-2"> 3 أسطر وصف: لمن؟ ماذا؟ لماذا الآن؟</label>
-          <label class="chk"><input type="checkbox" data-l="sales-3"> صورة/فيديو من داخل المنتج</label>
-          <label class="chk"><input type="checkbox" data-l="sales-4"> قائمة «ستحصل على»</label>
-          <label class="chk"><input type="checkbox" data-l="sales-5"> شهادة عميل واحدة على الأقل</label>
-          <label class="chk"><input type="checkbox" data-l="sales-6"> ضمان بسيط (7 أيام)</label>
-          <label class="chk"><input type="checkbox" data-l="sales-7"> زر شراء واحد بلون متباين</label>
-        </div>
-        <div class="check-group">
-          <h4>التسويق والإطلاق</h4>
-          <p class="p">محتوى الإطلاق جاهز، قائمة البريد مهيأة، المجتمعات مُبلّغة، خطة الأسبوع الأول موضوعة.</p>
-          <label class="chk"><input type="checkbox" data-l="mkt-1"> 3 فيديوهات إطلاق مجدولة</label>
-          <label class="chk"><input type="checkbox" data-l="mkt-2"> 5 تغريدات/خيوط جاهزة</label>
-          <label class="chk"><input type="checkbox" data-l="mkt-3"> بريد إطلاق مكتوب</label>
-          <label class="chk"><input type="checkbox" data-l="mkt-4"> منشور في 3 مجتمعات على الأقل</label>
-          <label class="chk"><input type="checkbox" data-l="mkt-5"> كود خصم الإطلاق مُعدّ</label>
-          <label class="chk"><input type="checkbox" data-l="mkt-6"> Upsell جاهز إن أمكن</label>
-        </div>
-        <div class="check-group">
-          <h4>ما بعد البيع</h4>
-          <p class="p">بريد شكر، تعليمات الاستخدام، طلب تقييم، عرض المنتج التالي.</p>
-          <label class="chk"><input type="checkbox" data-l="post-1"> بريد ترحيب + تعليمات</label>
-          <label class="chk"><input type="checkbox" data-l="post-2"> طلب تقييم بعد 3 أيام</label>
-          <label class="chk"><input type="checkbox" data-l="post-3"> عرض منتج ثانٍ (Upsell)</label>
-          <label class="chk"><input type="checkbox" data-l="post-4"> إضافة لقائمة البريد النشط</label>
-        </div>
+    <section class="panel" data-view="launch" aria-labelledby="lnchTitle">
+      <div class="term-card">
+        <h3>Pre-Launch Checklist</h3>
+        <div class="sub">Don't ship until every item is green.</div>
+        <div id="launchChecks"></div>
       </div>
-      <div class="card">
-        <h3>🎉 تم الإطلاق!</h3>
-        <p class="sub">سجّل نتائج اليوم الأول.</p>
+      <div class="term-card">
+        <h3>Launch Day Metrics</h3>
         <div class="row">
-          <div class="field"><label>الزائرين</label><input type="number" id="lnchVisitors" min="0" value="0"></div>
-          <div class="field"><label>المبيعات</label><input type="number" id="lnchSales" min="0" value="0"></div>
-          <div class="field"><label>الإيرادات ($)</label><input type="number" id="lnchRevenue" min="0" step="0.01" value="0"></div>
+          <div class="field"><label>Visitors</label><input type="number" id="lnchVisitors" min="0" value="0"></div>
+          <div class="field"><label>Sales</label><input type="number" id="lnchSales" min="0" value="0"></div>
+          <div class="field"><label>Revenue ($)</label><input type="number" id="lnchRevenue" min="0" step="0.01" value="0"></div>
         </div>
-        <button class="btn btn-primary" id="lnchSave">حفظ نتائج الإطلاق</button>
+        <button class="btn btn-primary" id="lnchSave">[SAVE] Launch Metrics</button>
       </div>
     </section>
   </div>
@@ -814,372 +922,372 @@ hr{border:0;border-top:1px solid var(--border-subtle);margin:22px 0}
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* ===== MODERN SAAS WORKSPACE LOGIC ===== */
+/* ===== NEON TERMINAL WORKSPACE LOGIC ===== */
 const KEY="dpw_state_v1";
 const IDEAS=[
-  {id:1,cat:"prod",title:"حزمة قوالب Notion للإنتاجية",desc:"قوالب جاهزة للخطط الأسبوعية، تتبع العادات، إدارة المشاريع، وأهداف 90 يوماً.",price:"9–19$",time:"3 أيام",why:"طلب عالٍ جداً، تكلفة إنتاج شبه معدومة",tags:["Notion","قوالب","B2C"]},
-  {id:2,cat:"books",title:"دليل «أول منتج رقمي»",desc:"كتاب عملي خطوة بخطوة: من الفكرة إلى أول 100$، مع قوالب وقوائم تحقق.",price:"7–15$",time:"يومان",why:"يبيع الحل لمن يريد تقليد نجاحك",tags:["كتاب","تعليم","B2C"]},
-  {id:3,cat:"prod",title:"جدول ميزانية الأسرة + دفتر ادخار",desc:"Google Sheets + PDF قابل للطباعة، مع أتمتة مصاريف/إيرادات وتقارير شهرية.",price:"5–12$",time:"يوم واحد",why:"مشكلة حقيقية لكل أسرة عربية",tags:["Sheets","مالية","B2C"]},
-  {id:4,cat:"tools",title:"حزمة 50 برومبت للذكاء الاصطناعي",desc:"برومبتات مختبرة للكتابة، الكود، التسويق، التحليل، والتعلم. جاهزة للنسخ.",price:"5–10$",time:"يوم واحد",why:"موجة الطلب الحالية مستمرة",tags:["AI","برومبت","B2B"]},
-  {id:5,cat:"prod",title:"قالب تخطيط المحتوى الشهري",desc:"Notion/Sheets: تقويم، أفكار، حالة النشر، هاشتاجات، ومقاييس أداء لكل منصة.",price:"8–15$",time:"يومان",why:"كل صانع محتوى يحتاجه",tags:["محتوى","تنظيم","B2C"]},
-  {id:6,cat:"courses",title:"دورة مصغّرة: بناء منتج رقمي في 7 أيام",desc:"7 دروس فيديو قصيرة (10-15 د) + أوراق عمل + مجتمع صغير.",price:"19–49$",time:"أسبوع",why:"التعليم الذاتي ينمو بسرعة",tags:["دورة","فيديو","B2C"]},
-  {id:7,cat:"assets",title:"حزمة أيقونات ورموز عربية للتصميم",desc:"200+ أيقونة SVG/PNG بخط عربي حديث، قابلة للتخصيص باللون والحجم.",price:"9–19$",time:"3 أيام",why:"نقص موارد عربية احترافية",tags:["تصميم","أصول","B2B"]},
-  {id:8,cat:"books",title:"دليل «التسويق بصفر ميزانية»",desc:"استراتيجيات عضوية فقط: محتوى، SEO، مجتمعات، شراكات، بريد إلكتروني.",price:"7–15$",time:"يومان",why:"الكل يريد تسويقاً مجانياً",tags:["تسويق","نمو","B2B"]},
-  {id:9,cat:"prod",title:"قالب CRM بسيط للمستقلين",desc:"Notion/Airtable: عملاء، عروض أسعار، فواتير، متابعة، وتقارير سنوية.",price:"12–25$",time:"3 أيام",why:"المستقلون يكرهون الأدوات المعقدة",tags:["CRM","مستقلون","B2B"]},
-  {id:10,cat:"tools",title:"سكريبت أتمتة النشر متعدد المنصات",desc:"Node/Python: ينشر نفس المحتوى لتويتر، لينكد إن، ثريدز، وفيسبوك بامر واحد.",price:"15–30$",time:"يومان",why:"توفير وقت هائل لصناع المحتوى",tags:["أتمتة","تقني","B2B"]},
-  {id:11,cat:"subs",title:"نشرة أسبوعية: «أداة واحدة + فكرة واحدة»",desc:"كل سبت: أداة مجانية مفيدة + فكرة منتج قابلة للتنفيذ. اشتراك شهري.",price:"5–10$/شهر",time:"مستمر",why:"دخل متكرر + ثقة الجمهور",tags:["نشرة","اشتراك","B2C"]},
-  {id:12,cat:"courses",title:"ورشة: من cero إلى أول 1000$",desc:"ورشة مباشرة 3 ساعات + تسجيل + حزمة موارد + جلسة أسئلة.",price:"29–59$",time:"أسبوع",why:"الناس يدفعون للسرعة والوضوح",tags:["ورشة","مباشر","B2C"]},
-  {id:13,cat:"assets",title:"قوالب عروض تقديمية عربية (Pitch Deck)",desc:"10+ قوالب Keynote/PowerPoint/Canva مصممة للعروض العربية.",price:"9–19$",time:"يومان",why:"العروض العربية غالباً رديئة التصميم",tags:["عرض","تصميم","B2B"]},
-  {id:14,cat:"prod",title:"مخطط أهداف 90 يوماً + مراجعة أسبوعية",desc:"Notion: أهداف، نتائج مفتاحية، مهام أسبوعية، ومراجعة آلية كل جمعة.",price:"7–15$",time:"يوم واحد",why:"الإنتاجية الشخصية سوق دائم",tags:["أهداف","Notion","B2C"]},
-  {id:15,cat:"books",title:"كتاب «الكتابة للعملاء لا للخوارزميات»",desc:"كتابة مقنعة للصفحات الهبوط، الإيميلات، والمنشورات. مع 20 قالب.",price:"9–19$",time:"3 أيام",why:"الكتابة المقنعة مهارة نادرة",tags:["كتابة","مبيعات","B2B"]},
-  {id:16,cat:"tools",title:"آلة حاسبة تسعير المنتجات الرقمية",desc:"Web tool: تدخل التكاليف، الوقت، الهدف → تخرج السعر الأمثل + هامش الربح.",price:"مجاني (Lead Magnet)",time:"يوم واحد",why:"أداة مجانية تجذب العملاء",tags:["أداة","مجانية","Lead"]},
-  {id:17,cat:"subs",title:"مجتمع مدفوع: «صنّاع المنتجات العربية»",desc:"ديسكورد/سيركل: دعم أسبوعي، مراجعة منتجات، شراكات، ومحتوى حصري.",price:"15–30$/شهر",time:"مستمر",why:"المجتمعات المدفوعة تنمو",tags:["مجتمع","اشتراك","B2C"]},
-  {id:18,cat:"prod",title:"قالب «صفحة هبوط في 10 دقائق»",desc:"HTML/CSS/JS قالب واحد، RTL، متجاوب، محسن للتحويل. نسخ ولصق.",price:"12–25$",time:"يوم واحد",why:"المطورون وغير المطورين يحتاجونها",tags:["كود","هبوط","B2B"]},
-  {id:19,cat:"courses",title:"دورة: بيع القوالب على Gumroad/Payhip",desc:"من فتح الحساب إلى أول 50 عملية بيع. مع قوالب إيميلات وصفحات.",price:"29–59$",time:"أسبوع",why:"المنصة سهلة لكن التسويق صعب",tags:["منصة","مبيعات","B2C"]},
-  {id:20,cat:"assets",title:"حزمة صور غلاف منتجات رقمية",desc:"50+ غلاف Canva/Figma قابل للتخصيص: كتب، دورات، قوالب، عضويات.",price:"9–19$",time:"يومان",why:"الغلاف يحدد قرار النقر",tags:["غلاف","تصميم","B2B"]},
-  {id:21,cat:"prod",title:"نظام تتبع العادات + مراجعة أسبوعية",desc:"Notion: عادات يومية، سلاسل استمرار، مراجعة أسبوعية آلية، تصدير PDF.",price:"7–15$",time:"يوم واحد",why:"العادات = أساس الإنتاجية",tags:["عادات","Notion","B2C"]},
-  {id:22,cat:"books",title:"دليل «بناء قائمة بريد من الصفر»",desc:"Lead magnet، صفحة هبوط، تسلسل ترحيب (5 إيميلات)، وأتمتة مجانية.",price:"9–19$",time:"3 أيام",why:"القائمة هي الأصل الحقيقي",tags:["بريد","قائمة","B2B"]},
-  {id:23,cat:"tools",title:"محلل منافسين تلقائي (مجاني)",desc:"أداة ويب: تدخل رابط منافس → تخرج كلمات مفتاحية، مصادر زيارات، ومحتوى رائج.",price:"مجاني (Lead Magnet)",time:"يومان",why:"أداة مجانية قوية = ثقة فورية",tags:["تحليل","مجانية","Lead"]},
-  {id:24,cat:"subs",title:"تقارير شهرية: «أفضل 10 فرص منتجات عربية»",desc:"كل شهر: 10 أفكار مدعومة ببيانات بحث، منافسة، وطلب. اشتراك.",price:"10–20$/شهر",time:"مستمر",why:"البيانات توفر شهور تجربة",tags:["بيانات","أبحاث","B2B"]},
-  {id:25,cat:"prod",title:"قالب «خطة تسويق 90 يوماً» مخصص",desc:"Notion: أهداف، قنوات، محتوى، ميزانية، KPIs، وتقارير أسبوعية.",price:"12–25$",time:"يوم واحد",why:"التخطيط يوفر فوضى التنفيذ",tags:["تسويق","خطة","B2B"]},
-  {id:26,cat:"courses",title:"ماستر كلاس: التسعير النفسي",desc:"كيف تضاعف السعر دون فقد العملاء: Anchoring، Decoy، Bundling، Urgency.",price:"19–39$",time:"يومان",why:"التسعير أقوى رافعة للربح",tags:["تسعير","نفسي","B2B"]},
-  {id:27,cat:"assets",title:"أيقونات حالة المنتج (Loading, Success, Error)",desc:"60+ أيقونة متحركة Lottie/SVG للحالات الشائعة في التطبيقات.",price:"9–19$",time:"يومان",why:"المطورون يشترون وقت التصميم",tags:["أيقونات","Lottie","B2B"]},
-  {id:28,cat:"prod",title:"مخطط إطلاق منتج (Launch Calendar)",desc:"Notion/Sheets: 30 يوماً قبل الإطلاق، يوم الإطلاق، 30 يوماً بعده. مهام يومية.",price:"7–15$",time:"يوم واحد",why:"الإطلاق فوضوي دون تقويم",tags:["إطلاق","تقويم","B2B"]},
-  {id:29,cat:"books",title:"كتاب «المنتج الأول: من المبرمج إلى الصانع»",desc:"قصتي + إطار عمل قابل للتكرار + 10 أخطاء تجنبتها + موارد.",price:"12–25$",time:"أسبوع",why:"القصة تبيع + الإطار يفيد",tags:["قصة","إطار","B2C"]},
-  {id:30,cat:"tools",title:"مولد أسماء منتجات عربية بالذكاء الاصطناعي",desc:"Web tool: تدخل وصفاً → يخرج 50 اسماً عربياً جذاباً + فحص نطاق متاح.",price:"مجاني (Lead Magnet)",time:"يوم واحد",why:"أداة فيروسية مجانية",tags:["أسماء","AI","Lead"]},
-  {id:31,cat:"subs",title:"عضوية «مكتبة القوالب الكاملة»",desc:"وصول لكل القوالب الحالية والمستقبلية + تحديثات + دعم أولوية.",price:"19–39$/شهر",time:"مستمر",why:"نموذج Netflix للموارد",tags:["عضوية","مكتبة","B2C"]},
-  {id:32,cat:"prod",title:"نظام إدارة معرفة شخصي (PKM) عربي",desc:"Notion/Obsidian: استيعاب، تنظيم، استرجاع، وإنتاج معرفة. قوالب PARA.",price:"15–30$",time:"3 أيام",why:"إدارة المعرفة مهارة العصر",tags:["PKM","معرفة","B2C"]},
+  {id:1,cat:"prod",title:"Notion Productivity Templates",desc:"Ready-to-use templates for weekly planning, habit tracking, project management, 90-day goals.",price:"$9-19",time:"3 days",why:"High demand, near-zero production cost",tags:["Notion","Templates","B2C"]},
+  {id:2,cat:"books",title:"First Digital Product Guide",desc:"Step-by-step book: idea to first $100, with templates and checklists.",price:"$7-15",time:"2 days",why:"Sells the solution to your success",tags:["Book","Education","B2C"]},
+  {id:3,cat:"prod",title:"Family Budget + Savings Tracker",desc:"Google Sheets + printable PDF, automated expense/income tracking, monthly reports.",price:"$5-12",time:"1 day",why:"Real problem for every Arab household",tags:["Sheets","Finance","B2C"]},
+  {id:4,cat:"tools",title:"50 AI Prompts Pack",desc:"Battle-tested prompts for writing, coding, marketing, analysis, learning. Copy-paste ready.",price:"$5-10",time:"1 day",why:"Riding the current AI demand wave",tags:["AI","Prompts","B2B"]},
+  {id:5,cat:"prod",title:"Monthly Content Planner",desc:"Notion/Sheets: calendar, ideas, publish status, hashtags, performance metrics per platform.",price:"$8-15",time:"2 days",why:"Every content creator needs this",tags:["Content","Planning","B2C"]},
+  {id:6,cat:"courses",title:"7-Day Digital Product Sprint",desc:"7 short video lessons (10-15min) + worksheets + community.",price:"$19-49",time:"1 week",why:"Self-education market growing fast",tags:["Course","Video","B2C"]},
+  {id:7,cat:"assets",title:"Arabic UI Icon Pack",desc:"200+ SVG/PNG icons with modern Arabic typography, customizable color/size.",price:"$9-19",time:"3 days",why:"Lack of pro Arabic design assets",tags:["Design","Assets","B2B"]},
+  {id:8,cat:"books",title:"Zero-Budget Marketing Guide",desc:"Organic-only strategies: content, SEO, communities, partnerships, email.",price:"$7-15",time:"2 days",why:"Everyone wants free marketing",tags:["Marketing","Growth","B2B"]},
+  {id:9,cat:"prod",title:"Simple Freelancer CRM",desc:"Notion/Airtable: clients, quotes, invoices, follow-ups, annual reports.",price:"$12-25",time:"3 days",why:"Freelancers hate complex tools",tags:["CRM","Freelance","B2B"]},
+  {id:10,cat:"tools",title:"Multi-Platform Auto-Poster",desc:"Node/Python: post same content to X, LinkedIn, Threads, FB with one command.",price:"$15-30",time:"2 days",why:"Massive time-saver for creators",tags:["Automation","Tech","B2B"]},
+  {id:11,cat:"subs",title:"Weekly Newsletter: 1 Tool + 1 Idea",desc:"Every Saturday: one free tool + one actionable product idea. Paid subscription.",price:"$5-10/mo",time:"Ongoing",why:"Recurring revenue + audience trust",tags:["Newsletter","Subscription","B2C"]},
+  {id:12,cat:"courses",title:"Zero to First $1K Workshop",desc:"3-hour live workshop + recording + resource pack + Q&A.",price:"$29-59",time:"1 week",why:"People pay for speed + clarity",tags:["Workshop","Live","B2C"]},
+  {id:13,cat:"assets",title:"Arabic Pitch Deck Templates",desc:"10+ Keynote/PowerPoint/Canva templates designed for Arabic presentations.",price:"$9-19",time:"2 days",why:"Arabic pitch decks usually look terrible",tags:["Presentation","Design","B2B"]},
+  {id:14,cat:"prod",title:"90-Day Goals + Weekly Review",desc:"Notion: goals, key results, weekly tasks, automated Friday review.",price:"$7-15",time:"1 day",why:"Personal productivity = evergreen",tags:["Goals","Notion","B2C"]},
+  {id:15,cat:"books",title:"Writing for Buyers Not Algorithms",desc:"Persuasive copy for landing pages, emails, posts. 20 templates included.",price:"$9-19",time:"3 days",why:"Persuasive writing = rare skill",tags:["Copy","Sales","B2B"]},
+  {id:16,cat:"tools",title:"Digital Product Pricing Calculator",desc:"Web tool: input costs, time, target → outputs optimal price + margin.",price:"FREE (Lead Magnet)",time:"1 day",why:"Free tool attracts customers",tags:["Tool","Free","Lead"]},
+  {id:17,cat:"subs",title:"Paid Community: Arab Digital Makers",desc:"Discord/Circle: weekly support, product reviews, partnerships, exclusive content.",price:"$15-30/mo",time:"Ongoing",why:"Paid communities growing fast",tags:["Community","Subscription","B2C"]},
+  {id:18,cat:"prod",title:"Landing Page in 10 Minutes Template",desc:"HTML/CSS/JS single template, RTL, responsive, conversion-optimized. Copy-paste.",price:"$12-25",time:"1 day",why:"Devs and non-devs both need this",tags:["Code","Landing","B2B"]},
+  {id:19,cat:"courses",title:"Selling Templates on Gumroad/Payhip",desc:"Account setup to first 50 sales. Email templates + page templates included.",price:"$29-59",time:"1 week",why:"Platform easy, marketing hard",tags:["Platform","Sales","B2C"]},
+  {id:20,cat:"assets",title:"Digital Product Cover Pack",desc:"50+ Canva/Figma covers customizable for: books, courses, templates, memberships.",price:"$9-19",time:"2 days",why:"Cover determines click decision",tags:["Cover","Design","B2B"]},
+  {id:21,cat:"prod",title:"Habit Tracker + Weekly Review",desc:"Notion: daily habits, streak chains, automated weekly review, PDF export.",price:"$7-15",time:"1 day",why:"Habits = productivity foundation",tags:["Habits","Notion","B2C"]},
+  {id:22,cat:"books",title:"Build Email List from Zero",desc:"Lead magnet, landing page, 5-email welcome sequence, free automation.",price:"$9-19",time:"3 days",why:"The list IS the asset",tags:["Email","List","B2B"]},
+  {id:23,cat:"tools",title:"Free Auto Competitor Analyzer",desc:"Web tool: input competitor URL → outputs keywords, traffic sources, top content.",price:"FREE (Lead Magnet)",time:"2 days",why:"Free power tool = instant trust",tags:["Analysis","Free","Lead"]},
+  {id:24,cat:"subs",title:"Monthly Report: Top 10 Arab Product Opportunities",desc:"Monthly: 10 data-backed ideas with search volume, competition, demand. Subscription.",price:"$10-20/mo",time:"Ongoing",why:"Data saves months of trial",tags:["Data","Research","B2B"]},
+  {id:25,cat:"prod",title:"Custom 90-Day Marketing Plan Template",desc:"Notion: goals, channels, content, budget, KPIs, weekly reports.",price:"$12-25",time:"1 day",why:"Planning prevents execution chaos",tags:["Marketing","Plan","B2B"]},
+  {id:26,cat:"courses",title:"Psychological Pricing Masterclass",desc:"Double price without losing customers: Anchoring, Decoy, Bundling, Urgency.",price:"$19-39",time:"2 days",why:"Pricing = biggest profit lever",tags:["Pricing","Psychology","B2B"]},
+  {id:27,cat:"assets",title:"Product State Icons (Loading/Success/Error)",desc:"60+ animated Lottie/SVG icons for common app states.",price:"$9-19",time:"2 days",why:"Devs buy design time",tags:["Icons","Lottie","B2B"]},
+  {id:28,cat:"prod",title:"Product Launch Calendar",desc:"Notion/Sheets: 30 days pre-launch, launch day, 30 days post. Daily tasks.",price:"$7-15",time:"1 day",why:"Launch chaos without calendar",tags:["Launch","Calendar","B2B"]},
+  {id:29,cat:"books",title:"From Coder to Maker Book",desc:"My story + repeatable framework + 10 mistakes avoided + resources.",price:"$12-25",time:"1 week",why:"Story sells + framework helps",tags:["Story","Framework","B2C"]},
+  {id:30,cat:"tools",title:"AI Arabic Product Name Generator",desc:"Web tool: input description → outputs 50 catchy Arabic names + domain check.",price:"FREE (Lead Magnet)",time:"1 day",why:"Viral free tool potential",tags:["Naming","AI","Lead"]},
+  {id:31,cat:"subs",title:"All-Templates Library Membership",desc:"Access all current + future templates + updates + priority support.",price:"$19-39/mo",time:"Ongoing",why:"Netflix model for resources",tags:["Membership","Library","B2C"]},
+  {id:32,cat:"prod",title:"Arabic PKM System (Second Brain)",desc:"Notion/Obsidian: capture, organize, retrieve, produce. PARA templates.",price:"$15-30",time:"3 days",why:"Knowledge management = skill of the era",tags:["PKM","Knowledge","B2C"]},
 ];
 const CRITERIA=[
-  {id:"demand",title:"طلب السوق",q:"هل يبحث الناس بنشاط عن حل لهذه المشكلة؟",w:1},
-  {id:"pain",title:"حدة الألم",q:"ما مدى إلحاح المشكلة؟ هل يدفع الناس لحلها الآن؟",w:1},
-  {id:"skill",title:"ملاءمة مهاراتك",q:"هل يمكنك بناؤه بجودة عالية بمهاراتك الحالية؟",w:1},
-  {id:"speed",title:"سرعة البناء",q:"كم يستغرق بناء النسخة الدنيا (MVP)؟",w:1},
-  {id:"margin",title:"هامش الربح",q:"هل السعر يغطي التكلفة ويترك ربحاً جيداً؟",w:1},
+  {id:"demand",title:"Market Demand",q:"Are people actively searching for a solution to this problem?",w:1},
+  {id:"pain",title:"Pain Urgency",q:"How urgent is the problem? Will people pay to solve it NOW?",w:1},
+  {id:"skill",title:"Skill Fit",q:"Can you build this at high quality with current skills?",w:1},
+  {id:"speed",title:"Build Speed",q:"How long to build a viable MVP?",w:1},
+  {id:"margin",title:"Profit Margin",q:"Does price cover costs and leave good profit?",w:1},
 ];
 const PHASES=[
-  {n:1,ic:"💡",title:"استكشاف الفكرة",desc:"اختر فكرة من البنك، قيمها، واعتمدها.",steps:["تصفح 32 فكرة","اختر 3 مفضلة","قيّم كل واحدة","اعتمد الفائزة"]},
-  {n:2,ic:"🛠️",title:"بناء المنتج",desc:"ابنِ النسخة الدنيا، اختبر، حسّن، وغلّف.",steps:["حدّد العميل","ابنِ MVP","اختبر مع 3","حسّن وغلّف"]},
-  {n:3,ic:"🏪",title:"إعداد المتجر",desc:"أنشئ الحساب، ارفع الملف، اكتب الوصف، حدّد السعر.",steps:["اختر منصة","ارفع الملف","اكتب صفحة البيع","فعّل الدفع"]},
-  {n:4,ic:"📣",title:"التسويق المجاني",desc:"نفّذ خطة 90 يوماً: محتوى، مجتمعات، بريد، شراكات.",steps:["جهّز الحسابات","أنشئ محتوى","انضم مجتمعات","أطلق الحملة"]},
-  {n:5,ic:"📊",title:"المتابعة والقياس",desc:"راقب المؤشرات، حسّن التحويل، وكرّر ما ينجح.",steps:["راجع KPIs أسبوعياً","حسّن الصفحة","ضخّم الناجح","أوقف الفاشل"]},
-  {n:6,ic:"🚀",title:"الإطلاق والتوسع",desc:"أطلق، اجمع الإيرادات، وابنِ المنتج التالي.",steps:["يوم الإطلاق","أول 10 مبيعات","منتج ثانٍ (Upsell)","أتمتة وتكرار"]},
+  {n:1,ic:"[!]",title:"Explore",desc:"Browse 32 ideas, evaluate, approve.",steps:["Browse 32 ideas","Pick top 3","Score each","Approve winner"]},
+  {n:2,ic:"[+]",title:"Build",desc:"Build MVP, test, refine, package.",steps:["Define customer","Build MVP","Test with 3","Refine & package"]},
+  {n:3,ic:"[$]",title:"Store",desc:"Create account, upload, write copy, set price.",steps:["Pick platform","Upload file","Write sales page","Enable payments"]},
+  {n:4,ic:"[@]",title:"Market",desc:"Execute 90-day plan: content, communities, email, partners.",steps:["Setup accounts","Create content","Join communities","Launch campaign"]},
+  {n:5,ic:"[#]",title:"Track",desc:"Monitor KPIs, optimize conversion, double down on winners.",steps:["Weekly KPI review","Optimize page","Scale winners","Kill losers"]},
+  {n:6,ic:[">"],title:"Launch",desc:"Ship, collect revenue, build next product.",steps:["Launch day","First 10 sales","Build upsell","Automate & repeat"]},
 ];
 const TEMPLATES=[
-  {id:"email-welcome",title:"إيميل ترحيب بالعميل الجديد",body:`مرحباً <mark>[الاسم]</mark>،
+  {id:"email-welcome",title:"Welcome Email (New Customer)",body:`Hi [name],
 
-شكراً لثقتك بشراء <mark>[اسم المنتج]</mark>! 🎉
+Thanks for buying [product name]! 🎉
 
-<mark>[رابط التحميل المباشر]</mark>
+[direct download link]
 
-**ما ستحصل عليه:**
-✅ <mark>[الملف الرئيسي]</mark>
-✅ <mark>[دليل الاستخدام السريع]</mark>
-✅ <mark>[مورد إضافي/مكافأة]</mark>
+**What you get:**
+✅ [main file]
+✅ [quick start guide]
+✅ [bonus resource]
 
-**خطوتك الأولى:** افتح الملف وطبّق <mark>[الخطوة الأولى المحددة]</mark> اليوم. ستشعر بالفرق فوراً.
+**Your first step:** Open the file and do [specific first step] today. You'll feel the difference immediately.
 
-أي سؤال؟ فقط اضغط رد على هذا الإيميل — أقرأ كل رسالة شخصياً.
+Any question? Just reply — I read every email personally.
 
-بالتوفيق،
-<mark>[اسمك]</mark>
-
----
-ملاحظة: إن لم يناسبك المنتج خلال 7 أيام، راسلني وأعيد لك المبلغ كاملاً. بلا أسئلة.`},
-  {id:"email-sequence-2",title:"إيميل المتابعة (اليوم 3)",body:`أهلاً <mark>[الاسم]</mark>،
-
-كيف تسير الأمور مع <mark>[اسم المنتج]</mark>؟ 🤔
-
-كثير من العملاء يخبرونني أن <mark>[نقطة الألم الشائعة]</mark> كانت العقبة الأكبر في البداية.
-
-لذلك سجلت فيديو قصير (3 دقائق) يوضح بالضبط كيف تتجاوزها:
-👉 <mark>[رابط الفيديو]</mark>
-
-جرّبه وأخبرني بالنتيجة.
-
-بالتوفيق،
-<mark>[اسمك]</mark>`},
-  {id:"email-sequence-3",title:"إيميل طلب التقييم (اليوم 7)",body:`مرحباً <mark>[الاسم]</mark>،
-
-مر أسبوع على استخدامك لـ <mark>[اسم المنتج]</mark> — أتمنى أنه يوفر عليك وقتاً وجهداً حقيقيين. ⏰
-
-**هل يمكنك خدمة صغيرة؟** تقييمك الصادق (حتى نجمة واحدة مع تعليق) يساعد غيرك في اتخاذ القرار، ويساعدني في التحسين.
-
-👉 <mark>[رابط التقييم على Gumroad/Payhip]</mark>
-
-كشكر، سأرسل لك <mark>[مورد حصري/خصم على المنتج التالي]</mark> بمجرد كتابة التقييم.
-
-شكراً مسبقاً،
-<mark>[اسمك]</mark>`},
-  {id:"landing-hero",title:"عنوان صفحة الهبوط (Hero)",body:`# <mark>[اسم المنتج + النتيجة]</mark>
-**<mark>[وصف مختصر: لمن؟ ماذا يحصل؟ لماذا الآن؟]</mark>**
-
-👉 <mark>[زر: اشترِ الآن - السعر]</mark>
+Best,
+[your name]
 
 ---
-**ما يشمله:**
-✅ <mark>[المكون 1]</mark>
-✅ <mark>[المكون 2]</mark>
-✅ <mark>[المكون 3]</mark>
-✅ <mark>[المكون 4]</mark>
+P.S. If it's not a fit within 7 days, email me for a full refund. No questions.`},
+  {id:"email-followup",title:"Follow-up Email (Day 3)",body:`Hey [name],
 
-**مناسب لـ:** <mark>[الشريحة المستهدفة]</mark>
+How's it going with [product name]? 🤔
 
-**ضمان:** <mark>[مثلاً: 7 أيام استرداد كامل]</mark>`},
-  {id:"landing-features",title:"قسم الميزات (Features)",body:`## ما ستحصل عليه بالضبط
+Many customers tell me [common pain point] was the biggest hurdle at first.
 
-| الميزة | الوصف |
-|--------|--------|
-| <mark>[ميزة 1]</mark> | <mark>[فائدة واضحة للعميل]</mark> |
-| <mark>[ميزة 2]</mark> | <mark>[فائدة واضحة للعميل]</mark> |
-| <mark>[ميزة 3]</mark> | <mark>[فائدة واضحة للعميل]</mark> |
-| <mark>[ميزة 4]</mark> | <mark>[فائدة واضحة للعميل]</mark> |
+So I recorded a short video (3 min) showing exactly how to get past it:
+👉 [video link]
 
-**المتطلبات:** <mark>[مثلاً: متصفح فقط، لا حاجة لتثبيت]</mark>`},
-  {id:"landing-testimonial",title:"شهادة عميل (Testimonial)",body:`> "<mark>[اقتباس قصير: نتيجة محددة حصل عليها العميل]</mark>"
+Try it and let me know how it goes.
+
+Best,
+[your name]`},
+  {id:"email-review",title:"Review Request (Day 7)",body:`Hi [name],
+
+Been a week with [product name] — hope it's saving you real time and effort. ⏰
+
+**Small favor?** Your honest review (even 1 star + comment) helps others decide, helps me improve.
+
+👉 [review link on Gumroad/Payhip]
+
+As thanks, I'll send you [exclusive resource / discount on next product] once you post it.
+
+Thanks in advance,
+[your name]`},
+  {id:"landing-hero",title:"Landing Page Hero",body:`# [Product Name + Outcome]
+**[One-liner: Who? What? Why Now?]**
+
+👉 **[CTA: Buy Now - Price]**
+
+---
+**What's Included:**
+✅ [Component 1]
+✅ [Component 2]
+✅ [Component 3]
+✅ [Component 4]
+
+**For:** [Target Audience]
+
+**Guarantee:** [e.g., 7-day full refund]`},
+  {id:"landing-features",title:"Features Section",body:`## What You Get Exactly
+
+| Feature | Benefit |
+|---------|---------|
+| [Feature 1] | [Clear customer benefit] |
+| [Feature 2] | [Clear customer benefit] |
+| [Feature 3] | [Clear customer benefit] |
+| [Feature 4] | [Clear customer benefit] |
+
+**Requires:** [e.g., Browser only, no install needed]`},
+  {id:"landing-testimonial",title:"Testimonial",body:`> "[Short quote: specific result customer got]"
 >
-> — <mark>[الاسم]</mark>, <mark>[الصفة/المنصب]</mark>
+> — [Name], [Title/Role]
 
-**النتيجة:** <mark>[رقم/نسبة: وفّر X ساعة، زادت المبيعات Y%]</mark>`},
-  {id:"landing-faq",title:"الأسئلة الشائعة (FAQ)",body:`## الأسئلة الشائعة
+**Result:** [Number: Saved X hours, Increased sales Y%]`},
+  {id:"landing-faq",title:"FAQ",body:`## Frequently Asked Questions
 
-**س: <mark>[سؤال شائع 1]</mark>**
-ج: <mark>[إجابة مختصرة ومفيدة]</mark>
+**Q: [Common Question 1]**
+A: [Concise helpful answer]
 
-**س: <mark>[سؤال شائع 2]</mark>**
-ج: <mark>[إجابة مختصرة ومفيدة]</mark>
+**Q: [Common Question 2]**
+A: [Concise helpful answer]
 
-**س: <mark>[سؤال شائع 3]</mark>**
-ج: <mark>[إجابة مختصرة ومفيدة]</mark>
+**Q: [Common Question 3]**
+A: [Concise helpful answer]
 
-**س: <mark>[سؤال شائع 4]</mark>**
-ج: <mark>[إجابة مختصرة ومفيدة]</mark>`},
-  {id:"landing-cta",title:"دعوة إجراء نهائية (Final CTA)",body:`---
+**Q: [Common Question 4]**
+A: [Concise helpful answer]`},
+  {id:"landing-cta",title:"Final CTA",body:`---
 
-# جاهز لـ <mark>[النتيجة الرئيسية]</mark>؟
+# Ready for [Main Outcome]?
 
-<mark>[جملة واحدة تذكر الألم + الحل + السرعة]</mark>
+[One line: pain + solution + speed]
 
-👉 **<mark>[زر: ابدأ الآن - السعر]</mark>**
+👉 **[CTA: Start Now - Price]**
 
-<small>ضمان <mark>[عدد]</mark> أيام — إن لم تناسبك، راسلني وأعيد المبلغ كاملاً.</small>`},
-    {id:"tweet-thread",title:"خيط تويتر (Thread) للإطلاق",body:`1/ 🧵 أطلقتُ للتو <mark>[اسم المنتج]</mark> — <mark>[النتيجة الرئيسية في جملة]</mark>.
+<small>[X]-day guarantee — if not a fit, email me for full refund.</small>`},
+  {id:"tweet-thread",title:"Launch Tweet Thread",body:`1/ 🧵 Just launched [Product Name] — [One-sentence outcome].
 
-مشكلة: <mark>[الألم الذي يحله]</mark>
-حل: <mark>[كيف يحله منتجك]</mark>
+Problem: [Pain it solves]
+Solution: [How your product solves it]
 
-رابط: <mark>[الرابط]</mark>
+Link: [link]
 
 🧵👇
 
-2/ لماذا بنيت هذا؟
-<mark>[القصة الشخصية: الألم الذي واجهته + لم أجد حلاً جيداً]</mark>
+2/ Why I built this:
+[Personal story: pain I faced + no good solution existed]
 
-لذلك صنعت <mark>[المنتج]</mark> لأحلها لنفسي ولغيري.
+So I made [product] to solve it for me and others.
 
-3/ ما بالداخل؟
-✅ <mark>[مكون 1]</mark>
-✅ <mark>[مكون 2]</mark>
-✅ <mark>[مكون 3]</mark>
-✅ <mark>[مكون 4]</mark>
+3/ What's inside?
+✅ [Component 1]
+✅ [Component 2]
+✅ [Component 3]
+✅ [Component 4]
 
-كل شيء جاهز للاستخدام الفوري — لا إعداد معقد.
+All ready to use immediately — no complex setup.
 
-4/ لمن هذا؟
-<mark>[الشريحة 1]</mark>
-<mark>[الشريحة 2]</mark>
-<mark>[الشريحة 3]</mark>
+4/ Who is this for?
+[Segment 1]
+[Segment 2]
+[Segment 3]
 
-إن كنت واحداً منهم، هذا يوفّر عليك <mark>[وقت/مال/جهد]</mark>.
+If you're one of them, this saves you [time/money/effort].
 
-5/ سعر الإطلاق: <mark>[السعر]</mark> (بدلاً من <mark>[السعر العادي]</mark>)
- لأول <mark>[50/100]</mark> مشتري فقط.
+5/ Launch price: [Price] (regular [Regular Price])
+First [50/100] buyers only.
 
-كود: <mark>[FIRST20]</mark>
+Code: [FIRST20]
 
-👉 <mark>[الرابط]</mark>
+👉 [link]
 
-6/ ضمان: إن لم تناسبك خلال 7 أيام، راسلني وأعيد المبلغ كاملاً.
-بلا أسئلة، بلا مخاطرة.
+6/ Guarantee: If not a fit within 7 days, email me for full refund.
+No questions, no risk.
 
-جرّبه الآن: <mark>[الرابط]</mark>
+Try it: [link]
 
-7/ شكراً لمتابعتك! 🙏
-أي سؤال؟ اكتبه في الردود وأجيب للجميع.
+7/ Thanks for following! 🙏
+Questions? Drop in replies, I'll answer all.
 
-#بناء_في_العامة #منتجات_رقمية #عربي`},
-  {id:"linkedin-post",title:"منشور لينكد إن للإطلاق",body:`أطلقتُ اليوم <mark>[اسم المنتج]</mark> 🚀
+#BuildInPublic #DigitalProducts #Arabic`},
+  {id:"linkedin-post",title:"LinkedIn Launch Post",body:`Launched [Product Name] today 🚀
 
-**المشكلة:** <mark>[الألم الذي يحله المنتج]</mark>
-**الحل:** <mark>[كيف يحله — باختصار]</mark>
-**النتيجة:** <mark>[ما يحصل عليه العميل]</mark>
+**Problem:** [Pain it solves]
+**Solution:** [How it solves — briefly]
+**Result:** [What customer gets]
 
-بعد <mark>[فترة التطوير]</mark> من البناء والاختبار، أصبح متاحاً الآن للجميع.
+After [dev period] of building and testing, it's live.
 
-🔗 <mark>[الرابط]</mark>
-
----
-<mark>[ملاحظة شخصية: شكر، دعوة للتجربة، هاشتاجات]</mark>
-
-#منتجات_رقمية #بناء_في_العامة #ريادة_أعمال #تسويق_محتوى`},
-  {id:"gumroad-desc",title:"وصف منتج Gumroad/Payhip",body:`# <mark>[اسم المنتج]</mark>
-
-<mark>[وصف مختصر جذاب: لمن؟ ماذا يحصل؟ لماذا الآن؟]</mark>
-
-## 📦 ما ستحصل عليه
-- <mark>[ملف 1: الوصف + الامتداد]</mark>
-- <mark>[ملف 2: الوصف + الامتداد]</mark>
-- <mark>[ملف 3: الوصف + الامتداد]</mark>
-- <mark>[دليل PDF: خطوات البدء السريع]</mark>
-
-## 🎯 لمن هذا المنتج؟
-<mark>[وصف الشريحة المثالية]</mark>
-
-## ⚡ لماذا الآن؟
-<mark>[العجلة/الفرصة: عرض إطلاق، مشكلة طارئة، ترند]</mark>
-
-## 🛡️ ضمان
-إن لم يناسبك خلال <mark>[7]</mark> أيام، راسلني وأعيد المبلغ كاملاً. بلا أسئلة.
-
-## ❓ أسئلة؟
-راسلني: <mark>[البريد/الرابط]</mark>
+🔗 [link]
 
 ---
-<mark>[ملاحظة: هذا الوصف محسّن للتحويل — عدّله حسب منتجك]</mark>`},
-  {id:"checklist-launch",title:"قائمة تحقق الإطلاق (Launch Checklist)",body:`# ✅ قائمة تحقق الإطلاق — <mark>[اسم المنتج]</mark>
+[Personal note: thanks, invitation to try, hashtags]
 
-## 📦 المنتج
-- [ ] الملف النهائي مرفوع ومؤمّن
-- [ ] تم الاختبار على جهاز/متصفح آخر
-- [ ] غلاف احترافي + اسم يذكر النتيجة
-- [ ] نسخة احتياطية على Google Drive
+#DigitalProducts #BuildInPublic #Entrepreneurship #ContentMarketing`},
+  {id:"gumroad-desc",title:"Gumroad/Payhip Product Description",body:`# [Product Name]
 
-## 🛒 صفحة البيع
-- [ ] عنوان يذكر النتيجة
-- [ ] 3 أسطر وصف: لمن؟ ماذا؟ لماذا الآن؟
-- [ ] صورة/فيديو من داخل المنتج
-- [ ] قائمة «ستحصل على»
-- [ ] شهادة عميل واحدة على الأقل
-- [ ] ضمان بسيط (7 أيام)
-- [ ] زر شراء واحد بلون متباين
+[Compelling one-liner: Who? What? Why now?]
 
-## 📣 التسويق
-- [ ] 3 فيديوهات إطلاق مجدولة
-- [ ] 5 تغريدات/خيوط جاهزة
-- [ ] بريد إطلاق مكتوب
-- [ ] منشور في 3 مجتمعات على الأقل
-- [ ] كود خصم الإطلاق مُعدّ
-- [ ] Upsell جاهز إن أمكن
+## 📦 What You Get
+- [File 1: description + format]
+- [File 2: description + format]
+- [File 3: description + format]
+- [PDF Guide: Quick Start Steps]
 
-## 📮 ما بعد البيع
-- [ ] بريد ترحيب + تعليمات
-- [ ] طلب تقييم بعد 3 أيام
-- [ ] عرض منتج ثانٍ (Upsell)
-- [ ] إضافة لقائمة البريد النشط
+## 🎯 Who Is This For?
+[Ideal customer description]
+
+## ⚡ Why Now?
+[Urgency/opportunity: launch discount, pressing problem, trend]
+
+## 🛡️ Guarantee
+If not a fit within [7] days, email me for full refund. No questions.
+
+## ❓ Questions?
+Email: [email/link]
 
 ---
-**التاريخ المستهدف:** <mark>[التاريخ]</mark>
-**الهدف:** <mark>[عدد] مبيعات في الأسبوع الأول</mark>`},
-  {id:"pricing-table",title:"جدول تسعير (Pricing Table)",body:`| الخطة | السعر | يشمل | الأنسب لـ |
-|--------|-------|-------|-----------|
-| <mark>[تمهيدي]</mark> | <mark>[3-7$]</mark> | <mark>[ملف أساسي]</mark> | <mark>[تجربة أولى]</mark> |
-| <mark>[أساسي]</mark> | <mark>[9-29$]</mark> | <mark>[ملف + دليل + مكافأة]</mark> | <mark>[معظم العملاء]</mark> |
-| <mark>[احترافي/حزمة]</mark> | <mark>[39-79$]</mark> | <mark>[كل شيء + دعم + قالب إضافي]</mark> | <mark>[الجادين/الفرق]</mark> |
+[Note: This description is conversion-optimized — adapt to your product]`},
+  {id:"checklist-launch",title:"Launch Checklist",body:`# ✅ Launch Checklist — [Product Name]
 
-**تكتيك:** ابدأ بسعر أقل 20% لأول 50 عملية بيع — اذكره صراحة: «سعر الإطلاق».`},
-  {id:"upsell-email",title:"إيميل Upsell (بعد الشراء)",body:`مبارك <mark>[الاسم]</mark>! 🎉
+## 📦 Product
+- [ ] Final file uploaded & secured
+- [ ] Tested on different device/browser
+- [ ] Pro cover + outcome-based name
+- [ ] Backup on Google Drive
 
-طلبك لـ <mark>[المنتج الأساسي]</mark> تم بنجاح.
+## 🛒 Sales Page
+- [ ] Outcome-based headline
+- [ ] 3-line hook: Who? What? Why now?
+- [ ] Inside screenshot/video
+- [ ] "You Get" list
+- [ ] 1+ testimonial
+- [ ] Simple guarantee (7 days)
+- [ ] Single high-contrast CTA
 
-**لكن انتظر — هناك شيء يكمّله تماماً:**
+## 📣 Marketing
+- [ ] 3 launch videos scheduled
+- [ ] 5 tweet threads ready
+- [ ] Launch email written
+- [ ] Post in 3+ communities
+- [ ] Launch discount code ready
+- [ ] Upsell ready if applicable
 
-🎁 <mark>[اسم المنتج الثاني/الترقية]</mark>
-<mark>[وصف مختصر: النتيجة الإضافية]</mark>
+## 📮 Post-Sale
+- [ ] Welcome email + instructions
+- [ ] Review request at day 3
+- [ ] Upsell offer ready
+- [ ] Add to active email list
 
-السعر العادي: <mark>[السعر العادي]</mark>
-**سعر خاص لك الآن: <mark>[السعر المخفض]</mark>** (خصم <mark>[النسبة]%</mark>)
+---
+**Target Date:** [Date]
+**Goal:** [Number] sales in week 1`},
+  {id:"pricing-table",title:"Pricing Table",body:`| Tier | Price | Includes | Best For |
+|------|-------|----------|----------|
+| [Tripwire] | [3-7$] | [Core file] | [First try] |
+| [Core] | [9-29$] | [File + guide + bonus] | [Most customers] |
+| [Pro/Bundle] | [39-79$] | [Everything + support + extra] | [Serious/Teams] |
 
-هذا العرض ينتهي خلال <mark>[24/48]</mark> ساعة فقط.
+**Tactic:** Start 20% off for first 50 sales — label it: "Launch Price".`},
+  {id:"upsell-email",title:"Post-Purchase Upsell Email",body:`Congrats [name]! 🎉
 
-👉 <mark>[رابط الشراء السريع]</mark>
+Your [core product] order confirmed.
 
-لا ضغط — المنتج الأساسي كامل ومفيد لوحده. هذا فقط لمن يريد نتيجة أسرع/أكبر.
+**But wait — there's a perfect companion:**
 
-بالتوفيق،
-<mark>[اسمك]</mark>`},
+🎁 [Upsell product name]
+[One-liner: additional outcome]
+
+Regular: [Regular price]
+**Your special price: [Discounted price]** ([X]% off)
+
+Expires in [24/48] hours.
+
+👉 [Quick buy link]
+
+No pressure — core product is complete alone. This is for faster/bigger results.
+
+Best,
+[your name]`},
 ];
 const MARKETING_90=[
-  {month:1,title:"🌱 الشهر الأول — التأسيس",items:["جهّز الحسابات + البايو + الهدية","20 فيديو قصير + 15 منشوراً","انضم لـ 5 مجتمعات وعلّق 10 مرات يومياً","الهدف: 100 زائر → 50 بريد → 3 مبيعات"]},
-  {month:2,title:"📈 الشهر الثاني — التكرار",items:["كرّر أفضل 3 منشورات بصيغ جديدة","أرسل بريداً أسبوعياً منتظماً","تبادل مع 3 صنّاع محتوى","الهدف: 500 زائر → 200 بريد → 10 مبيعات"]},
-  {month:3,title:"🚀 الشهر الثالث — التوسّع",items:["فعّل عمولة 30% على Gumroad","أضف منتجاً ثانياً (Upsell)","ابدأ قناة ثانية بنفس المحتوى","الهدف: 1500 زائر → 500 بريد → 30 بيعاً"]},
+  {month:1,title:"Month 1 — Foundation",items:["Setup accounts + bio + lead magnet","20 shorts + 15 posts","Join 5 communities, comment 10x/day","Target: 100 visits → 50 emails → 3 sales"]},
+  {month:2,title:"Month 2 — Repeat",items:["Repurpose top 3 posts in new formats","Weekly email newsletter","Cross-promo with 3 creators","Target: 500 visits → 200 emails → 10 sales"]},
+  {month:3,title:"Month 3 — Scale",items:["Enable 30% Gumroad affiliate","Launch product #2 (upsell)","Start 2nd channel, same content","Target: 1500 visits → 500 emails → 30 sales"]},
 ];
 const ROUTINE=[
-  {day:"السبت",task:"تصوير/كتابة القطعة الأساسية",time:"90 د"},
-  {day:"الأحد",task:"فيديو قصير + منشور تويتر",time:"45 د"},
-  {day:"الإثنين",task:"فيديو قصير + 10 تعليقات في مجتمعات",time:"45 د"},
-  {day:"الثلاثاء",task:"كاروسيل + بريد إلكتروني",time:"45 د"},
-  {day:"الأربعاء",task:"فيديو قصير + رد على الأسئلة",time:"45 د"},
-  {day:"الخميس",task:"منشور مجتمعي + تويتر",time:"30 د"},
-  {day:"الجمعة",task:"مراجعة الأرقام + تخطيط الأسبوع",time:"30 د"},
+  {day:"Sat",task:"Film/write pillar content",time:"90m"},
+  {day:"Sun",task:"Short video + X post",time:"45m"},
+  {day:"Mon",task:"Short video + 10 community comments",time:"45m"},
+  {day:"Tue",task:"Carousel + email",time:"45m"},
+  {day:"Wed",task:"Short video + answer questions",time:"45m"},
+  {day:"Thu",task:"Community post + X",time:"30m"},
+  {day:"Fri",task:"Review metrics + plan week",time:"30m"},
 ];
 const SOURCES=[
-  "فيديو قصير (تيك توك / ريلز / شورتس) — أعلى وصول مجاني اليوم.",
-  "تويتر / X — خيوط عربية، ممتاز للنيش التقني والتعليمي.",
-  "بينتريست — الأفضل للقوالب والملفات القابلة للطباعة.",
-  "مجتمعات فيسبوك / ديسكورد / ريديت — قيمة أولاً، بيع ثانياً.",
-  "يوتيوب — أصل دائم يتراكم مع الوقت.",
-  "النشرة البريدية — الملك الوحيد لجمهورك.",
-  "العمولة والتبادل — تدفع نسبة من البيع = بلا مخاطرة.",
+  "Short-form video (TikTok/Reels/Shorts) — highest organic reach today.",
+  "X/Twitter — Arabic threads, excellent for tech/edu niches.",
+  "Pinterest — best for templates & printables.",
+  "FB/Discord/Reddit communities — value first, sell second.",
+  "YouTube — permanent compounding asset.",
+  "Email newsletter — the only channel you own.",
+  "Affiliate/partnership — pay % of sale = zero risk.",
 ];
 const TOOLS=[
-  {fn:"التصميم",tool:"Canva (المجاني)"},
-  {fn:"الفيديو",tool:"CapCut"},
-  {fn:"النشرة",tool:"Substack / Beehiiv / MailerLite"},
-  {fn:"الجدولة",tool:"Meta Business Suite"},
-  {fn:"التحليل",tool:"Google Analytics / Search Console"},
-  {fn:"الكتابة",tool:"Notion / Obsidian"},
-  {fn:"الاستضافة",tool:"GitHub Pages / Netlify / Vercel"},
-  {fn:"البيع",tool:"Payhip / Gumroad / Lemon Squeezy"},
+  {fn:"Design",tool:"Canva (Free)"},
+  {fn:"Video",tool:"CapCut"},
+  {fn:"Newsletter",tool:"Substack / Beehiiv / MailerLite"},
+  {fn:"Scheduling",tool:"Meta Business Suite"},
+  {fn:"Analytics",tool:"GA4 / Search Console"},
+  {fn:"Writing",tool:"Notion / Obsidian"},
+  {fn:"Hosting",tool:"GitHub Pages / Netlify / Vercel"},
+  {fn:"Sales",tool:"Payhip / Gumroad / Lemon Squeezy"},
 ];
 const KPIS=[
-  {name:"معدل التحويل",target:"2–5%"},
-  {name:"تكلفة الاكتساب (عضوية)",target:"0$"},
-  {name:"قيمة عمر العميل",target:"> 3x السعر"},
-  {name:"معدل فتح البريد",target:"30–40%"},
-  {name:"معدل النقر في البريد",target:"3–5%"},
+  {name:"Conversion Rate",target:"2-5%"},
+  {name:"CAC (Organic)",target:"$0"},
+  {name:"LTV",target:"> 3x Price"},
+  {name:"Email Open",target:"30-40%"},
+  {name:"Email Click",target:"3-5%"},
 ];
 const TRACKER_STEPS=[
-  "اختيار الفكرة من البنك", "تقييم الفكرة (18+/25)", "اعتماد الفكرة والانتقال للخطة",
-  "تحديد العميل بدقة", "كتابة مخرجات المنتج", "بناء النسخة الدنيا (MVP)",
-  "اختبار مع 3 مستخدمين", "تحسين نقطة الألم الرئيسية", "إعداد الغلاف والاسم", "كتابة صفحة البيع",
-  "إنشاء حساب Gumroad/Payhip", "رفع الملف + الغلاف", "تحديد السعر + كوبون إطلاق", "إعداد Upsell إن أمكن",
-  "جدولة 3 فيديوهات إطلاق", "كتابة 5 خيوط تويتر", "كتابة بريد الإطلاق", "الانضمام لـ 3 مجتمعات",
-  "النشر في المجتمعات", "إطلاق كود الخصم", "تتبع الزوار والمبيعات (يوم 1)", "طلب تقييم من المشترين",
-  "إرسال بريد المتابعة (يوم 3)", "إرسال طلب تقييم (يوم 7)", "تحليل الأرقام (أسبوع 1)", "بناء المنتج الثاني (Upsell)",
-  "أتمتة تسلسل البريد", "مراجعة شهرية وتخطيط التالي"
+  "Pick idea from bank", "Evaluate idea (18+/25)", "Approve & proceed to build",
+  "Define customer precisely", "List deliverables", "Build MVP",
+  "Test with 3 users", "Fix top friction point", "Create pro cover & name", "Write sales page",
+  "Create Gumroad/Payhip account", "Upload file + cover", "Set price + launch coupon", "Setup upsell if any",
+  "Schedule 3 launch videos", "Write 5 tweet threads", "Write launch email", "Join 3 communities",
+  "Post in communities", "Activate launch coupon", "Track day 1 visitors/sales", "Request reviews from buyers",
+  "Send follow-up (day 3)", "Send review request (day 7)", "Analyze week 1 numbers", "Build product #2 (upsell)",
+  "Automate email sequence", "Monthly review & plan next"
 ];
 const LAUNCH_CHECKS=[
-  {cat:"prod",id:"prod-1",text:"الملف النهائي مرفوع ومؤمّن"},
-  {cat:"prod",id:"prod-2",text:"تم اختبار المنتج على جهاز آخر"},
-  {cat:"prod",id:"prod-3",text:"غلاف احترافي + اسم يذكر النتيجة"},
-  {cat:"prod",id:"prod-4",text:"نسخة احتياطية على Google Drive"},
-  {cat:"sales",id:"sales-1",text:"عنوان يذكر النتيجة"},
-  {cat:"sales",id:"sales-2",text:"3 أسطر وصف: لمن؟ ماذا؟ لماذا الآن؟"},
-  {cat:"sales",id:"sales-3",text:"صورة/فيديو من داخل المنتج"},
-  {cat:"sales",id:"sales-4",text:"قائمة «ستحصل على»"},
-  {cat:"sales",id:"sales-5",text:"شهادة عميل واحدة على الأقل"},
-  {cat:"sales",id:"sales-6",text:"ضمان بسيط (7 أيام)"},
-  {cat:"sales",id:"sales-7",text:"زر شراء واحد بلون متباين"},
-  {cat:"mkt",id:"mkt-1",text:"3 فيديوهات إطلاق مجدولة"},
-  {cat:"mkt",id:"mkt-2",text:"5 تغريدات/خيوط جاهزة"},
-  {cat:"mkt",id:"mkt-3",text:"بريد إطلاق مكتوب"},
-  {cat:"mkt",id:"mkt-4",text:"منشور في 3 مجتمعات على الأقل"},
-  {cat:"mkt",id:"mkt-5",text:"كود خصم الإطلاق مُعدّ"},
-  {cat:"mkt",id:"mkt-6",text:"Upsell جاهز إن أمكن"},
-  {cat:"post",id:"post-1",text:"بريد ترحيب + تعليمات"},
-  {cat:"post",id:"post-2",text:"طلب تقييم بعد 3 أيام"},
-  {cat:"post",id:"post-3",text:"عرض منتج ثانٍ (Upsell)"},
-  {cat:"post",id:"post-4",text:"إضافة لقائمة البريد النشط"},
+  {cat:"prod",id:"prod-1",text:"Final file uploaded & secured"},
+  {cat:"prod",id:"prod-2",text:"Tested on different device/browser"},
+  {cat:"prod",id:"prod-3",text:"Pro cover + outcome-based name"},
+  {cat:"prod",id:"prod-4",text:"Backup on Google Drive"},
+  {cat:"sales",id:"sales-1",text:"Outcome-based headline"},
+  {cat:"sales",id:"sales-2",text:"3-line hook: Who? What? Why now?"},
+  {cat:"sales",id:"sales-3",text:"Inside screenshot/video"},
+  {cat:"sales",id:"sales-4",text:"\"You Get\" list"},
+  {cat:"sales",id:"sales-5",text:"1+ testimonial"},
+  {cat:"sales",id:"sales-6",text:"Simple guarantee (7 days)"},
+  {cat:"sales",id:"sales-7",text:"Single high-contrast CTA"},
+  {cat:"mkt",id:"mkt-1",text:"3 launch videos scheduled"},
+  {cat:"mkt",id:"mkt-2",text:"5 tweet threads ready"},
+  {cat:"mkt",id:"mkt-3",text:"Launch email written"},
+  {cat:"mkt",id:"mkt-4",text:"Post in 3+ communities"},
+  {cat:"mkt",id:"mkt-5",text:"Launch discount code ready"},
+  {cat:"mkt",id:"mkt-6",text:"Upsell ready if applicable"},
+  {cat:"post",id:"post-1",text:"Welcome email + instructions"},
+  {cat:"post",id:"post-2",text:"Review request at day 3"},
+  {cat:"post",id:"post-3",text:"Upsell offer ready"},
+  {cat:"post",id:"post-4",text:"Add to active email list"},
 ];
 
 let state;
@@ -1201,8 +1309,8 @@ const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2400)}
-const TITLES={dashboard:"لوحة البداية",ideas:"بنك الأفكار",evaluate:"تقييم الفكرة",plan:"خطة التنفيذ",templates:"النماذج",marketing:"التسويق المجاني",tracker:"المتابعة والقياس",launch:"الإطلاق"};
-function go(v){$$(".view").forEach(x=>x.classList.toggle("active",x.dataset.view===v));$$(".nav__item").forEach(x=>x.classList.toggle("active",x.dataset.go===v));$("#pageTitle").textContent=TITLES[v];window.scrollTo({top:0,behavior:"smooth"});renderAll()}
+const TITLES={dashboard:"Dashboard",ideas:"Ideas Bank",evaluate:"Evaluate",plan:"Build Plan",templates:"Templates",marketing:"Marketing",tracker:"Tracker",launch:"Launch"};
+function go(v){$$(".panel").forEach(x=>x.classList.toggle("active",x.dataset.view===v));$$(".sidebar-item,.header-nav-item").forEach(x=>x.classList.toggle("active",x.dataset.go===v));window.scrollTo({top:0,behavior:"smooth"});renderAll()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
 
 function renderDashboard(){
@@ -1210,14 +1318,14 @@ function renderDashboard(){
   const total=TRACKER_STEPS.length+LAUNCH_CHECKS.length;
   $("#doneCount").textContent=done;$("#totalCount").textContent=total;
   const pct=Math.round(done/total*100);$("#bigPct").textContent=pct+"%";$("#bigRing").style.setProperty("--pct",pct);
-  $("#stepper").innerHTML=PHASES.map((p,i)=>`<div class="step ${state.tracker["phase-"+i]?"done":""} ${i===PHASES.findIndex(ph=>!state.tracker["phase-"+ph.n])?"active":""}" data-phase="${i}"><div class="n">${p.n}</div><h4>${p.title}</h4><p>${p.desc}</p></div>`).join("");
+  $("#stepper").innerHTML=PHASES.map((p,i)=>`<div class="phase-step ${state.tracker["phase-"+i]?"done":""} ${i===PHASES.findIndex(ph=>!state.tracker["phase-"+ph.n])?"active":""}" data-phase="${i}"><span class="num">${p.n}</span><div><h4>${p.title}</h4><p>${p.desc}</p></div></div>`).join("");
   $$("[data-phase]").forEach(el=>{el.onclick=()=>{const i=Number(el.dataset.phase);const allDone=PHASES[i].steps.every((_,si)=>state.tracker["step-"+(i*4+si)]);state.tracker["phase-"+i]=!allDone;save();renderDashboard()}});
-  $("#phaseGrid").innerHTML=PHASES.map(p=>`<div class="phase"><div class="ic">${p.ic}</div><h4>${p.title}</h4><p>${p.desc}</p></div>`).join("");
+  $("#phaseGrid").innerHTML=PHASES.map(p=>`<div class="phase-step"><span class="num">${p.n}</span><div><h4>${p.title}</h4><p>${p.desc}</p></div></div>`).join("");
 }
 function renderIdeas(){
   const cat=$(".tab[data-cat].active")?.dataset.cat||"all";const q=($("#ideaSearch").value||"").trim().toLowerCase();
   const filtered=IDEAS.filter(i=>(cat==="all"||i.cat===cat)&&(i.title.toLowerCase().includes(q)||i.desc.toLowerCase().includes(q)||i.tags.some(t=>t.toLowerCase().includes(q))));
-  $("#ideaGrid").innerHTML=filtered.map(i=>`<article class="idea" role="listitem"><div class="top"><span class="n">#${i.id}</span><span class="badge">${i.cat==="prod"?"قوالب":i.cat==="books"?"كتب":i.cat==="courses"?"دورات":i.cat==="assets"?"أصول":i.cat==="tools"?"أدوات":"اشتراكات"}</span></div><div class="ttl">${esc(i.title)}</div><p style="margin:0;color:var(--text-muted);font-size:.875rem;line-height:1.7">${esc(i.desc)}</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">${i.tags.map(t=>`<span style="font-size:.7rem;padding:3px 8px;border-radius:4px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.15);color:var(--accent-amber)">${esc(t)}</span>`).join("")}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-subtle)"><span style="font-weight:700;color:var(--accent-amber)">${esc(i.price)}</span><span style="font-size:.8125rem;color:var(--text-muted)">${esc(i.time)}</span></div><button class="btn btn-sm btn-primary" style="width:100%;margin-top:10px" data-select="${i.id}">اختيار وتقييم ←</button></article>`).join("");
+  $("#ideaGrid").innerHTML=filtered.map(i=>`<article class="idea" role="listitem"><div class="top"><span class="num">#${i.id}</span><span class="badge">${i.cat==="prod"?"PROD":i.cat==="books"?"BOOK":i.cat==="courses"?"CRSE":i.cat==="assets"?"ASSET":i.cat==="tools"?"TOOL":"SUB"}</span></div><div class="title">${esc(i.title)}</div><p class="desc">${esc(i.desc)}</div><div class="tags">${i.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div><div class="meta"><span class="price">${esc(i.price)}</span><span class="time">${esc(i.time)}</span></div><button class="btn btn-primary" style="width:100%;margin-top:10px" data-select="${i.id}">SELECT → EVALUATE</button></article>`).join("");
   $$("[data-select]").forEach(b=>b.onclick=()=>{const id=Number(b.dataset.select);state.selectedIdea=id;state.evalScores={};save();go("evaluate")});
 }
 $("#ideaSearch").oninput=renderIdeas;
@@ -1225,15 +1333,15 @@ $$(".tab[data-cat]").forEach(b=>b.onclick=()=>{$$(".tab[data-cat]").forEach(x=>x
 
 function renderEvaluate(){
   const idea=IDEAS.find(i=>i.id===state.selectedIdea);
-  if(!idea){$("#selectedBox").innerHTML="<p class='muted'>لم تُختَر فكرة بعد. اذهب إلى بنك الأفكار.</p>";$("#criteriaBox").innerHTML="";return}
-  $("#selectedBox").innerHTML=`<strong>الفكرة المختارة:</strong> ${esc(idea.title)} — ${esc(idea.desc)}`;
+  if(!idea){$("#selectedBox").innerHTML="<p class='muted'>No idea selected. Go to Ideas Bank.</p>";$("#criteriaBox").innerHTML="";return}
+  $("#selectedBox").innerHTML=`<strong>SELECTED:</strong> ${esc(idea.title)} — ${esc(idea.desc)}`;
   $("#criteriaBox").innerHTML=CRITERIA.map(c=>{const v=state.evalScores[c.id]||0;return `<div class="criteria"><div class="head"><span>${c.title}</span><span class="v">${v}/5</span></div><div class="q">${c.q}</div><input type="range" min="1" max="5" value="${v}" data-c="${c.id}" style="width:100%"></div>`}).join("");
   $$("[data-c]").forEach(r=>r.oninput=()=>{state.evalScores[r.dataset.c]=Number(r.value);save();renderEvaluate()});
   const total=CRITERIA.reduce((a,c)=>a+(state.evalScores[c.id]||0),0);
   $("#evalScore").textContent=total;$("#evalRing").style.setProperty("--pct",Math.round(total/25*100));
   const decision=total>=18?"go":"no";
-  $("#evalDecision").className="decision "+decision;$("#evalDecision").textContent=total>=18?"✅ فكرة واعدة — ابدأ البناء":"⏸️ عدّل أو أجّل — المجموع أقل من 18";
-  $("#approveBtn").disabled=total<18;$("#approveBtn").style.opacity=total<18?".5":"1";
+  $("#evalDecision").className="decision "+decision;$("#evalDecision").textContent=total>=18?"APPROVED — PROCEED TO BUILD":"ITERATE / HOLD — BELOW 18";
+  $("#approveBtn").disabled=total<18;$("#approveBtn").style.opacity=total<18?".4":"1";
 }
 $("#approveBtn").onclick=()=>{if(state.selectedIdea){state.tracker["phase-0"]=true;save();go("plan")}};
 
@@ -1248,9 +1356,9 @@ function renderTemplates(){
   if(tpl){
     if(state.tplFillMode){
       const fills=state.tplFills[tpl.id]||{};
-      const marks=[...tpl.body.matchAll(/<mark>\[([^\]]+)\]<\/mark>/g)].map(m=>m[1]);
+      const marks=[...tpl.body.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]);
       $("#fillBox").style.display="block";
-      $("#fillBox").innerHTML=`<h4 style="margin:0 0 10px;color:var(--text-white)">تعبئة: ${esc(tpl.title)}</div>`+marks.map(m=>`<div class="field"><label>${esc(m)}</label><input type="text" data-fill="${m}" value="${esc(fills[m]||"")}" placeholder="اكتب هنا..."></div>`).join("")+`<div style="display:flex;gap:8px"><button class="btn btn-sm btn-primary" id="fillApply">تطبيق</button><button class="btn btn-sm" id="fillCancel">إلغاء</button></div>`;
+      $("#fillBox").innerHTML=`<h4 style="margin:0 0 10px;color:var(--fg);font-family:var(--font-ui)">FILL: ${esc(tpl.title)}</h4>`+marks.map(m=>`<div class="field"><label>${esc(m)}</label><input type="text" data-fill="${m}" value="${esc(fills[m]||"")}" placeholder="Enter value..."></div>`).join("")+`<div style="display:flex;gap:8px"><button class="btn btn-sm btn-primary" id="fillApply">APPLY</button><button class="btn btn-sm" id="fillCancel">CANCEL</button></div>`;
       $$("[data-fill]").forEach(inp=>inp.oninput=()=>{state.tplFills[tpl.id]=state.tplFills[tpl.id]||{};state.tplFills[tpl.id][inp.dataset.fill]=inp.value;save()});
       $("#fillApply").onclick=()=>{state.tplFillMode=false;save();renderTemplates()};
       $("#fillCancel").onclick=()=>{state.tplFillMode=false;save();renderTemplates()};
@@ -1259,10 +1367,10 @@ function renderTemplates(){
     }
     let preview=tpl.body;
     const fills=state.tplFills[tpl.id]||{};
-    Object.entries(fills).forEach(([k,v])=>{preview=preview.replace(new RegExp("<mark>\\["+esc(k)+"\\]</mark>","g"),`<mark style="background:var(--accent-amber);color:#0f172a;padding:0 4px;border-radius:2px">${esc(v)}</mark>`)});
-    $("#tplPreview").textContent=preview.replace(/<mark>\[([^\]]+)\]<\/mark>/g,"[ $1 ]").replace(/<[^>]+>/g,"");
+    Object.entries(fills).forEach(([k,v])=>{preview=preview.replace(new RegExp("\\[\\"+esc(k)+"\\]","g"),`<mark style="background:var(--accent-yellow);color:#050508;padding:0 4px;border-radius:2px">${esc(v)}</mark>`)});
+    $("#tplPreview").textContent=preview.replace(/\[([^\]]+)\]/g,"[ $1 ]");
   }
-  $("#tplCopy").onclick=()=>{const tpl=TEMPLATES.find(t=>t.id===state.tplActive);if(tpl){let txt=tpl.body.replace(/<mark>\[([^\]]+)\]<\/mark>/g,(_,k)=>(state.tplFills[tpl.id]?.[k]||"[ "+k+" ]"));navigator.clipboard.writeText(txt);toast("تم النسخ")}};
+  $("#tplCopy").onclick=()=>{const tpl=TEMPLATES.find(t=>t.id===state.tplActive);if(tpl){let txt=tpl.body.replace(/\[([^\]]+)\]/g,(_,k)=>(state.tplFills[tpl.id]?.[k]||"[ "+k+" ]"));navigator.clipboard.writeText(txt);toast("COPIED")}};
   $("#tplToggle").onclick=()=>{state.tplFillMode=!state.tplFillMode;save();renderTemplates()};
   $("#tplReset").onclick=()=>{state.tplFills[state.tplActive]={};save();renderTemplates()};
 }
@@ -1275,23 +1383,26 @@ function renderTracker(){
   $("#trackerGrid").innerHTML=TRACKER_STEPS.map((s,i)=>`<label class="chk ${state.tracker["step-"+i]?"done":""}"><input type="checkbox" data-step="${i}" ${state.tracker["step-"+i]?"checked":""}> ${esc(s)}</label>`).join("");
   $$("[data-step]").forEach(c=>c.onchange=()=>{state.tracker["step-"+Number(c.dataset.step)]=c.checked;save();renderTracker();renderDashboard()});
   LAUNCH_CHECKS.forEach(c=>{const el=$("[data-l='"+c.id+"'] input");if(el)el.onchange=()=>{state.tracker[c.id]=el.checked;save();renderTracker();renderDashboard()}});
-  $("#kpiGrid").innerHTML=KPIS.map(k=>`<div class="stat"><div class="num" style="color:var(--accent-cyan)">${state.kpis[k.name.replace(/\s+/g,"").toLowerCase()]||k.target}</div><div class="lbl">${esc(k.name)}</div></div>`).join("");
+  $("#kpiGrid").innerHTML=KPIS.map(k=>`<div class="kpi-card"><div class="val">${state.kpis[k.name.replace(/\s+/g,"").toLowerCase()]||k.target}</div><div class="lbl">${esc(k.name)}</div></div>`).join("");
 }
 
 function renderLaunch(){
   $("#lnchVisitors").value=state.launch.visitors||0;
   $("#lnchSales").value=state.launch.sales||0;
   $("#lnchRevenue").value=state.launch.revenue||0;
+  $("#launchChecks").innerHTML=Object.entries({Product:LAUNCH_CHECKS.filter(c=>c.cat==="prod"),"Sales Page":LAUNCH_CHECKS.filter(c=>c.cat==="sales"),Marketing:LAUNCH_CHECKS.filter(c=>c.cat==="mkt"),"Post-Sale":LAUNCH_CHECKS.filter(c=>c.cat==="post")}).map(([cat,items])=>`<div class="check-group"><h4>${cat}</h4><p class="p">${cat==="Product"?"File ready, tested, covered, backed up.":cat==="Sales Page"?"Outcome headline, hook, demo, proof, guarantee, single CTA.":cat==="Marketing"?"Content scheduled, communities, email, discount, upsell.":"Welcome email, review ask, upsell, list management."}</p>`+items.map(c=>`<label class="chk ${state.tracker[c.id]?"done":""}"><input type="checkbox" data-l="${c.id}" ${state.tracker[c.id]?"checked":""}> ${esc(c.text)}</label>`).join("")+"</div>").join("");
+  $$("[data-l]").forEach(c=>c.onchange=()=>{state.tracker[c.dataset.l]=c.checked;save();renderTracker();renderDashboard()});
 }
-$$("#lnchVisitors,#lnchSales,#lnchRevenue").forEach(el=>el.oninput=()=>{state.launch[el.id.replace("lnch","").toLowerCase()]=Number(el.value)||0;save()});
-$("#lnchSave").onclick=()=>{state.launch.date=new Date().toISOString().slice(0,10);save();toast("حُفظت نتائج الإطلاق")};
+$("#lnchVisitors,#lnchSales,#lnchRevenue").forEach(el=>el.oninput=()=>{state.launch[el.id.replace("lnch","").toLowerCase()]=Number(el.value)||0;save()});
+$("#lnchSave").onclick=()=>{state.launch.date=new Date().toISOString().slice(0,10);save();toast("LAUNCH METRICS SAVED")};
 
 function renderAll(){renderDashboard();renderIdeas();renderEvaluate();renderPlan();renderTemplates();renderMarketing();renderTracker();renderLaunch();}
 renderAll();
 
-$("#navToggle").onclick=()=>{$("#sidebar").classList.toggle("closed");$("#mobileOverlay").classList.toggle("visible");$("#navToggle").setAttribute("aria-expanded",!$("#sidebar").classList.contains("closed"))};
-$("#mobileOverlay").onclick=()=>{$("#sidebar").classList.add("closed");$("#mobileOverlay").classList.remove("visible");$("#navToggle").setAttribute("aria-expanded","false")};
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#sidebar").classList.add("closed");$("#mobileOverlay").classList.remove("visible");$("#navToggle").setAttribute("aria-expanded","false")}});
+$("#sidebarToggle").onclick=()=>{$("#sidebar").classList.add("open");$("#mobileOverlay").classList.add("visible");$("#sidebarToggle").setAttribute("aria-expanded","true")};
+$("#sidebarClose").onclick=()=>{$("#sidebar").classList.remove("open");$("#mobileOverlay").classList.remove("visible");$("#sidebarToggle").setAttribute("aria-expanded","false")};
+$("#mobileOverlay").onclick=()=>{$("#sidebar").classList.remove("open");$("#mobileOverlay").classList.remove("visible");$("#sidebarToggle").setAttribute("aria-expanded","false")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#sidebar").classList.remove("open");$("#mobileOverlay").classList.remove("visible");$("#sidebarToggle").setAttribute("aria-expanded","false")}});
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 </script>
 </body>
