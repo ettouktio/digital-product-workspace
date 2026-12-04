@@ -608,15 +608,15 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
   </div>
   <nav class="sidebar-menu" aria-label="أقسام مساحة العمل">
     <div class="sidebar-section">
-      <span class="sidebar-label">Workflow</span>
-      <button class="sidebar-item active" data-go="dashboard"><span class="ic">[~]</span> Dashboard</button>
-      <button class="sidebar-item" data-go="ideas"><span class="ic">[!]</span> Ideas Bank <span class="badge">32</span></button>
-      <button class="sidebar-item" data-go="evaluate"><span class="ic">[?]</span> Evaluate</button>
-      <button class="sidebar-item" data-go="plan"><span class="ic">[+]</span> Build Plan</button>
-      <button class="sidebar-item" data-go="templates"><span class="ic">[=]</span> Templates <span class="badge">13</span></button>
-      <button class="sidebar-item" data-go="marketing"><span class="ic">[@]</span> Marketing</button>
-      <button class="sidebar-item" data-go="tracker"><span class="ic">[#]</span> Tracker</button>
-      <button class="sidebar-item" data-go="launch"><span class="ic">[>]</span> Launch</button>
+      <span class="sidebar-label" data-i18n="nav.workflow">Workflow</span>
+      <button class="sidebar-item active" data-go="dashboard"><span class="ic">[~]</span> <span data-i18n="nav.dashboard">Dashboard</span></button>
+      <button class="sidebar-item" data-go="ideas"><span class="ic">[!]</span> <span data-i18n="nav.ideas">Ideas Bank</span> <span class="badge">32</span></button>
+      <button class="sidebar-item" data-go="evaluate"><span class="ic">[?]</span> <span data-i18n="nav.evaluate">Evaluate</span></button>
+      <button class="sidebar-item" data-go="plan"><span class="ic">[+]</span> <span data-i18n="nav.plan">Build Plan</span></button>
+      <button class="sidebar-item" data-go="templates"><span class="ic">[=]</span> <span data-i18n="nav.templates">Templates</span> <span class="badge">13</span></button>
+      <button class="sidebar-item" data-go="marketing"><span class="ic">[@]</span> <span data-i18n="nav.marketing">Marketing</span></button>
+      <button class="sidebar-item" data-go="tracker"><span class="ic">[#]</span> <span data-i18n="nav.tracker">Tracker</span></button>
+      <button class="sidebar-item" data-go="launch"><span class="ic">[>]</span> <span data-i18n="nav.launch">Launch</span></button>
     </div>
   </nav>
   <div class="sidebar-footer">DPW v1.0 · Offline-First · LocalStorage Only · Built by Oussama Ettoukti</div>
@@ -629,25 +629,25 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
 
 <header class="header" role="banner">
   <div class="header-left">
-    <span class="header-brand">dpw <span>مساحة العمل الرقمية</span></span>
+    <span class="header-brand">dpw <span data-i18n="dpw.subtitle">Digital Product Workspace</span></span>
     <nav class="header-nav" aria-label="التنقل السريع">
-      <button class="header-nav-item active" data-go="dashboard">Dashboard</button>
-      <button class="header-nav-item" data-go="ideas">Ideas</button>
-      <button class="header-nav-item" data-go="tracker">Tracker</button>
+      <button class="header-nav-item active" data-go="dashboard" data-i18n="nav.dashboard">Dashboard</button>
+      <button class="header-nav-item" data-go="ideas" data-i18n="nav.ideas">Ideas</button>
+      <button class="header-nav-item" data-go="tracker" data-i18n="nav.tracker">Tracker</button>
     </nav>
   </div>
   <div class="header-center" style="display:flex;align-items:center;justify-content:center">
     <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Language selection">
-      <button class="lang-btn active" data-lang="ar" aria-pressed="true">AR</button>
-      <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-      <button class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+      <button class="lang-btn active" data-lang="ar" aria-pressed="true" data-i18n="lang.ar">AR</button>
+      <button class="lang-btn" data-lang="en" aria-pressed="false" data-i18n="lang.en">EN</button>
+      <button class="lang-btn" data-lang="fr" aria-pressed="false" data-i18n="lang.fr">FR</button>
     </div>
   </div>
   <div class="header-right">
     <div class="header-actions">
-      <button class="btn btn-ghost" id="btnWizard" title="Quick Start">[?] Help</button>
-      <button class="btn btn-ghost" onclick="window.print()" title="Print">[P] Print</button>
-      <button class="btn btn-primary" data-go="tracker">[#] Track</button>
+      <button class="btn btn-ghost" id="btnWizard" title="Quick Start" data-i18n="btn.help" data-i18n-title="btn.help">[?] Help</button>
+      <button class="btn btn-ghost" onclick="window.print()" title="Print" data-i18n="btn.print" data-i18n-title="btn.print">[P] Print</button>
+      <button class="btn btn-primary" data-go="tracker" data-i18n="btn.track">[#] Track</button>
     </div>
   </div>
 </header>
@@ -659,70 +659,70 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
       <div class="term-card header-card">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px">
           <div>
-            <span style="font-family:var(--font-mono);font-size:.6875rem;color:var(--accent-cyan);text-transform:uppercase;letter-spacing:.1em">DIGITAL PRODUCT WORKSPACE</span>
-            <h2 style="margin:4px 0 0;font-size:clamp(1.25rem,2.5vw,1.75rem);font-weight:700">From Idea to First Sale — Single Track</h2>
+            <span style="font-family:var(--font-mono);font-size:.6875rem;color:var(--accent-cyan);text-transform:uppercase;letter-spacing:.1em" data-i18n="dpw.title">DIGITAL PRODUCT WORKSPACE</span>
+            <h2 style="margin:4px 0 0;font-size:clamp(1.25rem,2.5vw,1.75rem);font-weight:700" data-i18n="dpw.subtitle">From Idea to First Sale — Single Track</h2>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-sm btn-stat-cyan" data-go="ideas">32 Ideas</button>
-            <button class="btn btn-sm btn-stat-magenta" data-go="templates">13 Templates</button>
-            <button class="btn btn-sm btn-stat-yellow" data-go="marketing">90 Days</button>
-            <button class="btn btn-sm btn-stat-green" data-go="tracker">$0 Capital</button>
+            <button class="btn btn-sm btn-stat-cyan" data-go="ideas" data-i18n="stat.32">32 Ideas</button>
+            <button class="btn btn-sm btn-stat-magenta" data-go="templates" data-i18n="stat.13">13 Templates</button>
+            <button class="btn btn-sm btn-stat-yellow" data-go="marketing" data-i18n="stat.90">90 Days</button>
+            <button class="btn btn-sm btn-stat-green" data-go="tracker" data-i18n="stat.0">$0 Capital</button>
           </div>
         </div>
-        <p style="margin:0;color:var(--fg-dim);font-family:var(--font-ar);line-height:1.8">Complete pipeline: 32 digital product ideas, 25-point evaluator, 13 ready templates, 90-day zero-budget marketing plan, 28-step launch checklist — all offline, all yours.</p>
+        <p style="margin:0;color:var(--fg-dim);font-family:var(--font-ar);line-height:1.8" data-i18n="dash.pipeline">Complete pipeline: 32 digital product ideas, 25-point evaluator, 13 ready templates, 90-day zero-budget marketing plan, 28-step launch checklist — all offline, all yours.</p>
       </div>
 
       <div class="grid g2">
         <div class="term-card">
-          <h3>Overall Progress</h3>
+          <h3 data-i18n="dash.progress">Overall Progress</h3>
           <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
             <div class="ring" id="bigRing" style="--pct:0" role="img" aria-label="Overall completion"><span id="bigPct">0%</span></div>
             <div style="text-align:right">
-              <p style="margin:0;font-weight:700;color:var(--fg);font-family:var(--font-mono);font-size:1rem">Completed <span id="doneCount">0</span> / <span id="totalCount">28</span> steps</p>
-              <p class="muted" style="margin:6px 0 0;font-family:var(--font-ar)">Mark completed steps in <strong>Tracker</strong> panel — updates automatically.</p>
-              <button class="btn btn-primary" data-go="tracker" style="margin-top:10px">[#] Open Tracker</button>
+              <p style="margin:0;font-weight:700;color:var(--fg);font-family:var(--font-mono);font-size:1rem">Completed <span id="doneCount">0</span> / <span id="totalCount">28</span> <span data-i18n="dash.steps">steps</span></p>
+              <p class="muted" style="margin:6px 0 0;font-family:var(--font-ar)" data-i18n="dash.tracker_note">Mark completed steps in <strong data-i18n="nav.tracker">Tracker</strong> panel — updates automatically.</p>
+              <button class="btn btn-primary" data-go="tracker" style="margin-top:10px" data-i18n="dash.open_tracker">[#] Open Tracker</button>
             </div>
           </div>
         </div>
         <div class="term-card">
-          <h3>Quick Start Path</h3>
+          <h3 data-i18n="dash.quickstart">Quick Start Path</h3>
           <div id="stepper" style="display:flex;flex-direction:column;gap:8px"></div>
         </div>
       </div>
 
       <div class="term-card">
-        <h3>6-Phase Roadmap</h3>
+        <h3 data-i18n="dash.roadmap">6-Phase Roadmap</h3>
         <div class="grid g3" id="phaseGrid" style="gap:12px"></div>
       </div>
 
       <div class="term-card">
-        <h3>Golden Rule</h3>
-        <p style="font-family:var(--font-ar);line-height:1.8">Don't sell <strong>files</strong>. Sell <strong>outcomes</strong> — time saved, problems solved, income increased.</p>
-        <div class="note">Your capital isn't money. It's <strong>time + consistency + attention</strong>. One platform, one channel, one product, then repeat.</div>
+        <h3 data-i18n="dash.golden_rule">Golden Rule</h3>
+        <p style="font-family:var(--font-ar);line-height:1.8" data-i18n="dash.rule_text">Don't sell <strong>files</strong>. Sell <strong>outcomes</strong> — time saved, problems solved, income increased.</p>
+        <div class="note" data-i18n="dash.capital_note">Your capital isn't money. It's <strong>time + consistency + attention</strong>. One platform, one channel, one product, then repeat.</div>
       </div>
     </section>
 
     <!-- IDEAS -->
     <section class="panel" data-view="ideas" aria-labelledby="ideasTitle">
       <div class="term-card">
-        <h3>Ideas Bank — 32 Digital Products</h3>
+        <h3 data-i18n="ideas.title">Ideas Bank — 32 Digital Products</h3>
         <div class="filters">
-          <input class="search" id="ideaSearch" placeholder="[/] Search ideas..." aria-label="Search ideas">
-          <button class="tab active" data-cat="all" role="tab">All</button>
-          <button class="tab" data-cat="prod" role="tab">Productivity</button>
-          <button class="tab" data-cat="books" role="tab">Books/Guides</button>
-          <button class="tab" data-cat="courses" role="tab">Micro-Courses</button>
-          <button class="tab" data-cat="assets" role="tab">Assets</button>
-          <button class="tab" data-cat="tools" role="tab">Tools</button>
-          <button class="tab" data-cat="subs" role="tab">Subscriptions</button>
+          <input class="search" id="ideaSearch" placeholder="[/] Search ideas..." aria-label="Search ideas" data-i18n-placeholder="ideas.search">
+          <button class="tab active" data-cat="all" role="tab" data-i18n="ideas.all">All</button>
+          <button class="tab" data-cat="prod" role="tab" data-i18n="ideas.prod">Productivity</button>
+          <button class="tab" data-cat="books" role="tab" data-i18n="ideas.books">Books/Guides</button>
+          <button class="tab" data-cat="courses" role="tab" data-i18n="ideas.courses">Micro-Courses</button>
+          <button class="tab" data-cat="assets" role="tab" data-i18n="ideas.assets">Assets</button>
+          <button class="tab" data-cat="tools" role="tab" data-i18n="ideas.tools">Tools</button>
+          <button class="tab" data-cat="subs" role="tab" data-i18n="ideas.subs">Subscriptions</button>
         </div>
         <div class="grid g3" id="ideaGrid" role="list"></div>
       </div>
 
       <div class="term-card">
-        <h3>Top 5 Quick Wins</h3>
+        <h3 data-i18n="ideas.top5">Top 5 Quick Wins</h3>
         <div class="tbl-wrap"><table>
-          <tr><th>#</th><th>Idea</th><th>Why It Works</th><th>Price</th><th>Time</th></tr>
+          <tr><th data-i18n="ideas.rank">#</th><th data-i18n="ideas.idea">Idea</th><th data-i18n="ideas.why">Why It Works</th><th data-i18n="ideas.price">Price</th><th data-i18n="ideas.time">Time</th></tr>
           <tr><td>1</td><td>Notion Productivity Templates</td><td>High demand, near-zero production cost</td><td>$9-19</td><td>3 days</td></tr>
           <tr><td>2</td><td>"First Digital Product" Guide</td><td>Sells the solution to your success</td><td>$7-15</td><td>2 days</td></tr>
           <tr><td>3</td><td>Family Budget + Savings Tracker</td><td>Real problem for every Arab household</td><td>$5-12</td><td>1 day</td></tr>
@@ -735,16 +735,16 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
     <!-- EVALUATE -->
     <section class="panel" data-view="evaluate" aria-labelledby="evalTitle">
       <div class="term-card">
-        <h3>Idea Evaluator — 25 Point System</h3>
-        <div class="sub">Score each criterion 1-5. Viable ideas score 18+/25.</div>
+        <h3 data-i18n="eval.title">Idea Evaluator — 25 Point System</h3>
+        <div class="sub" data-i18n="eval.subtitle">Score each criterion 1-5. Viable ideas score 18+/25.</div>
         <div id="selectedBox" class="note" aria-live="polite"></div>
         <div id="criteriaBox"></div>
         <div class="grid g2" style="align-items:center;margin-top:16px;gap:24px">
           <div class="ring" id="evalRing" style="--pct:60" role="img" aria-label="Evaluation score"><span id="evalScore">15</span></div>
           <div>
-            <div class="decision" id="evalDecision">ITERATE / HOLD</div>
-            <p class="muted center" style="margin-top:10px">Max 25 — Proceed at 18+</p>
-            <button class="btn btn-primary" id="approveBtn" style="width:100%;margin-top:10px" disabled>APPROVE & PROCEED TO BUILD</button>
+            <div class="decision" id="evalDecision" data-i18n="eval.decision_no">ITERATE / HOLD</div>
+            <p class="muted center" style="margin-top:10px" data-i18n="eval.max">Max 25 — Proceed at 18+</p>
+            <button class="btn btn-primary" id="approveBtn" style="width:100%;margin-top:10px" disabled data-i18n="eval.approve">APPROVE & PROCEED TO BUILD</button>
           </div>
         </div>
       </div>
@@ -753,80 +753,80 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
     <!-- PLAN -->
     <section class="panel" data-view="plan" aria-labelledby="planTitle">
       <div class="tabs" id="planTabs" role="tablist">
-        <button class="tab active" data-pane="build" role="tab">[1] BUILD</button>
-        <button class="tab" data-pane="price" role="tab">[2] PRICE</button>
-        <button class="tab" data-pane="store" role="tab">[3] STORE</button>
-        <button class="tab" data-pane="sales" role="tab">[4] SALES PAGE</button>
+        <button class="tab active" data-pane="build" role="tab" data-i18n="plan.build">[1] BUILD</button>
+        <button class="tab" data-pane="price" role="tab" data-i18n="plan.price">[2] PRICE</button>
+        <button class="tab" data-pane="store" role="tab" data-i18n="plan.store">[3] STORE</button>
+        <button class="tab" data-pane="sales" role="tab" data-i18n="plan.sales">[4] SALES PAGE</button>
       </div>
 
       <div class="pane active" data-pane="build" role="tabpanel">
-        <div class="term-card"><h3>Build Pipeline — MVP to Market</h3>
+        <div class="term-card"><h3 data-i18n="plan.build_title">Build Pipeline — MVP to Market</h3>
           <ul class="num">
-            <li><strong>Define Customer Precisely:</strong> "Freelancer 25-35 managing time" beats "everyone".</li>
-            <li><strong>List Deliverables:</strong> Exact files customer gets (main file + guide + video).</li>
-            <li><strong>Build MVP:</strong> 70% quality, 100% clarity.</li>
-            <li><strong>Test with 3 Users:</strong> Watch them use it. Note every friction point.</li>
-            <li><strong>Fix Top Friction:</strong> Solve the most repeated complaint.</li>
-            <li><strong>Package Pro:</strong> Pro cover + outcome-based name + crisp description.</li>
+            <li data-i18n="plan.build_1"><strong>Define Customer Precisely:</strong> "Freelancer 25-35 managing time" beats "everyone".</li>
+            <li data-i18n="plan.build_2"><strong>List Deliverables:</strong> Exact files customer gets (main file + guide + video).</li>
+            <li data-i18n="plan.build_3"><strong>Build MVP:</strong> 70% quality, 100% clarity.</li>
+            <li data-i18n="plan.build_4"><strong>Test with 3 Users:</strong> Watch them use it. Note every friction point.</li>
+            <li data-i18n="plan.build_5"><strong>Fix Top Friction:</strong> Solve the most repeated complaint.</li>
+            <li data-i18n="plan.build_6"><strong>Package Pro:</strong> Pro cover + outcome-based name + crisp description.</li>
           </ul>
-          <div class="note">Naming formula: <strong>Product + Outcome</strong>. Example: "Family Budget Tracker | Save 20% Monthly". Include PDF for reading + live link (Notion/Sheets) for using.</div>
+          <div class="note" data-i18n="plan.naming">Naming formula: <strong>Product + Outcome</strong>. Example: "Family Budget Tracker | Save 20% Monthly". Include PDF for reading + live link (Notion/Sheets) for using.</div>
         </div>
-        <div class="term-card"><h3>First 30 Days Timeline</h3>
+        <div class="term-card"><h3 data-i18n="plan.timeline">First 30 Days Timeline</h3>
           <div class="tbl-wrap"><table>
-            <tr><th>Week</th><th>Task</th><th>Deliverable</th></tr>
-            <tr><td>1</td><td>Pick idea + build v1</td><td>Test-ready file</td></tr>
-            <tr><td>2</td><td>Polish + cover + sales page</td><td>Published product</td></tr>
-            <tr><td>3</td><td>Launch + 10 posts + 3 emails</td><td>First 5-20 sales</td></tr>
-            <tr><td>4</td><td>Collect feedback + build upsell</td><td>Increase AOV</td></tr>
+            <tr><th data-i18n="plan.week">Week</th><th data-i18n="plan.task">Task</th><th data-i18n="plan.deliverable">Deliverable</th></tr>
+            <tr><td data-i18n="plan.week1">1</td><td data-i18n="plan.week1">Pick idea + build v1</td><td data-i18n="plan.week1_out">Test-ready file</td></tr>
+            <tr><td data-i18n="plan.week2">2</td><td data-i18n="plan.week2">Polish + cover + sales page</td><td data-i18n="plan.week2_out">Published product</td></tr>
+            <tr><td data-i18n="plan.week3">3</td><td data-i18n="plan.week3">Launch + 10 posts + 3 emails</td><td data-i18n="plan.week3_out">First 5-20 sales</td></tr>
+            <tr><td data-i18n="plan.week4">4</td><td data-i18n="plan.week4">Collect feedback + build upsell</td><td data-i18n="plan.week4_out">Increase AOV</td></tr>
           </table></div>
         </div>
       </div>
 
       <div class="pane" data-pane="price" role="tabpanel">
-        <div class="term-card"><h3>Pricing Strategy</h3>
+        <div class="term-card"><h3 data-i18n="plan.pricing">Pricing Strategy</h3>
           <div class="tbl-wrap"><table>
-            <tr><th>Tier</th><th>Price</th><th>Use Case</th></tr>
-            <tr><td>Tripwire</td><td>$3-7</td><td>First purchase, build trust</td></tr>
-            <tr><td>Core</td><td>$9-29</td><td>Main revenue driver</td></tr>
-            <tr><td>Bundle</td><td>$39-79</td><td>Increase AOV</td></tr>
-            <tr><td>Subscription</td><td>$5-15/mo</td><td>Recurring revenue</td></tr>
+            <tr><th data-i18n="plan.tier">Tier</th><th data-i18n="plan.price">Price</th><th data-i18n="plan.use_case">Use Case</th></tr>
+            <tr><td data-i18n="plan.tier_tripwire">Tripwire</td><td data-i18n="plan.tripwire_price">$3-7</td><td data-i18n="plan.tripwire_use">First purchase, build trust</td></tr>
+            <tr><td data-i18n="plan.tier_core">Core</td><td data-i18n="plan.core_price">$9-29</td><td data-i18n="plan.core_use">Main revenue driver</td></tr>
+            <tr><td data-i18n="plan.tier_bundle">Bundle</td><td data-i18n="plan.bundle_price">$39-79</td><td data-i18n="plan.bundle_use">Increase AOV</td></tr>
+            <tr><td data-i18n="plan.tier_sub">Subscription</td><td data-i18n="plan.sub_price">$5-15/mo</td><td data-i18n="plan.sub_use">Recurring revenue</td></tr>
           </table></div>
-          <div class="note">Launch tactic: 20% off for first 50 sales. Label explicitly: "Launch Price".</div>
+          <div class="note" data-i18n="plan.tactic">Launch tactic: 20% off for first 50 sales. Label explicitly: "Launch Price".</div>
         </div>
       </div>
 
       <div class="pane" data-pane="store" role="tabpanel">
         <div class="grid g2">
-          <div class="term-card"><h3>Payhip Setup</h3><ul class="clean">
-            <li>Create account, verify email</li>
-            <li>Store → Add Product → Digital Product</li>
-            <li>Upload file, set price, add cover</li>
-            <li>Enable "Pay what you want" optional</li>
-            <li>Add discount code (e.g., FIRST10)</li>
-            <li>Copy product link, share</li>
+          <div class="term-card"><h3 data-i18n="plan.ph">Payhip Setup</h3><ul class="clean">
+            <li data-i18n="plan.ph_1">Create account, verify email</li>
+            <li data-i18n="plan.ph_2">Store → Add Product → Digital Product</li>
+            <li data-i18n="plan.ph_3">Upload file, set price, add cover</li>
+            <li data-i18n="plan.ph_4">Enable "Pay what you want" optional</li>
+            <li data-i18n="plan.ph_5">Add discount code (e.g., FIRST10)</li>
+            <li data-i18n="plan.ph_6">Copy product link, share</li>
           </ul></div>
-          <div class="term-card"><h3>Gumroad Setup</h3><ul class="clean">
-            <li>Create account, add product</li>
-            <li>Write description, set price, cover image</li>
-            <li>Enable License keys for code products</li>
-            <li>Add Discord community if applicable</li>
-            <li>Use short link: gumroad.com/l/yourname</li>
-            <li>Enable Upsell for post-purchase offer</li>
+          <div class="term-card"><h3 data-i18n="plan.gr">Gumroad Setup</h3><ul class="clean">
+            <li data-i18n="plan.gr_1">Create account, add product</li>
+            <li data-i18n="plan.gr_2">Write description, set price, cover image</li>
+            <li data-i18n="plan.gr_3">Enable License keys for code products</li>
+            <li data-i18n="plan.gr_4">Add Discord community if applicable</li>
+            <li data-i18n="plan.gr_5">Use short link: gumroad.com/l/yourname</li>
+            <li data-i18n="plan.gr_6">Enable Upsell for post-purchase offer</li>
           </ul></div>
         </div>
-        <div class="note">Keep backup on Google Drive. Include alternative download link inside PDF.</div>
+        <div class="note" data-i18n="plan.backup">Keep backup on Google Drive. Include alternative download link inside PDF.</div>
       </div>
 
       <div class="pane" data-pane="sales" role="tabpanel">
-        <div class="term-card"><h3>High-Converting Sales Page Elements</h3>
+        <div class="term-card"><h3 data-i18n="plan.sales_title">High-Converting Sales Page Elements</h3>
           <ul class="clean">
-            <li><strong>Outcome-based headline</strong> — not feature list</li>
-            <li><strong>3-line hook:</strong> Who? What? Why now?</li>
-            <li><strong>Inside look:</strong> Screenshot/video of actual product</li>
-            <li><strong>"You Get" list:</strong> Bullet points, specific</li>
-            <li><strong>One testimonial:</strong> Even from beta tester</li>
-            <li><strong>Risk reversal:</strong> "7-day refund, no questions"</li>
-            <li><strong>Single CTA:</strong> One button, high contrast</li>
+            <li data-i18n="plan.sales_1"><strong>Outcome-based headline</strong> — not feature list</li>
+            <li data-i18n="plan.sales_2"><strong>3-line hook:</strong> Who? What? Why now?</li>
+            <li data-i18n="plan.sales_3"><strong>Inside look:</strong> Screenshot/video of actual product</li>
+            <li data-i18n="plan.sales_4"><strong>"You Get" list:</strong> Bullet points, specific</li>
+            <li data-i18n="plan.sales_5"><strong>One testimonial:</strong> Even from beta tester</li>
+            <li data-i18n="plan.sales_6"><strong>Risk reversal:</strong> "7-day refund, no questions"</li>
+            <li data-i18n="plan.sales_7"><strong>Single CTA:</strong> One button, high contrast</li>
           </ul>
         </div>
       </div>
@@ -835,15 +835,15 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
     <!-- TEMPLATES -->
     <section class="panel" data-view="templates" aria-labelledby="tplTitle">
       <div class="term-card">
-        <h3>Template Library — 13 Ready-to-Use</h3>
-        <div class="sub">Select template → Fill placeholders → Copy final output</div>
+        <h3 data-i18n="tpl.title">Template Library — 13 Ready-to-Use</h3>
+        <div class="sub" data-i18n="tpl.subtitle">Select template → Fill placeholders → Copy final output</div>
         <div class="tpl-layout">
           <div class="tpl-list" id="tplList" role="listbox" aria-label="Templates"></div>
           <div>
             <div class="row" style="margin-bottom:12px;gap:8px">
-              <button class="btn btn-primary" id="tplCopy">[COPY] Output</button>
-              <button class="btn btn-secondary" id="tplToggle">[EDIT] Fill Placeholders</button>
-              <button class="btn btn-ghost" id="tplReset">[RESET] Clear</button>
+              <button class="btn btn-primary" id="tplCopy" data-i18n="tpl.copy">[COPY] Output</button>
+              <button class="btn btn-secondary" id="tplToggle" data-i18n="tpl.edit">[EDIT] Fill Placeholders</button>
+              <button class="btn btn-ghost" id="tplReset" data-i18n="tpl.reset">[RESET] Clear</button>
             </div>
             <div id="fillBox" style="display:none;margin-bottom:12px"></div>
             <pre class="preview" id="tplPreview" aria-label="Template preview"></pre>
@@ -852,66 +852,53 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
       </div>
     </section>
 
-    <!-- MARKETING -->
-    <section class="panel" data-view="marketing" aria-labelledby="mktTitle">
-      <div class="term-card header-card" style="padding:16px">
-        <h3 style="font-size:1rem;margin:0">Zero-Budget Marketing Engine</h3>
-        <p style="margin:8px 0 0;font-family:var(--font-ar)">Capital = Time + Consistency + Attention. No ads. No paid tools. No bought followers.</p>
-      </div>
-      <div class="tabs" id="mkTabs" role="tablist">
-        <button class="tab active" data-pane="m90" role="tab">[90] 90-Day Plan</button>
-        <button class="tab" data-pane="routine" role="tab">[R] Weekly Routine</button>
-        <button class="tab" data-pane="content" role="tab">[1→10] Content System</button>
-        <button class="tab" data-pane="tools" role="tab">[T] Tools & KPIs</button>
-      </div>
-
-      <div class="pane active" data-pane="m90" role="tabpanel">
+    <div class="pane active" data-pane="m90" role="tabpanel">
         <div class="grid g3">
-          <div class="term-card"><h3>Month 1 — Foundation</h3><ul class="clean">
-            <li>Setup accounts + bio + lead magnet</li>
-            <li>20 shorts + 15 posts</li>
-            <li>Join 5 communities, comment 10x/day</li>
-            <li><strong>Target:</strong> 100 visits → 50 emails → 3 sales</li>
+          <div class="term-card"><h3 data-i18n="mkt.m1">Month 1 — Foundation</h3><ul class="clean">
+            <li data-i18n="mkt.m1_1">Setup accounts + bio + lead magnet</li>
+            <li data-i18n="mkt.m1_2">20 shorts + 15 posts</li>
+            <li data-i18n="mkt.m1_3">Join 5 communities, comment 10x/day</li>
+            <li><strong data-i18n="mkt.m1_t">Target:</strong> 100 visits → 50 emails → 3 sales</li>
           </ul></div>
-          <div class="term-card"><h3>Month 2 — Repeat</h3><ul class="clean">
-            <li>Repurpose top 3 posts in new formats</li>
-            <li>Weekly email newsletter</li>
-            <li>Cross-promo with 3 creators</li>
-            <li><strong>Target:</strong> 500 visits → 200 emails → 10 sales</li>
+          <div class="term-card"><h3 data-i18n="mkt.m2">Month 2 — Repeat</h3><ul class="clean">
+            <li data-i18n="mkt.m2_1">Repurpose top 3 posts in new formats</li>
+            <li data-i18n="mkt.m2_2">Weekly email newsletter</li>
+            <li data-i18n="mkt.m2_3">Cross-promo with 3 creators</li>
+            <li><strong data-i18n="mkt.m2_t">Target:</strong> 500 visits → 200 emails → 10 sales</li>
           </ul></div>
-          <div class="term-card"><h3>Month 3 — Scale</h3><ul class="clean">
-            <li>Enable 30% Gumroad affiliate</li>
-            <li>Launch product #2 (upsell)</li>
-            <li>Start 2nd channel, same content</li>
-            <li><strong>Target:</strong> 1500 visits → 500 emails → 30 sales</li>
+          <div class="term-card"><h3 data-i18n="mkt.m3">Month 3 — Scale</h3><ul class="clean">
+            <li data-i18n="mkt.m3_1">Enable 30% Gumroad affiliate</li>
+            <li data-i18n="mkt.m3_2">Launch product #2 (upsell)</li>
+            <li data-i18n="mkt.m3_3">Start 2nd channel, same content</li>
+            <li><strong data-i18n="mkt.m3_t">Target:</strong> 1500 visits → 500 emails → 30 sales</li>
           </ul></div>
         </div>
-        <div class="note">Estimates only. Real metric: consistency + weekly iteration.</div>
+        <div class="note" data-i18n="mkt.note">Estimates only. Real metric: consistency + weekly iteration.</div>
       </div>
 
       <div class="pane" data-pane="routine" role="tabpanel">
-        <div class="term-card"><h3>Weekly Routine — 45-90 Min/Day</h3>
+        <div class="term-card"><h3 data-i18n="mkt.routine_title">Weekly Routine — 45-90 Min/Day</h3>
           <div class="tbl-wrap"><table>
-            <tr><th>Day</th><th>Task</th><th>Time</th></tr>
-            <tr><td>Sat</td><td>Film/write pillar content</td><td>90m</td></tr>
-            <tr><td>Sun</td><td>Short video + X post</td><td>45m</td></tr>
-            <tr><td>Mon</td><td>Short video + 10 community comments</td><td>45m</td></tr>
-            <tr><td>Tue</td><td>Carousel + email</td><td>45m</td></tr>
-            <tr><td>Wed</td><td>Short video + answer questions</td><td>45m</td></tr>
-            <tr><td>Thu</td><td>Community post + X</td><td>30m</td></tr>
-            <tr><td>Fri</td><td>Review metrics + plan week</td><td>30m</td></tr>
+            <tr><th data-i18n="mkt.day_sat">Day</th><th data-i18n="mkt.task">Task</th><th data-i18n="mkt.time">Time</th></tr>
+            <tr><td data-i18n="mkt.day_sat">Sat</td><td data-i18n="mkt.task_sat">Film/write pillar content</td><td data-i18n="mkt.time_90">90m</td></tr>
+            <tr><td data-i18n="mkt.day_sun">Sun</td><td data-i18n="mkt.task_sun">Short video + X post</td><td data-i18n="mkt.time_45">45m</td></tr>
+            <tr><td data-i18n="mkt.day_mon">Mon</td><td data-i18n="mkt.task_mon">Short video + 10 community comments</td><td data-i18n="mkt.time_45">45m</td></tr>
+            <tr><td data-i18n="mkt.day_tue">Tue</td><td data-i18n="mkt.task_tue">Carousel + email</td><td data-i18n="mkt.time_45">45m</td></tr>
+            <tr><td data-i18n="mkt.day_wed">Wed</td><td data-i18n="mkt.task_wed">Short video + answer questions</td><td data-i18n="mkt.time_45">45m</td></tr>
+            <tr><td data-i18n="mkt.day_thu">Thu</td><td data-i18n="mkt.task_thu">Community post + X</td><td data-i18n="mkt.time_30">30m</td></tr>
+            <tr><td data-i18n="mkt.day_fri">Fri</td><td data-i18n="mkt.task_fri">Review metrics + plan week</td><td data-i18n="mkt.time_30">30m</td></tr>
           </table></div>
-          <div class="note"><strong>10 Comments Rule:</strong> Daily, write 10 valuable comments in customer communities. No links. No selling. Pure value.</div>
+          <div class="note"><strong data-i18n="mkt.rule10">10 Comments Rule:</strong> <span data-i18n="mkt.rule10">Daily, write 10 valuable comments in customer communities. No links. No selling. Pure value.</span></div>
         </div>
-        <div class="term-card"><h3>Free Traffic Sources (Priority Order)</h3>
+        <div class="term-card"><h3 data-i18n="mkt.sources">Free Traffic Sources (Priority Order)</h3>
           <ul class="clean">
-            <li>Short-form video (TikTok/Reels/Shorts) — highest organic reach</li>
-            <li>X/Twitter — Arabic threads, great for tech/edu niches</li>
-            <li>Pinterest — best for templates & printables</li>
-            <li>FB/Discord/Reddit communities — value first, sell second</li>
-            <li>YouTube — permanent compounding asset</li>
-            <li>Email newsletter — only channel you own</li>
-            <li>Affiliate/partnership — pay % of sale = zero risk</li>
+            <li data-i18n="mkt.src1">Short-form video (TikTok/Reels/Shorts) — highest organic reach</li>
+            <li data-i18n="mkt.src2">X/Twitter — Arabic threads, great for tech/edu niches</li>
+            <li data-i18n="mkt.src3">Pinterest — best for templates & printables</li>
+            <li data-i18n="mkt.src4">FB/Discord/Reddit communities — value first, sell second</li>
+            <li data-i18n="mkt.src5">YouTube — permanent compounding asset</li>
+            <li data-i18n="mkt.src6">Email newsletter — only channel you own</li>
+            <li data-i18n="mkt.src7">Affiliate/partnership — pay % of sale = zero risk</li>
           </ul>
         </div>
       </div>
@@ -942,27 +929,27 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
 
       <div class="pane" data-pane="tools" role="tabpanel">
         <div class="grid g2">
-          <div class="term-card"><h3>Free Tools Only</h3>
+          <div class="term-card"><h3 data-i18n="mkt.tools_title">Free Tools Only</h3>
             <div class="tbl-wrap"><table>
-              <tr><th>Function</th><th>Tool</th></tr>
-              <tr><td>Design</td><td>Canva (Free)</td></tr>
-              <tr><td>Video</td><td>CapCut</td></tr>
-              <tr><td>Newsletter</td><td>Substack / Beehiiv / MailerLite</td></tr>
-              <tr><td>Scheduling</td><td>Meta Business Suite</td></tr>
-              <tr><td>Analytics</td><td>GA4 / Search Console</td></tr>
-              <tr><td>Writing</td><td>Notion / Obsidian</td></tr>
-              <tr><td>Hosting</td><td>GitHub Pages / Netlify / Vercel</td></tr>
-              <tr><td>Sales</td><td>Payhip / Gumroad / Lemon Squeezy</td></tr>
+              <tr><th data-i18n="mkt.fn">Function</th><th data-i18n="mkt.tool">Tool</th></tr>
+              <tr><td data-i18n="mkt.fn_design">Design</td><td data-i18n="mkt.tool_canva">Canva (Free)</td></tr>
+              <tr><td data-i18n="mkt.fn_video">Video</td><td data-i18n="mkt.tool_capcut">CapCut</td></tr>
+              <tr><td data-i18n="mkt.fn_newsletter">Newsletter</td><td data-i18n="mkt.tool_substack">Substack / Beehiiv / MailerLite</td></tr>
+              <tr><td data-i18n="mkt.fn_scheduling">Scheduling</td><td data-i18n="mkt.tool_meta">Meta Business Suite</td></tr>
+              <tr><td data-i18n="mkt.fn_analytics">Analytics</td><td data-i18n="mkt.tool_ga4">GA4 / Search Console</td></tr>
+              <tr><td data-i18n="mkt.fn_writing">Writing</td><td data-i18n="mkt.tool_notion">Notion / Obsidian</td></tr>
+              <tr><td data-i18n="mkt.fn_hosting">Hosting</td><td data-i18n="mkt.tool_github">GitHub Pages / Netlify / Vercel</td></tr>
+              <tr><td data-i18n="mkt.fn_sales">Sales</td><td data-i18n="mkt.tool_payhip">Payhip / Gumroad / Lemon Squeezy</td></tr>
             </table></div>
           </div>
-          <div class="term-card"><h3>KPIs That Matter</h3>
+          <div class="term-card"><h3 data-i18n="mkt.kpi_title">KPIs That Matter</h3>
             <div class="tbl-wrap"><table>
-              <tr><th>Metric</th><th>Early Target</th></tr>
-              <tr><td>Landing → Sale Conversion</td><td>2-5%</td></tr>
-              <tr><td>CAC (Organic)</td><td>$0</td></tr>
-              <tr><td>LTV</td><td>> 3x Price</td></tr>
-              <tr><td>Email Open Rate</td><td>30-40%</td></tr>
-              <tr><td>Email Click Rate</td><td>3-5%</td></tr>
+              <tr><th data-i18n="mkt.metric">Metric</th><th data-i18n="mkt.target">Early Target</th></tr>
+              <tr><td data-i18n="mkt.kpi_conv">Landing → Sale Conversion</td><td data-i18n="mkt.kpi_conv_t">2-5%</td></tr>
+              <tr><td data-i18n="mkt.kpi_cac">CAC (Organic)</td><td data-i18n="mkt.kpi_cac_t">$0</td></tr>
+              <tr><td data-i18n="mkt.kpi_ltv">LTV</td><td data-i18n="mkt.kpi_ltv_t">&gt; 3x Price</td></tr>
+              <tr><td data-i18n="mkt.kpi_open">Email Open Rate</td><td data-i18n="mkt.kpi_open_t">30-40%</td></tr>
+              <tr><td data-i18n="mkt.kpi_click">Email Click Rate</td><td data-i18n="mkt.kpi_click_t">3-5%</td></tr>
             </table></div>
           </div>
         </div>
@@ -972,12 +959,12 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
     <!-- TRACKER -->
     <section class="panel" data-view="tracker" aria-labelledby="trkTitle">
       <div class="term-card">
-        <h3>Progress Tracker — 28 Steps</h3>
-        <div class="sub">Check off completed steps. Dashboard updates in real-time.</div>
+        <h3 data-i18n="trk.title">Progress Tracker — 28 Steps</h3>
+        <div class="sub" data-i18n="trk.subtitle">Check off completed steps. Dashboard updates in real-time.</div>
         <div id="trackerGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px"></div>
       </div>
       <div class="term-card">
-        <h3>Weekly KPIs</h3>
+        <h3 data-i18n="trk.kpis">Weekly KPIs</h3>
         <div class="grid g4" id="kpiGrid"></div>
       </div>
     </section>
@@ -985,18 +972,18 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
     <!-- LAUNCH -->
     <section class="panel" data-view="launch" aria-labelledby="lnchTitle">
       <div class="term-card">
-        <h3>Pre-Launch Checklist</h3>
-        <div class="sub">Don't ship until every item is green.</div>
+        <h3 data-i18n="lnch.title">Pre-Launch Checklist</h3>
+        <div class="sub" data-i18n="lnch.subtitle">Don't ship until every item is green.</div>
         <div id="launchChecks"></div>
       </div>
       <div class="term-card">
-        <h3>Launch Day Metrics</h3>
+        <h3 data-i18n="lnch.metrics">Launch Day Metrics</h3>
         <div class="row">
-          <div class="field"><label>Visitors</label><input type="number" id="lnchVisitors" min="0" value="0"></div>
-          <div class="field"><label>Sales</label><input type="number" id="lnchSales" min="0" value="0"></div>
-          <div class="field"><label>Revenue ($)</label><input type="number" id="lnchRevenue" min="0" step="0.01" value="0"></div>
+          <div class="field"><label data-i18n="lnch.visitors">Visitors</label><input type="number" id="lnchVisitors" min="0" value="0"></div>
+          <div class="field"><label data-i18n="lnch.sales">Sales</label><input type="number" id="lnchSales" min="0" value="0"></div>
+          <div class="field"><label data-i18n="lnch.revenue">Revenue ($)</label><input type="number" id="lnchRevenue" min="0" step="0.01" value="0"></div>
         </div>
-        <button class="btn btn-primary" id="lnchSave">[SAVE] Launch Metrics</button>
+        <button class="btn btn-primary" id="lnchSave" data-i18n="lnch.save">[SAVE] Launch Metrics</button>
       </div>
     </section>
   </div>
@@ -1485,26 +1472,8 @@ $("#sidebarToggle").onclick=()=>{$("#sidebar").classList.add("open");$("#mobileO
 $("#sidebarClose").onclick=()=>{$("#sidebar").classList.remove("open");$("#mobileOverlay").classList.remove("visible");$("#sidebarToggle").setAttribute("aria-expanded","false")};
 $("#mobileOverlay").onclick=()=>{$("#sidebar").classList.remove("open");$("#mobileOverlay").classList.remove("visible");$("#sidebarToggle").setAttribute("aria-expanded","false")};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#sidebar").classList.remove("open");$("#mobileOverlay").classList.remove("visible");$("#sidebarToggle").setAttribute("aria-expanded","false")}});
-var langSwitcher = $("#langSwitcher");
-  if (langSwitcher) {
-    var langBtns = $$(".lang-btn");
-    var currentLang = localStorage.getItem('lang') || 'ar';
-    function setLang(lang) {
-      currentLang = lang;
-      localStorage.setItem('lang', lang);
-      langBtns.forEach(function(btn) {
-        var isActive = btn.dataset.lang === lang;
-        btn.classList.toggle('active', isActive);
-        btn.setAttribute('aria-pressed', String(isActive));
-      });
-      document.documentElement.lang = lang;
-      document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
-    }
-    setLang(currentLang);
-    langBtns.forEach(function(btn) {
-      btn.onclick = function() { setLang(this.dataset.lang); };
-    });
-  }
+<script src="i18n.js"></script>
+<script>
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 </script>
 </body>
