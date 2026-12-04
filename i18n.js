@@ -911,6 +911,9 @@ const i18n = {
   }
 };
 
+// Expose i18n globally
+window.i18n = i18n;
+
 // Auto-init when DOM ready
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', () => i18n.init());
