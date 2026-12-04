@@ -1472,6 +1472,7 @@ $("#sidebarToggle").onclick=()=>{$("#sidebar").classList.add("open");$("#mobileO
 $("#sidebarClose").onclick=()=>{$("#sidebar").classList.remove("open");$("#mobileOverlay").classList.remove("visible");$("#sidebarToggle").setAttribute("aria-expanded","false")};
 $("#mobileOverlay").onclick=()=>{$("#sidebar").classList.remove("open");$("#mobileOverlay").classList.remove("visible");$("#sidebarToggle").setAttribute("aria-expanded","false")};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#sidebar").classList.remove("open");$("#mobileOverlay").classList.remove("visible");$("#sidebarToggle").setAttribute("aria-expanded","false")}});
+</script>
 <script src="i18n.js"></script>
 <script>
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
