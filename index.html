@@ -609,6 +609,9 @@ td strong,td b{color:var(--text)}
 .footer{border-top:1px solid var(--border);margin-top:20px;padding:24px 0 30px;color:var(--muted);font-size:.76rem}
 .footer-inner{max-width:var(--max);margin-inline:auto;padding-inline:20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
 .footer strong{color:var(--text-2);font-weight:650}
+.footer-links{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.footer-links a{color:var(--text-2);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.footer-links a:hover{color:var(--accent)}
 .bottomnav{
   display:none;position:fixed;bottom:0;inset-inline:0;z-index:70;
   background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);
@@ -1689,6 +1692,11 @@ body{overflow-x:clip}
       <strong data-i18n="app.footerBrand">مساحة العمل الرقمية</strong> · <span data-i18n="app.footerVersion">الإصدار 2.0 · يعمل دون اتصال · بيانات محلية فقط · بناء أسامة التكتي</span>
     </div>
     <div data-i18n="app.footerNote">لا خادم، لا حساب، لا تتبع. بياناتك تبقى في هذا المتصفح.</div>
+    <div class="footer-links">
+      <a href="https://ettouktio.github.io/dhikr-counter/" target="_blank" rel="noopener" data-i18n="link.dhikr">عدّاد الأذكار</a>
+      <a href="https://ettouktio.github.io/" target="_blank" rel="noopener" data-i18n="link.portfolio">الموقع الشخصي</a>
+      <a href="https://github.com/ettouktio" target="_blank" rel="noopener" data-i18n="link.github">GitHub</a>
+    </div>
   </div>
 </footer>
 
@@ -1747,6 +1755,9 @@ ar: {
   "app.footerBrand":"مساحة العمل الرقمية",
   "app.footerVersion":"الإصدار 2.0 · يعمل دون اتصال · بيانات محلية فقط · بناء أسامة التكتي",
   "app.footerNote":"لا خادم، لا حساب، لا تتبع. بياناتك تبقى في هذا المتصفح.",
+  "link.dhikr":"عدّاد الأذكار",
+  "link.portfolio":"الموقع الشخصي",
+  "link.github":"GitHub",
   "nav.dashboard":"لوحة التحكم",
   "nav.ideas":"بنك الأفكار",
   "nav.evaluator":"التقييم",
@@ -2280,6 +2291,9 @@ UI.en = {
   "app.footerBrand":"Digital Product Workspace",
   "app.footerVersion":"Version 2.0 · Works offline · Local data only · Built by Oussama Ettoukti",
   "app.footerNote":"No server, no account, no tracking. Your data stays in this browser.",
+  "link.dhikr":"Dhikr Counter",
+  "link.portfolio":"Portfolio",
+  "link.github":"GitHub",
   "nav.dashboard":"Dashboard",
   "nav.ideas":"Ideas",
   "nav.evaluator":"Evaluator",
@@ -2812,6 +2826,9 @@ UI.fr = {
   "app.footerBrand":"Espace Produit Numérique",
   "app.footerVersion":"Version 2.0 · Fonctionne hors ligne · Données locales · Créé par Oussama Ettoukti",
   "app.footerNote":"Aucun serveur, aucun compte, aucun suivi. Vos données restent dans ce navigateur.",
+  "link.dhikr":"Dhikr Counter",
+  "link.portfolio":"Portfolio",
+  "link.github":"GitHub",
   "nav.dashboard":"Tableau de bord",
   "nav.ideas":"Idées",
   "nav.evaluator":"Évaluation",
