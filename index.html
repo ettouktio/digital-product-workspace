@@ -612,6 +612,25 @@ td strong,td b{color:var(--text)}
 .footer-links{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .footer-links a{color:var(--text-2);font-weight:650;text-decoration:underline;text-underline-offset:3px}
 .footer-links a:hover{color:var(--accent)}
+
+/* ---------- lock screen ---------- */
+html.lock-locked{overflow:hidden}
+.lock-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:var(--bg);overflow:auto}
+.lock-screen[hidden]{display:none}
+.lock-card{width:min(380px,100%);display:grid;gap:13px;background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:30px 26px;text-align:center}
+.lock-icon{width:54px;height:54px;justify-self:center;display:grid;place-items:center;border-radius:50%;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent)}
+.lock-icon svg{width:26px;height:26px}
+.lock-title{margin:0;font-size:1.22rem;color:var(--text)}
+.lock-desc{margin:0;font-size:.87rem;line-height:1.75;color:var(--muted)}
+.lock-label{justify-self:start;text-align:start;font-size:.8rem;font-weight:650;color:var(--text-2)}
+.lock-input{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--input);color:var(--text);font-size:1rem;letter-spacing:.14em}
+.lock-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.lock-error{margin:0;font-size:.82rem;color:var(--danger)}
+.lock-error[hidden]{display:none}
+.lock-remember{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);text-align:start}
+.lock-btn{width:100%;padding:12px;border-radius:12px;font-weight:700}
+@keyframes lock-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.lock-shake{animation:lock-shake .34s var(--ease)}
 .bottomnav{
   display:none;position:fixed;bottom:0;inset-inline:0;z-index:70;
   background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);
@@ -976,6 +995,30 @@ body{overflow-x:clip}
 </style>
 </head>
 <body>
+<div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle" data-noprint>
+  <form class="lock-card" id="lockForm" autocomplete="off">
+    <span class="lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5" fill="currentColor" stroke="none"/></svg></span>
+    <h1 class="lock-title" id="lockTitle" data-i18n="lock.title">واجهة مقفولة</h1>
+    <p class="lock-desc" data-i18n="lock.desc">هذه المساحة خاصة — أدخل كلمة السر للمتابعة.</p>
+    <label class="lock-label" for="lockPassword" data-i18n="lock.label">كلمة السر</label>
+    <input class="lock-input" id="lockPassword" type="password" autocomplete="current-password" aria-describedby="lockError">
+    <p class="lock-error" id="lockError" role="alert" data-i18n="lock.error" hidden>كلمة السر غير صحيحة — حاول مرة أخرى.</p>
+    <label class="lock-remember"><input type="checkbox" id="lockRemember"> <span data-i18n="lock.remember">تذكّرني على هذا الجهاز</span></label>
+    <button class="btn btn-primary lock-btn" type="submit" data-i18n="lock.submit">دخول</button>
+  </form>
+</div>
+<script>
+/* Early gate — hide the lock before first paint when this session is already unlocked. */
+(function () {
+  try {
+    if (sessionStorage.getItem("dpw-unlocked") === "1" || localStorage.getItem("dpw-unlocked") === "1") {
+      document.getElementById("lockScreen").hidden = true;
+    } else {
+      document.documentElement.classList.add("lock-locked");
+    }
+  } catch (e) { /* keep the lock visible */ }
+})();
+</script>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">تجاوز إلى المحتوى</a>
 
 <header class="topbar" data-noprint>
@@ -1694,8 +1737,6 @@ body{overflow-x:clip}
     <div data-i18n="app.footerNote">لا خادم، لا حساب، لا تتبع. بياناتك تبقى في هذا المتصفح.</div>
     <div class="footer-links">
       <a href="https://ettouktio.github.io/dhikr-counter/" target="_blank" rel="noopener" data-i18n="link.dhikr">عدّاد الأذكار</a>
-      <a href="https://ettouktio.github.io/" target="_blank" rel="noopener" data-i18n="link.portfolio">الموقع الشخصي</a>
-      <a href="https://github.com/ettouktio" target="_blank" rel="noopener" data-i18n="link.github">GitHub</a>
     </div>
   </div>
 </footer>
@@ -1756,8 +1797,13 @@ ar: {
   "app.footerVersion":"الإصدار 2.0 · يعمل دون اتصال · بيانات محلية فقط · بناء أسامة التكتي",
   "app.footerNote":"لا خادم، لا حساب، لا تتبع. بياناتك تبقى في هذا المتصفح.",
   "link.dhikr":"عدّاد الأذكار",
-  "link.portfolio":"الموقع الشخصي",
-  "link.github":"GitHub",
+  "lock.title":"واجهة مقفولة",
+  "lock.desc":"هذه المساحة خاصة — أدخل كلمة السر للمتابعة.",
+  "lock.label":"كلمة السر",
+  "lock.error":"كلمة السر غير صحيحة — حاول مرة أخرى.",
+  "lock.remember":"تذكّرني على هذا الجهاز",
+  "lock.submit":"دخول",
+  "lock.ok":"مرحبًا بك — تم فتح الواجهة.",
   "nav.dashboard":"لوحة التحكم",
   "nav.ideas":"بنك الأفكار",
   "nav.evaluator":"التقييم",
@@ -2292,8 +2338,13 @@ UI.en = {
   "app.footerVersion":"Version 2.0 · Works offline · Local data only · Built by Oussama Ettoukti",
   "app.footerNote":"No server, no account, no tracking. Your data stays in this browser.",
   "link.dhikr":"Dhikr Counter",
-  "link.portfolio":"Portfolio",
-  "link.github":"GitHub",
+  "lock.title":"Locked interface",
+  "lock.desc":"This area is private — enter the password to continue.",
+  "lock.label":"Password",
+  "lock.error":"Incorrect password — please try again.",
+  "lock.remember":"Remember me on this device",
+  "lock.submit":"Enter",
+  "lock.ok":"Welcome — the interface is unlocked.",
   "nav.dashboard":"Dashboard",
   "nav.ideas":"Ideas",
   "nav.evaluator":"Evaluator",
@@ -2827,8 +2878,13 @@ UI.fr = {
   "app.footerVersion":"Version 2.0 · Fonctionne hors ligne · Données locales · Créé par Oussama Ettoukti",
   "app.footerNote":"Aucun serveur, aucun compte, aucun suivi. Vos données restent dans ce navigateur.",
   "link.dhikr":"Dhikr Counter",
-  "link.portfolio":"Portfolio",
-  "link.github":"GitHub",
+  "lock.title":"Interface verrouillée",
+  "lock.desc":"Cette zone est privée — saisissez le mot de passe pour continuer.",
+  "lock.label":"Mot de passe",
+  "lock.error":"Mot de passe incorrect — veuillez réessayer.",
+  "lock.remember":"Se souvenir de moi sur cet appareil",
+  "lock.submit":"Entrer",
+  "lock.ok":"Bienvenue — l'interface est déverrouillée.",
   "nav.dashboard":"Tableau de bord",
   "nav.ideas":"Idées",
   "nav.evaluator":"Évaluation",
@@ -7307,8 +7363,67 @@ function onKeydown(e){
   }
 }
 
+/* ---------- password lock ---------- */
+const LOCK = {
+  sha: "6be5b2b2e8412c46effee72ea96d7b5640998ae270aa215c883d2bcdbc76e75f",
+  xor: "0104030b051c101918"
+};
+function lockXorCheck(pw){
+  const key = "dpw";
+  let out = "";
+  for (let i = 0; i < pw.length; i++) out += (pw.charCodeAt(i) ^ key.charCodeAt(i % 3)).toString(16).padStart(2, "0");
+  return out === LOCK.xor;
+}
+async function lockCheck(pw){
+  try {
+    if (!(self.crypto && crypto.subtle)) return lockXorCheck(pw);
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw));
+    const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    return hex === LOCK.sha;
+  } catch(e){ return lockXorCheck(pw); }
+}
+function lockInit(){
+  const screen = $("#lockScreen");
+  if (!screen) return;
+  const form = $("#lockForm"), input = $("#lockPassword"), err = $("#lockError"), rem = $("#lockRemember");
+  const appEls = [$(".topbar"), $("#main"), $(".footer"), $("#bottomNav")].filter(Boolean);
+  function setLocked(locked){
+    screen.hidden = !locked;
+    document.documentElement.classList.toggle("lock-locked", locked);
+    appEls.forEach(el => { if (locked) el.setAttribute("inert", ""); else el.removeAttribute("inert"); });
+    if (locked) setTimeout(() => { try { input.focus(); } catch(e){} }, 60);
+  }
+  let unlocked = false;
+  try {
+    unlocked = sessionStorage.getItem("dpw-unlocked") === "1" || localStorage.getItem("dpw-unlocked") === "1";
+  } catch(e){}
+  setLocked(!unlocked);
+  if (unlocked) return;
+  input.addEventListener("input", () => { err.hidden = true; });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (await lockCheck(input.value)){
+      try {
+        sessionStorage.setItem("dpw-unlocked", "1");
+        if (rem.checked) localStorage.setItem("dpw-unlocked", "1");
+        else localStorage.removeItem("dpw-unlocked");
+      } catch(e2){}
+      setLocked(false);
+      toast(t("lock.ok"));
+    } else {
+      err.hidden = false;
+      input.value = "";
+      input.focus();
+      input.classList.remove("lock-shake");
+      void input.offsetWidth;
+      input.classList.add("lock-shake");
+    }
+  });
+}
+
 /* ---------- boot ---------- */
 function boot(){
+  lockInit();
   applyTheme();
   renderNav();
   applyI18n();

@@ -1,5 +1,5 @@
 /* Digital Product Workspace — offline-first service worker (network-first for pages). */
-const CACHE = 'oe-workspace-v3';
+const CACHE = 'oe-workspace-v4';
 const CORE = [
   './',
   './index.html',
