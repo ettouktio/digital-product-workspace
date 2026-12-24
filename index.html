@@ -629,6 +629,7 @@ html.lock-locked{overflow:hidden}
 .lock-error[hidden]{display:none}
 .lock-remember{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);text-align:start}
 .lock-btn{width:100%;padding:12px;border-radius:12px;font-weight:700}
+.lock-langs{justify-self:center;display:flex;gap:6px}
 @keyframes lock-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 .lock-shake{animation:lock-shake .34s var(--ease)}
 .bottomnav{
@@ -1000,6 +1001,11 @@ body{overflow-x:clip}
     <span class="lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5" fill="currentColor" stroke="none"/></svg></span>
     <h1 class="lock-title" id="lockTitle" data-i18n="lock.title">واجهة مقفولة</h1>
     <p class="lock-desc" data-i18n="lock.desc">هذه المساحة خاصة — أدخل كلمة السر للمتابعة.</p>
+    <div class="lock-langs" role="group" aria-label="Language">
+      <button class="lang-btn" type="button" data-lang="ar" aria-pressed="true">AR</button>
+      <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button class="lang-btn" type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
     <label class="lock-label" for="lockPassword" data-i18n="lock.label">كلمة السر</label>
     <input class="lock-input" id="lockPassword" type="password" autocomplete="current-password" aria-describedby="lockError">
     <p class="lock-error" id="lockError" role="alert" data-i18n="lock.error" hidden>كلمة السر غير صحيحة — حاول مرة أخرى.</p>
